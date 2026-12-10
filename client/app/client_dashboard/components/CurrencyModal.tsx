@@ -137,7 +137,7 @@ const CurrencyModal = ({ open, onClose, selected, onSelect }: CurrencyModalProps
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by currency name, code (e.g. USD, BDT), or country..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-neutral-200/90 bg-neutral-50/80 focus:bg-white text-xs sm:text-sm text-neutral-900 placeholder-neutral-400 outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 transition-all"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-neutral-200/90 bg-neutral-50/80 focus:bg-white text-xs sm:text-sm text-neutral-900 placeholder-neutral-400 outline-none focus:border-[#00a6fb] focus:ring-2 focus:ring-[#00a6fb]/15 transition-all"
             />
             {searchQuery && (
               <button
@@ -171,8 +171,8 @@ const CurrencyModal = ({ open, onClose, selected, onSelect }: CurrencyModalProps
                     }}
                     className={`text-left p-3.5 rounded-2xl border transition-all duration-150 flex flex-col justify-between ${
                       isSelected
-                        ? "border-[#2563eb] bg-blue-50/70 shadow-sm ring-1 ring-[#2563eb]"
-                        : "border-neutral-200/80 hover:border-[#2563eb]/60 hover:bg-neutral-50/80 hover:shadow-sm"
+                        ? "border-[#00a6fb] bg-blue-50/70 shadow-sm ring-1 ring-[#00a6fb]"
+                        : "border-neutral-200/80 hover:border-[#00a6fb]/60 hover:bg-neutral-50/80 hover:shadow-sm"
                     }`}
                   >
                     <span className="text-xs font-semibold text-neutral-900 leading-tight">

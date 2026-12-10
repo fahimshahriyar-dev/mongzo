@@ -146,7 +146,7 @@ const destinations = [
   },
 ];
 
-const Booking = () => {
+const Booking = ({ embedded = false }: { embedded?: boolean }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -188,14 +188,67 @@ const Booking = () => {
     );
   }, [activeTab]);
 
-  // Keep the URL in sync on the dedicated booking page so reloads preserve the tab
+  // Keep the browser URL in sync with the active tab.
   useEffect(() => {
+    const target = `/booking?tab=${activeTab}`;
+
+    if (embedded) {
+      // On the home page the booking section is a slide-up panel, so the URL
+      // should only reflect it while the panel is open. We update the address
+      // bar without triggering a Next.js route change so the panel stays put.
+      let isPanelOpen = false;
+      try {
+        isPanelOpen = sessionStorage.getItem("mongzo-booking-open") === "true";
+      } catch {}
+      if (!isPanelOpen) return;
+      if (window.location.pathname + window.location.search !== target) {
+        window.history.replaceState(
+          { ...(window.history.state || {}), __NA: true },
+          "",
+          target,
+        );
+      }
+      return;
+    }
+
+    // On the dedicated booking page use the router so reloads preserve the tab.
     if (pathname !== "/booking") return;
     const current = searchParams?.get("tab");
     if (current !== activeTab) {
       router.replace(`/booking?tab=${activeTab}`, { scroll: false });
     }
-  }, [activeTab, pathname, router, searchParams]);
+  }, [activeTab, embedded, pathname, router, searchParams]);
+
+  // Reflect the slide-up panel opening/closing in the URL on the home page.
+  useEffect(() => {
+    if (!embedded) return;
+
+    const setUrl = (url: string) => {
+      if (window.location.pathname + window.location.search !== url) {
+        window.history.replaceState(
+          { ...(window.history.state || {}), __NA: true },
+          "",
+          url,
+        );
+      }
+    };
+
+    const handlePanelToggle = (event: Event) => {
+      const isOpen = Boolean(
+        (event as CustomEvent<{ open?: boolean }>).detail?.open,
+      );
+      if (isOpen) {
+        setUrl(`/booking?tab=${activeTab}`);
+      } else {
+        setUrl("/");
+      }
+    };
+
+    window.addEventListener("mongzo-booking-open", handlePanelToggle);
+    return () => {
+      window.removeEventListener("mongzo-booking-open", handlePanelToggle);
+    };
+  }, [activeTab, embedded]);
 
   useEffect(() => {
     const handleSetTab = (e: any) => {
@@ -463,9 +516,9 @@ const Booking = () => {
             if (!cell.isCurrentMonth) {
               bgClass = "text-neutral-300 pointer-events-none";
             } else if (isCheckIn) {
-              bgClass = "bg-[#2563eb] text-white font-bold rounded-l-md shadow-sm";
+              bgClass = "bg-[#00a6fb] text-white font-bold rounded-l-md shadow-sm";
             } else if (isCheckOut) {
-              bgClass = "bg-[#2563eb] text-white font-bold rounded-r-md shadow-sm";
+              bgClass = "bg-[#00a6fb] text-white font-bold rounded-r-md shadow-sm";
             } else if (inRange) {
               bgClass = "bg-[#a3e892]/60 text-neutral-900";
             }
@@ -505,7 +558,7 @@ const Booking = () => {
         }`}
       >
         {/* Top Input Box with Green Border */}
-        <div className="border border-[#2563eb] rounded-xl px-4 py-3 mb-5 ring-1 ring-[#2563eb] bg-white">
+        <div className="border border-[#00a6fb] rounded-xl px-4 py-3 mb-5 ring-1 ring-[#00a6fb] bg-white">
           <input
             type="text"
             placeholder={placeholder}
@@ -533,7 +586,7 @@ const Booking = () => {
                   }}
                   className={`text-left py-1 px-2 rounded-lg transition-colors truncate ${
                     isChittagong
-                      ? "bg-[#eff6ff] text-[#1d4ed8] font-semibold"
+                      ? "bg-[#e6f7ff] text-[#0090db] font-semibold"
                       : "hover:bg-neutral-100 hover:text-neutral-950"
                   }`}
                 >
@@ -621,9 +674,9 @@ const Booking = () => {
             if (!cell.isCurrentMonth) {
               bgClass = "text-neutral-300 pointer-events-none";
             } else if (isPickup) {
-              bgClass = "bg-[#2563eb] text-white font-bold rounded-l-md shadow-sm";
+              bgClass = "bg-[#00a6fb] text-white font-bold rounded-l-md shadow-sm";
             } else if (isDropoff) {
-              bgClass = "bg-[#2563eb] text-white font-bold rounded-r-md shadow-sm";
+              bgClass = "bg-[#00a6fb] text-white font-bold rounded-r-md shadow-sm";
             } else if (inRange) {
               bgClass = "bg-[#a3e892]/60 text-neutral-900";
             }
@@ -655,8 +708,8 @@ const Booking = () => {
   const renderCarDatePopover = (activeField: "pickup" | "dropoff") => (
     <div onClick={(e) => e.stopPropagation()} className="absolute top-full right-0 mt-2 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-5 w-[95vw] max-w-[620px] animate-in fade-in zoom-in-95 duration-150">
       {/* Active Selection Header */}
-      <div className="grid grid-cols-2 border border-[#2563eb] rounded-xl overflow-hidden mb-4">
-        <div className="p-3 border-r border-[#2563eb]/30 bg-neutral-50/50">
+      <div className="grid grid-cols-2 border border-[#00a6fb] rounded-xl overflow-hidden mb-4">
+        <div className="p-3 border-r border-[#00a6fb]/30 bg-neutral-50/50">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-0.5">
             Pick-up
           </span>
@@ -875,7 +928,7 @@ const Booking = () => {
                         }}
                         className={`border rounded-xl px-4 py-2.5 cursor-pointer bg-white transition-all ${
                           isDestOpen
-                            ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                            ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                             : "border-neutral-200 hover:border-neutral-300"
                         }`}
                       >
@@ -892,7 +945,7 @@ const Booking = () => {
                         <div className="absolute top-full left-0 mt-2 w-full sm:w-[480px] z-50 bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-5 animate-in fade-in zoom-in-95 duration-150">
                           {/* Search Input inside popover */}
                           <div className="relative mb-5">
-                            <div className="border border-[#2563eb] rounded-xl px-3.5 py-2.5 flex items-center justify-between bg-white ring-1 ring-[#2563eb]">
+                            <div className="border border-[#00a6fb] rounded-xl px-3.5 py-2.5 flex items-center justify-between bg-white ring-1 ring-[#00a6fb]">
                               <div className="w-full">
                                 <label className="block text-[11px] text-neutral-400 leading-none mb-1">
                                   Search By City, District, Region, Hotel Name
@@ -955,7 +1008,7 @@ const Booking = () => {
                         }}
                         className={`grid grid-cols-2 border rounded-xl bg-white cursor-pointer transition-all overflow-hidden ${
                           isCalendarOpen
-                            ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                            ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                             : "border-neutral-200 hover:border-neutral-300"
                         }`}
                       >
@@ -984,8 +1037,8 @@ const Booking = () => {
                       {isCalendarOpen && (
                         <div className="absolute top-full left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 md:-left-16 mt-2 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-3 sm:p-5 w-[calc(100vw-2rem)] sm:w-[95vw] max-w-[620px] animate-in fade-in zoom-in-95 duration-150">
                           {/* Active Selection Header */}
-                          <div className="grid grid-cols-2 border border-[#2563eb] rounded-xl overflow-hidden mb-4">
-                            <div className="p-3 border-r border-[#2563eb]/30 bg-neutral-50/50">
+                          <div className="grid grid-cols-2 border border-[#00a6fb] rounded-xl overflow-hidden mb-4">
+                            <div className="p-3 border-r border-[#00a6fb]/30 bg-neutral-50/50">
                               <span className="block text-[11px] text-neutral-400 font-medium leading-tight">
                                 Check In
                               </span>
@@ -1060,7 +1113,7 @@ const Booking = () => {
                         }}
                         className={`flex items-center justify-between border rounded-xl px-4 py-2.5 cursor-pointer bg-white transition-all ${
                           isGuestsOpen
-                            ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                            ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                             : "border-neutral-200 hover:border-neutral-300"
                         }`}
                       >
@@ -1114,7 +1167,7 @@ const Booking = () => {
                                         newRooms[roomIdx].adults = Math.max(1, newRooms[roomIdx].adults - 1);
                                         setRooms(newRooms);
                                       }}
-                                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#2563eb] text-white flex items-center justify-center disabled:opacity-40 hover:bg-[#1d4ed8] transition-colors"
+                                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#00a6fb] text-white flex items-center justify-center disabled:opacity-40 hover:bg-[#0090db] transition-colors"
                                     >
                                       <FaMinus className="text-[10px]" />
                                     </button>
@@ -1128,7 +1181,7 @@ const Booking = () => {
                                         newRooms[roomIdx].adults += 1;
                                         setRooms(newRooms);
                                       }}
-                                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#2563eb] text-white flex items-center justify-center hover:bg-[#1d4ed8] transition-colors"
+                                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#00a6fb] text-white flex items-center justify-center hover:bg-[#0090db] transition-colors"
                                     >
                                       <FaPlus className="text-[10px]" />
                                     </button>
@@ -1153,7 +1206,7 @@ const Booking = () => {
                                         newRooms[roomIdx].children = Math.max(0, newRooms[roomIdx].children - 1);
                                         setRooms(newRooms);
                                       }}
-                                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#2563eb] text-white flex items-center justify-center disabled:opacity-40 hover:bg-[#1d4ed8] transition-colors"
+                                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#00a6fb] text-white flex items-center justify-center disabled:opacity-40 hover:bg-[#0090db] transition-colors"
                                     >
                                       <FaMinus className="text-[10px]" />
                                     </button>
@@ -1167,7 +1220,7 @@ const Booking = () => {
                                         newRooms[roomIdx].children += 1;
                                         setRooms(newRooms);
                                       }}
-                                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#2563eb] text-white flex items-center justify-center hover:bg-[#1d4ed8] transition-colors"
+                                      className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#00a6fb] text-white flex items-center justify-center hover:bg-[#0090db] transition-colors"
                                     >
                                       <FaPlus className="text-[10px]" />
                                     </button>
@@ -1188,7 +1241,7 @@ const Booking = () => {
                                       newRooms[roomIdx].childAge = Number(e.target.value);
                                       setRooms(newRooms);
                                     }}
-                                    className="border border-neutral-200 rounded-lg px-3 py-1.5 text-xs font-semibold text-neutral-800 bg-white outline-none focus:border-[#2563eb]"
+                                    className="border border-neutral-200 rounded-lg px-3 py-1.5 text-xs font-semibold text-neutral-800 bg-white outline-none focus:border-[#00a6fb]"
                                   >
                                     {[...Array(13)].map((_, i) => (
                                       <option key={i} value={i}>
@@ -1211,7 +1264,7 @@ const Booking = () => {
                               onClick={() =>
                                 setRooms([...rooms, { adults: 1, children: 0, childAge: 12 }])
                               }
-                              className="flex items-center gap-1.5 text-xs font-bold text-[#2563eb] hover:text-[#1d4ed8] transition-colors"
+                              className="flex items-center gap-1.5 text-xs font-bold text-[#00a6fb] hover:text-[#0090db] transition-colors"
                             >
                               <FaPlus className="text-xs" />
                               <span>Add Room</span>
@@ -1219,7 +1272,7 @@ const Booking = () => {
                             <button
                               type="button"
                               onClick={() => setIsGuestsOpen(false)}
-                              className="text-xs font-bold text-[#2563eb] hover:text-[#1d4ed8] transition-colors px-3 py-1"
+                              className="text-xs font-bold text-[#00a6fb] hover:text-[#0090db] transition-colors px-3 py-1"
                             >
                               Apply
                             </button>
@@ -1236,7 +1289,7 @@ const Booking = () => {
                         onClick={() => setFreeCancellation(!freeCancellation)}
                         className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${
                           freeCancellation
-                            ? "bg-[#2563eb] border-[#2563eb] text-white"
+                            ? "bg-[#00a6fb] border-[#00a6fb] text-white"
                             : "border-neutral-300 bg-white"
                         }`}
                       >
@@ -1262,7 +1315,7 @@ const Booking = () => {
                         if (freeCancellation) params.set("freeCancellation", "true");
                         router.push(`/hotels?${params.toString()}`);
                       }}
-                      className="w-full sm:w-auto bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm px-10 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
+                      className="w-full sm:w-auto bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm px-10 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
                     >
                       Search
                     </button>
@@ -1282,7 +1335,7 @@ const Booking = () => {
                         onClick={() => setFlightTripType("oneway")}
                         className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                           flightTripType === "oneway"
-                            ? "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-bold"
+                            ? "bg-[#e6f7ff] text-[#0090db] border border-[#99e1ff] font-bold"
                             : "text-neutral-600 hover:text-neutral-900"
                         }`}
                       >
@@ -1293,7 +1346,7 @@ const Booking = () => {
                         onClick={() => setFlightTripType("roundtrip")}
                         className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                           flightTripType === "roundtrip"
-                            ? "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-bold"
+                            ? "bg-[#e6f7ff] text-[#0090db] border border-[#99e1ff] font-bold"
                             : "text-neutral-600 hover:text-neutral-900"
                         }`}
                       >
@@ -1304,7 +1357,7 @@ const Booking = () => {
                         onClick={() => setFlightTripType("multicity")}
                         className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                           flightTripType === "multicity"
-                            ? "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-bold"
+                            ? "bg-[#e6f7ff] text-[#0090db] border border-[#99e1ff] font-bold"
                             : "text-neutral-600 hover:text-neutral-900"
                         }`}
                       >
@@ -1345,7 +1398,7 @@ const Booking = () => {
                                 }}
                                 className={`flex-1 px-4 py-3 border-r border-neutral-200/80 cursor-pointer rounded-l-xl transition-all ${
                                   multiCityActiveInput?.rowIdx === fIdx && multiCityActiveInput?.field === "from"
-                                    ? "ring-2 ring-inset ring-[#2563eb] bg-white"
+                                    ? "ring-2 ring-inset ring-[#00a6fb] bg-white"
                                     : "hover:bg-neutral-50/50"
                                 }`}
                               >
@@ -1381,7 +1434,7 @@ const Booking = () => {
                                 }}
                                 className={`flex-1 px-4 py-3 cursor-pointer rounded-r-xl transition-all ${
                                   multiCityActiveInput?.rowIdx === fIdx && multiCityActiveInput?.field === "to"
-                                    ? "ring-2 ring-inset ring-[#2563eb] bg-white"
+                                    ? "ring-2 ring-inset ring-[#00a6fb] bg-white"
                                     : "hover:bg-neutral-50/50"
                                 }`}
                               >
@@ -1426,7 +1479,7 @@ const Booking = () => {
                                   setMultiCityActiveInput(null);
                                 }}
                                 className={`border rounded-xl bg-white px-4 py-3 flex items-center justify-between cursor-pointer transition-all ${
-                                  multiCityDateIdx === fIdx ? "border-[#2563eb] ring-1 ring-[#2563eb]" : "border-neutral-200"
+                                  multiCityDateIdx === fIdx ? "border-[#00a6fb] ring-1 ring-[#00a6fb]" : "border-neutral-200"
                                 }`}
                               >
                                 {flightRow.departDate ? (
@@ -1491,7 +1544,7 @@ const Booking = () => {
                               {/* Multi-city Calendar Popover */}
                               {multiCityDateIdx === fIdx && (
                                 <div onClick={(e) => e.stopPropagation()} className="absolute top-full right-0 mt-2 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-5 w-[95vw] max-w-[620px] animate-in fade-in zoom-in-95 duration-150">
-                                  <div className="border border-[#2563eb] rounded-xl overflow-hidden mb-4 p-3 bg-neutral-50/50">
+                                  <div className="border border-[#00a6fb] rounded-xl overflow-hidden mb-4 p-3 bg-neutral-50/50">
                                     <span className="block text-xs sm:text-sm font-bold text-neutral-900">
                                       {flightRow.departDate ? formatDisplayDate(flightRow.departDate) : "Select date"}
                                     </span>
@@ -1562,7 +1615,7 @@ const Booking = () => {
                               { from: "", to: "", departDate: null },
                             ])
                           }
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#2563eb] text-[#1d4ed8] hover:bg-[#eff6ff]/50 text-xs sm:text-[13px] font-bold transition-all"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#00a6fb] text-[#0090db] hover:bg-[#e6f7ff]/50 text-xs sm:text-[13px] font-bold transition-all"
                         >
                           <FaPlus className="text-[11px]" />
                           <span>Add flight</span>
@@ -1586,7 +1639,7 @@ const Booking = () => {
                           }}
                           className={`flex-1 flex items-center gap-2 px-3.5 py-3 border-r border-neutral-200/80 cursor-pointer rounded-l-xl transition-all ${
                             isFlightFromOpen
-                              ? "ring-2 ring-inset ring-[#2563eb] bg-white"
+                              ? "ring-2 ring-inset ring-[#00a6fb] bg-white"
                               : "hover:bg-neutral-50/50"
                           }`}
                         >
@@ -1637,7 +1690,7 @@ const Booking = () => {
                           }}
                           className={`flex-1 flex items-center px-4 py-3 cursor-pointer rounded-r-xl transition-all ${
                             isFlightToOpen
-                              ? "ring-2 ring-inset ring-[#2563eb] bg-white"
+                              ? "ring-2 ring-inset ring-[#00a6fb] bg-white"
                               : "hover:bg-neutral-50/50"
                           }`}
                         >
@@ -1697,7 +1750,7 @@ const Booking = () => {
                               setIsFlightPaymentOpen(false);
                             }}
                             className={`border rounded-xl bg-white overflow-hidden cursor-pointer px-4 py-3 flex items-center justify-between transition-all ${
-                              isFlightDateOpen ? "border-[#2563eb] ring-1 ring-[#2563eb]" : "border-neutral-200"
+                              isFlightDateOpen ? "border-[#00a6fb] ring-1 ring-[#00a6fb]" : "border-neutral-200"
                             }`}
                           >
                             <span className="text-xs sm:text-[13px] font-bold text-neutral-800 truncate">
@@ -1742,7 +1795,7 @@ const Booking = () => {
                               setIsFlightPaymentOpen(false);
                             }}
                             className={`grid grid-cols-2 border rounded-xl bg-white overflow-hidden cursor-pointer ${
-                              isFlightDateOpen ? "border-[#2563eb] ring-1 ring-[#2563eb]" : "border-neutral-200"
+                              isFlightDateOpen ? "border-[#00a6fb] ring-1 ring-[#00a6fb]" : "border-neutral-200"
                             }`}
                           >
                             {/* Depart Date */}
@@ -1805,8 +1858,8 @@ const Booking = () => {
                         {isFlightDateOpen && (
                           <div className="absolute top-full right-0 sm:left-[-100px] mt-2 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-5 w-[95vw] max-w-[620px] animate-in fade-in zoom-in-95 duration-150">
                             {/* Active Selection Header */}
-                            <div className={`grid ${flightTripType === "oneway" ? "grid-cols-1" : "grid-cols-2"} border border-[#2563eb] rounded-xl overflow-hidden mb-4`}>
-                              <div className="p-3 border-r border-[#2563eb]/30 bg-neutral-50/50">
+                            <div className={`grid ${flightTripType === "oneway" ? "grid-cols-1" : "grid-cols-2"} border border-[#00a6fb] rounded-xl overflow-hidden mb-4`}>
+                              <div className="p-3 border-r border-[#00a6fb]/30 bg-neutral-50/50">
                                 <span className="block text-xs sm:text-sm font-bold text-neutral-900">
                                   {formatDisplayDate(flightDepartDate)}
                                 </span>
@@ -1878,7 +1931,7 @@ const Booking = () => {
                           onClick={() => setFlightDirectOnly(!flightDirectOnly)}
                           className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${
                             flightDirectOnly
-                              ? "bg-[#2563eb] border-[#2563eb] text-white"
+                              ? "bg-[#00a6fb] border-[#00a6fb] text-white"
                               : "border-neutral-300 bg-white"
                           }`}
                         >
@@ -2017,7 +2070,7 @@ const Booking = () => {
                                 <button
                                   type="button"
                                   onClick={() => setIsFlightPassengersOpen(false)}
-                                  className="text-xs font-bold text-[#2563eb] hover:text-[#1d4ed8] px-2 py-1"
+                                  className="text-xs font-bold text-[#00a6fb] hover:text-[#0090db] px-2 py-1"
                                 >
                                   Apply
                                 </button>
@@ -2069,7 +2122,7 @@ const Booking = () => {
                                 >
                                   <span>{item}</span>
                                   {flightCabinClass === item && (
-                                    <FiCheck className="text-[#2563eb] text-sm stroke-[3]" />
+                                    <FiCheck className="text-[#00a6fb] text-sm stroke-[3]" />
                                   )}
                                 </div>
                               ))}
@@ -2120,7 +2173,7 @@ const Booking = () => {
                                 >
                                   <span>{type}</span>
                                   {flightPaymentTypes === type && (
-                                    <FiCheck className="text-[#2563eb] text-xs" />
+                                    <FiCheck className="text-[#00a6fb] text-xs" />
                                   )}
                                 </div>
                               ))}
@@ -2132,7 +2185,7 @@ const Booking = () => {
                       <button
                         type="button"
                         onClick={handleFlightSearch}
-                        className="bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm px-10 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
+                        className="bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm px-10 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
                       >
                         Search
                       </button>
@@ -2147,7 +2200,7 @@ const Booking = () => {
                     {/* Pick up & Drop off locations (From/To style) */}
                     <div className="flex-1 flex items-center relative border-b lg:border-b-0 lg:border-r border-neutral-200 rounded-t-xl lg:rounded-t-none lg:rounded-l-xl">
                       {/* Pick up */}
-                      <div className="flex-1 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#2563eb] rounded-t-xl lg:rounded-t-none lg:rounded-l-xl">
+                      <div className="flex-1 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#00a6fb] rounded-t-xl lg:rounded-t-none lg:rounded-l-xl">
                         <span className="block text-[11px] text-neutral-400 font-medium leading-tight mb-0.5">
                           Pick up
                         </span>
@@ -2174,7 +2227,7 @@ const Booking = () => {
                       </button>
 
                       {/* Drop off */}
-                      <div className="flex-1 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#2563eb]">
+                      <div className="flex-1 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#00a6fb]">
                         <span className="block text-[11px] text-neutral-400 font-medium leading-tight mb-0.5">
                           Drop off
                         </span>
@@ -2197,7 +2250,7 @@ const Booking = () => {
                         setIsCarDropOffTimeOpen(false);
                       }}
                       className={`relative px-4 py-2.5 border-b lg:border-b-0 lg:border-r border-neutral-200 min-w-[130px] cursor-pointer transition-all ${
-                        isCarPickUpDateOpen ? "ring-2 ring-inset ring-[#2563eb]" : ""
+                        isCarPickUpDateOpen ? "ring-2 ring-inset ring-[#00a6fb]" : ""
                       }`}
                     >
                       <span className="block text-[11px] text-neutral-400 font-medium leading-tight mb-0.5">
@@ -2234,8 +2287,8 @@ const Booking = () => {
                                   key={slot}
                                   type="button"
                                   onClick={() => { setCarPickUpTime(slot); setIsCarPickUpTimeOpen(false); }}
-                                  className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-[#eff6ff] ${
-                                    carPickUpTime === slot ? "text-[#2563eb] font-semibold bg-[#eff6ff]" : "text-neutral-700"
+                                  className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-[#e6f7ff] ${
+                                    carPickUpTime === slot ? "text-[#00a6fb] font-semibold bg-[#e6f7ff]" : "text-neutral-700"
                                   }`}
                                 >
                                   {slot}
@@ -2256,7 +2309,7 @@ const Booking = () => {
                         setIsCarDropOffTimeOpen(false);
                       }}
                       className={`relative px-4 py-2.5 border-b lg:border-b-0 lg:border-r border-neutral-200 min-w-[130px] cursor-pointer transition-all ${
-                        isCarDropOffDateOpen ? "ring-2 ring-inset ring-[#2563eb]" : ""
+                        isCarDropOffDateOpen ? "ring-2 ring-inset ring-[#00a6fb]" : ""
                       }`}
                     >
                       <span className="block text-[11px] text-neutral-400 font-medium leading-tight mb-0.5">
@@ -2293,8 +2346,8 @@ const Booking = () => {
                                   key={slot}
                                   type="button"
                                   onClick={() => { setCarDropOffTime(slot); setIsCarDropOffTimeOpen(false); }}
-                                  className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-[#eff6ff] ${
-                                    carDropOffTime === slot ? "text-[#2563eb] font-semibold bg-[#eff6ff]" : "text-neutral-700"
+                                  className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-[#e6f7ff] ${
+                                    carDropOffTime === slot ? "text-[#00a6fb] font-semibold bg-[#e6f7ff]" : "text-neutral-700"
                                   }`}
                                 >
                                   {slot}
@@ -2315,7 +2368,7 @@ const Booking = () => {
                         onClick={() => setCarDriverAgeChecked(!carDriverAgeChecked)}
                         className={`w-[18px] h-[18px] rounded border-2 flex items-center justify-center transition-colors flex-shrink-0 ${
                           carDriverAgeChecked
-                            ? "bg-[#2563eb] border-[#2563eb] text-white"
+                            ? "bg-[#00a6fb] border-[#00a6fb] text-white"
                             : "border-neutral-300 bg-white"
                         }`}
                       >
@@ -2346,7 +2399,7 @@ const Booking = () => {
                           <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-[calc(100vw-2rem)] max-w-72 sm:w-72 bg-white border border-neutral-200 rounded-xl shadow-xl z-50 overflow-hidden">
                             {/* Search input */}
                             <div className="p-3 border-b border-neutral-100">
-                              <div className="flex items-center border-2 border-[#2563eb] rounded-lg px-3 py-2 gap-2">
+                              <div className="flex items-center border-2 border-[#00a6fb] rounded-lg px-3 py-2 gap-2">
                                 <input
                                   type="text"
                                   placeholder="Search for country"
@@ -2377,9 +2430,9 @@ const Booking = () => {
         setIsCarDropOffDateOpen(false);
                                     setCarCountrySearch("");
                                   }}
-                                  className={`w-full text-left px-4 py-2.5 text-sm transition-colors hover:bg-[#eff6ff] ${
+                                  className={`w-full text-left px-4 py-2.5 text-sm transition-colors hover:bg-[#e6f7ff] ${
                                     carResidentCountry === country
-                                      ? "text-[#2563eb] font-semibold bg-[#eff6ff]"
+                                      ? "text-[#00a6fb] font-semibold bg-[#e6f7ff]"
                                       : "text-neutral-700"
                                   }`}
                                 >
@@ -2407,7 +2460,7 @@ const Booking = () => {
                           }
                           router.push(`/cars?${params.toString()}`);
                         }}
-                        className="bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm px-8 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
+                        className="bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm px-8 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
                       >
                         Search
                       </button>
@@ -2437,7 +2490,7 @@ const Booking = () => {
                         }}
                         className={`border rounded-xl px-4 py-2.5 cursor-pointer bg-white transition-all ${
                           isEsimDestOpen
-                            ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                            ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                             : "border-neutral-200 hover:border-neutral-300"
                         }`}
                       >
@@ -2461,7 +2514,7 @@ const Booking = () => {
                         <div className="absolute top-full left-0 mt-2 w-full sm:w-[480px] z-50 bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-5 animate-in fade-in zoom-in-95 duration-150">
                           {/* Search Input inside popover */}
                           <div className="relative mb-4">
-                            <div className="border border-[#2563eb] rounded-xl px-3.5 py-2.5 flex items-center justify-between bg-white ring-1 ring-[#2563eb]">
+                            <div className="border border-[#00a6fb] rounded-xl px-3.5 py-2.5 flex items-center justify-between bg-white ring-1 ring-[#00a6fb]">
                               <div className="w-full">
                                 <label className="block text-[11px] text-neutral-400 leading-none mb-1">
                                   Search Destination or Region
@@ -2504,7 +2557,7 @@ const Booking = () => {
                                   }}
                                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors ${
                                     isSelected
-                                      ? "bg-[#eff6ff] text-[#2563eb] font-semibold"
+                                      ? "bg-[#e6f7ff] text-[#00a6fb] font-semibold"
                                       : "hover:bg-neutral-50 text-neutral-700"
                                   }`}
                                 >
@@ -2536,7 +2589,7 @@ const Booking = () => {
                         setIsEsimDestOpen(false);
                         router.push(`/esim?destination=${encodeURIComponent(esimDestination || "Global")}`);
                       }}
-                      className="w-full sm:w-auto bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm px-10 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
+                      className="w-full sm:w-auto bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm px-10 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
                     >
                       Show All
                     </button>
@@ -2582,12 +2635,12 @@ const Booking = () => {
                                 <svg key={si} className="w-2.5 h-2.5 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
                               ))}
                             </div>
-                            <span className="text-[10px] font-bold text-white bg-blue-700 px-1.5 py-0.5 rounded">Genius</span>
+                            <span className="text-[10px] font-bold text-white bg-blue-600 px-1.5 py-0.5 rounded">Genius</span>
                           </div>
                           <h4 className="text-sm font-bold text-neutral-900 leading-tight mb-0.5 group-hover:text-blue-600 transition-colors line-clamp-2">{p.name}</h4>
                           <p className="text-[11px] text-neutral-500 mb-2">{p.location}</p>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-white bg-blue-700 rounded px-1.5 py-0.5">{p.score}</span>
+                            <span className="text-xs font-bold text-white bg-blue-600 rounded px-1.5 py-0.5">{p.score}</span>
                             <div>
                               <span className="text-xs font-semibold text-neutral-800">{p.label}</span>
                               <span className="text-[11px] text-neutral-400 ml-1">{p.reviews} reviews</span>
@@ -2624,13 +2677,13 @@ const Booking = () => {
                           <button className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow hover:scale-110 transition-transform">
                             <svg className="w-3.5 h-3.5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
                           </button>
-                          <span className="absolute top-2.5 left-2.5 text-[10px] font-bold text-white bg-blue-700 px-1.5 py-0.5 rounded">Genius</span>
+                          <span className="absolute top-2.5 left-2.5 text-[10px] font-bold text-white bg-blue-600 px-1.5 py-0.5 rounded">Genius</span>
                         </div>
                         <div className="p-3">
                           <h4 className="text-sm font-bold text-neutral-900 leading-tight mb-0.5 group-hover:text-blue-600 transition-colors line-clamp-2">{p.name}</h4>
                           <p className="text-[11px] text-neutral-500 mb-2">{p.location}</p>
                           <div className="flex items-center gap-2 mb-3">
-                            <span className="text-xs font-bold text-white bg-blue-700 rounded px-1.5 py-0.5">{p.score}</span>
+                            <span className="text-xs font-bold text-white bg-blue-600 rounded px-1.5 py-0.5">{p.score}</span>
                             <div>
                               <span className="text-xs font-semibold text-neutral-800">{p.label}</span>
                               <span className="text-[11px] text-neutral-400 ml-1">{p.reviews} reviews</span>
@@ -2640,7 +2693,7 @@ const Booking = () => {
                             <div>
                               <p className="text-[11px] text-neutral-400">{p.nights} nights</p>
                               {p.deal && (
-                                <span className="inline-block text-[10px] font-semibold text-white bg-[#2563eb] px-2 py-0.5 rounded mt-0.5">{p.deal}</span>
+                                <span className="inline-block text-[10px] font-semibold text-white bg-[#00a6fb] px-2 py-0.5 rounded mt-0.5">{p.deal}</span>
                               )}
                             </div>
                             <div className="text-right">
@@ -2659,11 +2712,11 @@ const Booking = () => {
             {/* ============ FLIGHTS / CARS: Promotional Banner ============ */}
             {(activeTab === "flights" || activeTab === "cars") && (
               <div className="mt-8 space-y-6">
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f3460] via-[#16213e] to-[#1a1a2e] text-white p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#00a6fb] via-[#0090db] to-[#0077b6] text-white p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6">
                   <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/5 pointer-events-none" />
                   <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
                   <div className="relative z-10 max-w-lg">
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#2563eb] mb-3">
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#00a6fb] mb-3">
                       {activeTab === "flights" ? "✈ Flights" : "🚗 Car Rentals"}
                     </span>
                     <h3 className="font-orbitron text-2xl sm:text-3xl font-bold leading-snug mb-3">
@@ -2689,7 +2742,7 @@ const Booking = () => {
                     <div className="text-5xl sm:text-7xl mb-3 select-none">
                       {activeTab === "flights" ? "✈️" : "🚗"}
                     </div>
-                    <button className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-sm px-7 py-3 rounded-full transition-all duration-200 shadow-lg hover:shadow-xl active:scale-95">
+                    <button className="bg-[#00a6fb] hover:bg-[#0090db] text-white font-bold text-sm px-7 py-3 rounded-full transition-all duration-200 shadow-lg hover:shadow-xl active:scale-95">
                       {activeTab === "flights" ? "Search Flights" : "Find a Car"}
                     </button>
                   </div>

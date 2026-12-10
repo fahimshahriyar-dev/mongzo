@@ -251,7 +251,7 @@ export default function HotelPayment({
                 <button
                   type="button"
                   onClick={() => scrollToSection("hotel-location")}
-                  className="text-[#2563eb] hover:underline font-semibold ml-1"
+                  className="text-[#00a6fb] hover:underline font-semibold ml-1"
                 >
                   View on map
                 </button>
@@ -283,7 +283,7 @@ export default function HotelPayment({
               <button
                 type="button"
                 onClick={() => scrollToSection("hotel-rooms")}
-                className="bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-md shadow-blue-500/20"
+                className="bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-md shadow-blue-500/20"
               >
                 Choose Room
               </button>
@@ -355,7 +355,7 @@ export default function HotelPayment({
                 includes a work desk, TV, and complimentary toiletries...
                 <button
                   type="button"
-                  className="text-[#2563eb] hover:underline ml-1 font-semibold"
+                  className="text-[#00a6fb] hover:underline ml-1 font-semibold"
                 >
                   Read more
                 </button>
@@ -367,13 +367,13 @@ export default function HotelPayment({
                 </span>
                 <div className="flex flex-wrap gap-2 text-xs text-neutral-700">
                   <span className="bg-white border border-neutral-200 rounded-lg px-3 py-1.5 flex items-center gap-1.5">
-                    <FaParking className="text-[#2563eb]" /> Parking Available
+                    <FaParking className="text-[#00a6fb]" /> Parking Available
                   </span>
                   <span className="bg-white border border-neutral-200 rounded-lg px-3 py-1.5 flex items-center gap-1.5">
-                    <FaWifi className="text-[#2563eb]" /> Highspeed Internet
+                    <FaWifi className="text-[#00a6fb]" /> Highspeed Internet
                   </span>
                   <span className="bg-white border border-neutral-200 rounded-lg px-3 py-1.5 flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb]" /> Airconditioning
+                    <FaCheck className="text-[#00a6fb]" /> Airconditioning
                   </span>
                 </div>
               </div>
@@ -389,7 +389,7 @@ export default function HotelPayment({
                   {hotel.reviewsCount} reviews
                 </span>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-[#2563eb] text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#00a6fb] text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
                 {hotel.ratingScore.toFixed(1)}
               </div>
             </div>
@@ -415,13 +415,13 @@ export default function HotelPayment({
                   }}
                   className={`block w-full pb-2 whitespace-nowrap text-center sm:text-left transition-colors relative px-0.5 overflow-hidden text-ellipsis ${
                     activeTab === tab.id
-                      ? "text-[#2563eb]"
+                      ? "text-[#00a6fb]"
                       : "text-neutral-500 hover:text-neutral-900"
                   }`}
                 >
                   {tab.label}
                   {activeTab === tab.id && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2563eb] rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#00a6fb] rounded-full" />
                   )}
                 </button>
               ))}
@@ -500,7 +500,7 @@ export default function HotelPayment({
 
                             <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
                               {room.breakfastIncluded && (
-                                <span className="inline-flex items-center gap-1 text-[#2563eb] font-semibold">
+                                <span className="inline-flex items-center gap-1 text-[#00a6fb] font-semibold">
                                   <FaUtensils className="text-xs" /> Breakfast Included
                                 </span>
                               )}
@@ -538,7 +538,7 @@ export default function HotelPayment({
                             <button
                               type="button"
                               onClick={() => setSelectedRoom(room.id)}
-                              className="bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-xs px-6 py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/20 flex-shrink-0"
+                              className="bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-xs px-6 py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/20 flex-shrink-0"
                             >
                               Book Now
                             </button>
@@ -567,7 +567,7 @@ export default function HotelPayment({
               </div>
 
               <div className="text-xs text-neutral-600 flex items-center gap-1.5">
-                <FaMapMarkerAlt className="text-[#2563eb] flex-shrink-0" />
+                <FaMapMarkerAlt className="text-[#00a6fb] flex-shrink-0" />
                 <span>
                   Ashkona, Hajj Camp, Dakshinkhan, 403, Haji Komoruddin Tower, 1230,
                   Dhaka, Dhaka Division
@@ -599,7 +599,7 @@ export default function HotelPayment({
                   <span className="text-xs font-bold text-neutral-700">
                     {hotel.ratingLabel}
                   </span>
-                  <span className="bg-[#2563eb] text-white text-xs font-bold px-2 py-0.5 rounded">
+                  <span className="bg-[#00a6fb] text-white text-xs font-bold px-2 py-0.5 rounded">
                     {hotel.ratingScore.toFixed(1)}
                   </span>
                 </div>
@@ -620,7 +620,7 @@ export default function HotelPayment({
                   <button
                     key={tag}
                     type="button"
-                    className="bg-white border border-neutral-200 text-neutral-700 hover:border-[#2563eb] px-3 py-1 rounded-lg font-medium transition-colors"
+                    className="bg-white border border-neutral-200 text-neutral-700 hover:border-[#00a6fb] px-3 py-1 rounded-lg font-medium transition-colors"
                   >
                     {tag}
                   </button>
@@ -674,10 +674,10 @@ export default function HotelPayment({
                 {/* Connectivity */}
                 <div className="space-y-2">
                   <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-1.5">
-                    <FaWifi className="text-[#2563eb]" /> Connectivity
+                    <FaWifi className="text-[#00a6fb]" /> Connectivity
                   </h3>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Highspeed
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Highspeed
                     Internet
                   </p>
                 </div>
@@ -685,30 +685,30 @@ export default function HotelPayment({
                 {/* Food & Drinks */}
                 <div className="space-y-2">
                   <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-1.5">
-                    <FaUtensils className="text-[#2563eb]" /> Food &amp; Drinks
+                    <FaUtensils className="text-[#00a6fb]" /> Food &amp; Drinks
                   </h3>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Restaurant
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Restaurant
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Snack Bar
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Snack Bar
                   </p>
                 </div>
 
                 {/* Transportation */}
                 <div className="space-y-2">
                   <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-1.5">
-                    <FaSuitcase className="text-[#2563eb]" /> Transportation
+                    <FaSuitcase className="text-[#00a6fb]" /> Transportation
                   </h3>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Airport
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Airport
                     Shuttle
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Car Rental
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Car Rental
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Shuttle
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Shuttle
                     Service
                   </p>
                 </div>
@@ -716,17 +716,17 @@ export default function HotelPayment({
                 {/* Facilities & Services */}
                 <div className="space-y-2">
                   <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb]" /> Facilities &amp;
+                    <FaCheck className="text-[#00a6fb]" /> Facilities &amp;
                     Services
                   </h3>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Airconditioning
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Airconditioning
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Room Service
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Room Service
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Non-smoking
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Non-smoking
                     Rooms
                   </p>
                 </div>
@@ -734,10 +734,10 @@ export default function HotelPayment({
                 {/* Parking */}
                 <div className="space-y-2">
                   <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-1.5">
-                    <FaParking className="text-[#2563eb]" /> Parking
+                    <FaParking className="text-[#00a6fb]" /> Parking
                   </h3>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Parking
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Parking
                     Available
                   </p>
                 </div>
@@ -745,10 +745,10 @@ export default function HotelPayment({
                 {/* Property Policies */}
                 <div className="space-y-2">
                   <h3 className="font-bold text-sm text-neutral-900 flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb]" /> Property Policies
+                    <FaCheck className="text-[#00a6fb]" /> Property Policies
                   </h3>
                   <p className="flex items-center gap-1.5">
-                    <FaCheck className="text-[#2563eb] text-[10px]" /> Pet-friendly
+                    <FaCheck className="text-[#00a6fb] text-[10px]" /> Pet-friendly
                   </p>
                 </div>
               </div>
@@ -794,7 +794,7 @@ export default function HotelPayment({
                   <span className="bg-white border border-neutral-200 rounded px-2.5 py-1 text-[11px] font-bold text-emerald-600">
                     Cash
                   </span>
-                  <span className="bg-white border border-neutral-200 rounded px-2.5 py-1 text-[11px] font-bold text-blue-700">
+                  <span className="bg-white border border-neutral-200 rounded px-2.5 py-1 text-[11px] font-bold text-blue-600">
                     VISA
                   </span>
                   <span className="bg-white border border-neutral-200 rounded px-2.5 py-1 text-[11px] font-bold text-red-600">
@@ -854,7 +854,7 @@ export default function HotelPayment({
                           {item.distance}
                         </p>
                         {item.breakfastIncluded && (
-                          <p className="text-[10px] font-semibold text-[#2563eb]">
+                          <p className="text-[10px] font-semibold text-[#00a6fb]">
                             ✓ Breakfast Included
                           </p>
                         )}

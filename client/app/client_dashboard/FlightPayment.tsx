@@ -56,7 +56,7 @@ interface FlightPaymentProps {
 
 // Default flight data
 const DEFAULT_OUTBOUND: FlightSegment = {
-  logoColor: "bg-[#2563eb]",
+  logoColor: "bg-[#00a6fb]",
   logoText: "BG",
   airline: "US-Bangla Airlines",
   flightNumber: "217",
@@ -312,7 +312,7 @@ export default function FlightPayment({
                     <button
                       type="button"
                       disabled
-                      className="shrink-0 bg-[#2563eb] text-white font-bold text-sm px-6 py-2.5 rounded-xl opacity-80 cursor-not-allowed select-none"
+                      className="shrink-0 bg-[#00a6fb] text-white font-bold text-sm px-6 py-2.5 rounded-xl opacity-80 cursor-not-allowed select-none"
                     >
                       Book
                     </button>

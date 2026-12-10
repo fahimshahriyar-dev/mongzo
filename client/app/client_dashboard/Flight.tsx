@@ -709,9 +709,9 @@ const FlightPageContent = () => {
             if (!cell.isCurrentMonth) {
               bgClass = "text-neutral-300 pointer-events-none";
             } else if (isDepart) {
-              bgClass = "bg-[#2563eb] text-white font-bold rounded-l-md shadow-sm";
+              bgClass = "bg-[#00a6fb] text-white font-bold rounded-l-md shadow-sm";
             } else if (isReturn) {
-              bgClass = "bg-[#2563eb] text-white font-bold rounded-r-md shadow-sm";
+              bgClass = "bg-[#00a6fb] text-white font-bold rounded-r-md shadow-sm";
             } else if (inRange) {
               bgClass = "bg-[#a3e892]/60 text-neutral-900";
             }
@@ -752,7 +752,7 @@ const FlightPageContent = () => {
           alignRight ? "right-0" : "left-0"
         }`}
       >
-        <div className="border border-[#2563eb] rounded-xl px-4 py-3 mb-5 ring-1 ring-[#2563eb] bg-white">
+        <div className="border border-[#00a6fb] rounded-xl px-4 py-3 mb-5 ring-1 ring-[#00a6fb] bg-white">
           <input
             type="text"
             placeholder={placeholder}
@@ -779,7 +779,7 @@ const FlightPageContent = () => {
                   }}
                   className={`text-left py-1 px-2 rounded-lg transition-colors truncate ${
                     isChittagong
-                      ? "bg-[#eff6ff] text-[#1d4ed8] font-semibold"
+                      ? "bg-[#e6f7ff] text-[#0090db] font-semibold"
                       : "hover:bg-neutral-100 hover:text-neutral-950"
                   }`}
                 >
@@ -899,7 +899,7 @@ const FlightPageContent = () => {
                 onClick={() => setFlightTripType("oneway")}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   flightTripType === "oneway"
-                    ? "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-bold"
+                    ? "bg-[#e6f7ff] text-[#0090db] border border-[#99e1ff] font-bold"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -910,7 +910,7 @@ const FlightPageContent = () => {
                 onClick={() => setFlightTripType("roundtrip")}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   flightTripType === "roundtrip"
-                    ? "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-bold"
+                    ? "bg-[#e6f7ff] text-[#0090db] border border-[#99e1ff] font-bold"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -921,7 +921,7 @@ const FlightPageContent = () => {
                 onClick={() => setFlightTripType("multicity")}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   flightTripType === "multicity"
-                    ? "bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-bold"
+                    ? "bg-[#e6f7ff] text-[#0090db] border border-[#99e1ff] font-bold"
                     : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
@@ -962,7 +962,7 @@ const FlightPageContent = () => {
                         }}
                         className={`flex-1 px-4 py-3 border-r border-neutral-200/80 cursor-pointer rounded-l-xl transition-all ${
                           multiCityActiveInput?.rowIdx === fIdx && multiCityActiveInput?.field === "from"
-                            ? "ring-2 ring-inset ring-[#2563eb] bg-white"
+                            ? "ring-2 ring-inset ring-[#00a6fb] bg-white"
                             : "hover:bg-neutral-50/50"
                         }`}
                       >
@@ -998,7 +998,7 @@ const FlightPageContent = () => {
                         }}
                         className={`flex-1 px-4 py-3 cursor-pointer rounded-r-xl transition-all ${
                           multiCityActiveInput?.rowIdx === fIdx && multiCityActiveInput?.field === "to"
-                            ? "ring-2 ring-inset ring-[#2563eb] bg-white"
+                            ? "ring-2 ring-inset ring-[#00a6fb] bg-white"
                             : "hover:bg-neutral-50/50"
                         }`}
                       >
@@ -1043,7 +1043,7 @@ const FlightPageContent = () => {
                           setMultiCityActiveInput(null);
                         }}
                         className={`border rounded-xl bg-white px-4 py-3 flex items-center justify-between cursor-pointer transition-all ${
-                          multiCityDateIdx === fIdx ? "border-[#2563eb] ring-1 ring-[#2563eb]" : "border-neutral-200"
+                          multiCityDateIdx === fIdx ? "border-[#00a6fb] ring-1 ring-[#00a6fb]" : "border-neutral-200"
                         }`}
                       >
                         {flightRow.departDate ? (
@@ -1108,7 +1108,7 @@ const FlightPageContent = () => {
                       {/* Multi-city Calendar Popover */}
                       {multiCityDateIdx === fIdx && (
                         <div className="absolute top-full right-0 mt-2 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-5 w-[95vw] max-w-[620px] animate-in fade-in zoom-in-95 duration-150">
-                          <div className="border border-[#2563eb] rounded-xl overflow-hidden mb-4 p-3 bg-neutral-50/50">
+                          <div className="border border-[#00a6fb] rounded-xl overflow-hidden mb-4 p-3 bg-neutral-50/50">
                             <span className="block text-xs sm:text-sm font-bold text-neutral-900">
                               {flightRow.departDate ? formatDisplayDate(flightRow.departDate) : "Select date"}
                             </span>
@@ -1179,7 +1179,7 @@ const FlightPageContent = () => {
                       { from: "", to: "", departDate: null },
                     ])
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#2563eb] text-[#1d4ed8] hover:bg-[#eff6ff]/50 text-xs sm:text-[13px] font-bold transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#00a6fb] text-[#0090db] hover:bg-[#e6f7ff]/50 text-xs sm:text-[13px] font-bold transition-all"
                 >
                   <FaPlus className="text-[11px]" />
                   <span>Add flight</span>
@@ -1203,7 +1203,7 @@ const FlightPageContent = () => {
                   }}
                   className={`flex-1 flex items-center gap-2 px-3.5 py-3 border-r border-neutral-200/80 cursor-pointer rounded-l-xl transition-all ${
                     isFlightFromOpen
-                      ? "ring-2 ring-inset ring-[#2563eb] bg-white"
+                      ? "ring-2 ring-inset ring-[#00a6fb] bg-white"
                       : "hover:bg-neutral-50/50"
                   }`}
                 >
@@ -1254,7 +1254,7 @@ const FlightPageContent = () => {
                   }}
                   className={`flex-1 flex items-center px-4 py-3 cursor-pointer rounded-r-xl transition-all ${
                     isFlightToOpen
-                      ? "ring-2 ring-inset ring-[#2563eb] bg-white"
+                      ? "ring-2 ring-inset ring-[#00a6fb] bg-white"
                       : "hover:bg-neutral-50/50"
                   }`}
                 >
@@ -1314,7 +1314,7 @@ const FlightPageContent = () => {
                       setIsFlightPaymentOpen(false);
                     }}
                     className={`border rounded-xl bg-white overflow-hidden cursor-pointer px-4 py-3 flex items-center justify-between transition-all ${
-                      isFlightDateOpen ? "border-[#2563eb] ring-1 ring-[#2563eb]" : "border-neutral-200"
+                      isFlightDateOpen ? "border-[#00a6fb] ring-1 ring-[#00a6fb]" : "border-neutral-200"
                     }`}
                   >
                     <span className="text-xs sm:text-[13px] font-bold text-neutral-800 truncate">
@@ -1359,7 +1359,7 @@ const FlightPageContent = () => {
                       setIsFlightPaymentOpen(false);
                     }}
                     className={`grid grid-cols-2 border rounded-xl bg-white overflow-hidden cursor-pointer ${
-                      isFlightDateOpen ? "border-[#2563eb] ring-1 ring-[#2563eb]" : "border-neutral-200"
+                      isFlightDateOpen ? "border-[#00a6fb] ring-1 ring-[#00a6fb]" : "border-neutral-200"
                     }`}
                   >
                     {/* Depart Date */}
@@ -1422,8 +1422,8 @@ const FlightPageContent = () => {
                 {isFlightDateOpen && (
                   <div className="absolute top-full right-0 sm:left-[-100px] mt-2 z-50 bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-5 w-[95vw] max-w-[620px] animate-in fade-in zoom-in-95 duration-150">
                     {/* Active Selection Header */}
-                    <div className={`grid ${flightTripType === "oneway" ? "grid-cols-1" : "grid-cols-2"} border border-[#2563eb] rounded-xl overflow-hidden mb-4`}>
-                      <div className="p-3 border-r border-[#2563eb]/30 bg-neutral-50/50">
+                    <div className={`grid ${flightTripType === "oneway" ? "grid-cols-1" : "grid-cols-2"} border border-[#00a6fb] rounded-xl overflow-hidden mb-4`}>
+                      <div className="p-3 border-r border-[#00a6fb]/30 bg-neutral-50/50">
                         <span className="block text-xs sm:text-sm font-bold text-neutral-900">
                           {formatDisplayDate(flightDepartDate)}
                         </span>
@@ -1495,7 +1495,7 @@ const FlightPageContent = () => {
                   onClick={() => setFlightDirectOnly(!flightDirectOnly)}
                   className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${
                     flightDirectOnly
-                      ? "bg-[#2563eb] border-[#2563eb] text-white"
+                      ? "bg-[#00a6fb] border-[#00a6fb] text-white"
                       : "border-neutral-300 bg-white"
                   }`}
                 >
@@ -1632,7 +1632,7 @@ const FlightPageContent = () => {
                         <button
                           type="button"
                           onClick={() => setIsFlightPassengersOpen(false)}
-                          className="text-xs font-bold text-[#2563eb] hover:text-[#1d4ed8] px-2 py-1"
+                          className="text-xs font-bold text-[#00a6fb] hover:text-[#0090db] px-2 py-1"
                         >
                           Apply
                         </button>
@@ -1682,7 +1682,7 @@ const FlightPageContent = () => {
                         >
                           <span>{item}</span>
                           {flightCabinClass === item && (
-                            <FiCheck className="text-[#2563eb] text-sm stroke-[3]" />
+                            <FiCheck className="text-[#00a6fb] text-sm stroke-[3]" />
                           )}
                         </div>
                       ))}
@@ -1731,7 +1731,7 @@ const FlightPageContent = () => {
                         >
                           <span>{type}</span>
                           {flightPaymentTypes === type && (
-                            <FiCheck className="text-[#2563eb] text-xs" />
+                            <FiCheck className="text-[#00a6fb] text-xs" />
                           )}
                         </div>
                       ))}
@@ -1743,7 +1743,7 @@ const FlightPageContent = () => {
               <button
                 type="button"
                 onClick={handleFlightSearch}
-                className="bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm px-10 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
+                className="bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm px-10 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
               >
                 Search
               </button>
@@ -1767,7 +1767,7 @@ const FlightPageContent = () => {
                     setNoOvernightFilter(false);
                     setFlightDirectOnly(false);
                   }}
-                  className="text-xs text-[#2563eb] font-bold hover:underline"
+                  className="text-xs text-[#00a6fb] font-bold hover:underline"
                 >
                   Clear
                 </button>
@@ -1785,7 +1785,7 @@ const FlightPageContent = () => {
                       type="checkbox"
                       checked={checkedBagFilter}
                       onChange={(e) => setCheckedBagFilter(e.target.checked)}
-                      className="accent-[#2563eb] rounded"
+                      className="accent-[#00a6fb] rounded"
                     />
                     <span>Checked Bag</span>
                   </div>
@@ -1821,7 +1821,7 @@ const FlightPageContent = () => {
                                 selectedStops.filter((x) => x !== s.id),
                               );
                           }}
-                          className="accent-[#2563eb] rounded"
+                          className="accent-[#00a6fb] rounded"
                         />
                         <span>{s.label}</span>
                       </div>
@@ -1855,7 +1855,7 @@ const FlightPageContent = () => {
                   step={5000}
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
-                  className="w-full accent-[#2563eb] cursor-pointer"
+                  className="w-full accent-[#00a6fb] cursor-pointer"
                 />
               </div>
 
@@ -1871,21 +1871,21 @@ const FlightPageContent = () => {
                       type="checkbox"
                       checked={noOvernightFilter}
                       onChange={(e) => setNoOvernightFilter(e.target.checked)}
-                      className="accent-[#2563eb] rounded"
+                      className="accent-[#00a6fb] rounded"
                     />
                     <span>No overnight flights</span>
                   </label>
                   <label className="flex items-center gap-2 text-xs text-neutral-700 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="accent-[#2563eb] rounded"
+                      className="accent-[#00a6fb] rounded"
                     />
                     <span>No long stop-overs (up to 4hrs)</span>
                   </label>
                   <label className="flex items-center gap-2 text-xs text-neutral-700 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="accent-[#2563eb] rounded"
+                      className="accent-[#00a6fb] rounded"
                     />
                     <span>No self-transfer</span>
                   </label>
@@ -1902,28 +1902,28 @@ const FlightPageContent = () => {
                   {flightOrigin || "Dhaka"} → {flightDestination || "Jeddah"}
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 text-center text-xs">
-                  <div className="border border-neutral-200 rounded-lg p-2 hover:border-[#2563eb] cursor-pointer">
+                  <div className="border border-neutral-200 rounded-lg p-2 hover:border-[#00a6fb] cursor-pointer">
                     <FaMoon className="mx-auto text-neutral-400 text-xs mb-1" />
                     <p className="text-[10px] font-bold text-neutral-800">
                       00:00 - 06:00
                     </p>
                     <p className="text-[9px] text-neutral-400">৳122,473</p>
                   </div>
-                  <div className="border border-neutral-200 rounded-lg p-2 hover:border-[#2563eb] cursor-pointer">
+                  <div className="border border-neutral-200 rounded-lg p-2 hover:border-[#00a6fb] cursor-pointer">
                     <FaSun className="mx-auto text-amber-500 text-xs mb-1" />
                     <p className="text-[10px] font-bold text-neutral-800">
                       06:00 - 12:00
                     </p>
                     <p className="text-[9px] text-neutral-400">৳121,105</p>
                   </div>
-                  <div className="border border-neutral-200 rounded-lg p-2 hover:border-[#2563eb] cursor-pointer">
+                  <div className="border border-neutral-200 rounded-lg p-2 hover:border-[#00a6fb] cursor-pointer">
                     <FaSun className="mx-auto text-amber-500 text-xs mb-1" />
                     <p className="text-[10px] font-bold text-neutral-800">
                       12:00 - 18:00
                     </p>
                     <p className="text-[9px] text-neutral-400">৳122,774</p>
                   </div>
-                  <div className="border border-neutral-200 rounded-lg p-2 hover:border-[#2563eb] cursor-pointer">
+                  <div className="border border-neutral-200 rounded-lg p-2 hover:border-[#00a6fb] cursor-pointer">
                     <FaMoon className="mx-auto text-neutral-400 text-xs mb-1" />
                     <p className="text-[10px] font-bold text-neutral-800">
                       18:00 - 24:00
@@ -1967,7 +1967,7 @@ const FlightPageContent = () => {
                                 selectedAirlines.filter((x) => x !== a.name),
                               );
                           }}
-                          className="accent-[#2563eb] rounded"
+                          className="accent-[#00a6fb] rounded"
                         />
                         <span className="truncate max-w-[120px]">{a.name}</span>
                       </div>
@@ -1982,9 +1982,9 @@ const FlightPageContent = () => {
           </div>
 
           {/* Notify Me If Price Drops Banner */}
-          <div className="lg:col-span-3 lg:col-start-1 lg:row-start-2 bg-[#F5F5F5] backdrop-blur-lg rounded-2xl border border-neutral-200/90 p-3.5 flex items-center justify-between shadow-sm cursor-pointer hover:border-[#2563eb] hover:bg-white transition-all">
+          <div className="lg:col-span-3 lg:col-start-1 lg:row-start-2 bg-[#F5F5F5] backdrop-blur-lg rounded-2xl border border-neutral-200/90 p-3.5 flex items-center justify-between shadow-sm cursor-pointer hover:border-[#00a6fb] hover:bg-white transition-all">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-[#00a6fb] text-white flex items-center justify-center">
                 <FaBell className="text-sm" />
               </div>
               <div>
@@ -2014,7 +2014,7 @@ const FlightPageContent = () => {
                   }`}
                 >
                   <p className="text-xs">Recommended</p>
-                  <p className="text-xs font-bold text-[#2563eb]">৳121,604</p>
+                  <p className="text-xs font-bold text-[#00a6fb]">৳121,604</p>
                 </button>
 
                 {/* Cheapest */}
@@ -2023,7 +2023,7 @@ const FlightPageContent = () => {
                   onClick={() => setSortOption("cheapest")}
                   className={`px-5 py-2 text-left transition-colors ${
                     sortOption === "cheapest"
-                      ? "border-b-2 border-[#2563eb] font-bold text-neutral-900"
+                      ? "border-b-2 border-[#00a6fb] font-bold text-neutral-900"
                       : "text-neutral-600 hover:text-neutral-900"
                   }`}
                 >
@@ -2037,7 +2037,7 @@ const FlightPageContent = () => {
                   onClick={() => setSortOption("fastest")}
                   className={`px-5 py-2 text-left transition-colors ${
                     sortOption === "fastest"
-                      ? "border-b-2 border-[#2563eb] font-bold text-neutral-900"
+                      ? "border-b-2 border-[#00a6fb] font-bold text-neutral-900"
                       : "text-neutral-600 hover:text-neutral-900"
                   }`}
                 >
@@ -2258,9 +2258,9 @@ const FlightPageContent = () => {
                                 flight.badge === "Best Value"
                                   ? "bg-amber-100 text-amber-800"
                                   : flight.badge === "Cheapest"
-                                    ? "bg-blue-100 text-blue-800"
+                                    ? "bg-blue-600 text-white"
                                     : flight.badge === "Cheapest Direct"
-                                      ? "bg-sky-100 text-sky-800"
+                                      ? "bg-sky-600 text-white"
                                       : "bg-neutral-100 text-neutral-700"
                               }`}
                             >
@@ -2280,7 +2280,7 @@ const FlightPageContent = () => {
 
                         <button
                           type="button"
-                          className="mt-2 bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-sm"
+                          className="mt-2 bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-sm"
                           onClick={() =>
                             router.push(
                               `/flights/payment?id=${flight.id}&origin=${encodeURIComponent(flightOrigin)}&destination=${encodeURIComponent(flightDestination)}&tripType=${flightTripType}&passengers=${totalFlightPassengers}`

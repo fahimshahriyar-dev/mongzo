@@ -321,7 +321,7 @@ export default function ESimSection({ selectedDestination }: ESimSectionProps) {
 
                     {/* Travelers recommend note */}
                     {card.recommendNote && (
-                      <p className="text-[11px] font-medium text-teal-600 mt-2">
+                      <p className="text-[11px] font-medium text-blue-600 mt-2">
                         {card.recommendNote}
                       </p>
                     )}

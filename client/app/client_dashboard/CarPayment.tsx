@@ -211,7 +211,7 @@ export default function CarPayment({
               <button
                 type="button"
                 onClick={() => router.back()}
-                className="text-[#2563eb] hover:underline font-medium"
+                className="text-[#00a6fb] hover:underline font-medium"
               >
                 Back to search results
               </button>
@@ -227,7 +227,7 @@ export default function CarPayment({
 
           {/* Stepper bar */}
           <div className="w-full grid grid-cols-3 gap-2 mb-8">
-            <div className="h-1.5 rounded-full bg-[#2563eb]" />
+            <div className="h-1.5 rounded-full bg-[#00a6fb]" />
             <div className="h-1.5 rounded-full bg-neutral-200" />
             <div className="h-1.5 rounded-full bg-neutral-200" />
           </div>
@@ -250,35 +250,35 @@ export default function CarPayment({
 
                     <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs text-neutral-700 mb-4">
                       <div className="flex items-center gap-2">
-                        <FaUser className="text-[#2563eb]" />
+                        <FaUser className="text-[#00a6fb]" />
                         <span>{selectedCar.seats} seats</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaCheck className="text-[#2563eb]" />
+                        <FaCheck className="text-[#00a6fb]" />
                         <span>{selectedCar.mileage}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaDoorOpen className="text-[#2563eb]" />
+                        <FaDoorOpen className="text-[#00a6fb]" />
                         <span>{selectedCar.doors} doors</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaSuitcase className="text-[#2563eb]" />
+                        <FaSuitcase className="text-[#00a6fb]" />
                         <span>
                           {selectedCar.bags} {selectedCar.bags === 1 ? "bag" : "bags"}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaCog className="text-[#2563eb]" />
+                        <FaCog className="text-[#00a6fb]" />
                         <span>{selectedCar.transmission}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <FaGasPump className="text-[#2563eb]" />
+                        <FaGasPump className="text-[#00a6fb]" />
                         <span>{selectedCar.fuel}</span>
                       </div>
                     </div>
 
                     <p className="text-xs text-neutral-600 mb-2">• {selectedCar.pickupPolicy}</p>
-                    <p className="text-xs font-semibold text-[#2563eb] flex items-center gap-1.5">
+                    <p className="text-xs font-semibold text-[#00a6fb] flex items-center gap-1.5">
                       <FaCheck /> Free cancellation
                     </p>
                   </div>
@@ -309,7 +309,7 @@ export default function CarPayment({
                         onClick={() => setSelectedPlan(plan.id)}
                         className={`bg-[#F5F5F5] rounded-2xl border p-5 cursor-pointer transition-all ${
                           isSelected
-                            ? "border-[#2563eb] ring-2 ring-[#2563eb]/20 shadow-sm"
+                            ? "border-[#00a6fb] ring-2 ring-[#00a6fb]/20 shadow-sm"
                             : "border-neutral-200 hover:border-neutral-300"
                         }`}
                       >
@@ -317,7 +317,7 @@ export default function CarPayment({
                           <div className="flex items-center gap-2">
                             <FaShieldAlt
                               className={`text-base ${
-                                isSelected ? "text-[#2563eb]" : "text-neutral-400"
+                                isSelected ? "text-[#00a6fb]" : "text-neutral-400"
                               }`}
                             />
                             <span className="font-bold text-base text-neutral-900">
@@ -340,7 +340,7 @@ export default function CarPayment({
                             <div
                               className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
                                 isSelected
-                                  ? "border-[#2563eb] bg-[#2563eb]"
+                                  ? "border-[#00a6fb] bg-[#00a6fb]"
                                   : "border-neutral-300 bg-white"
                               }`}
                             >
@@ -353,7 +353,7 @@ export default function CarPayment({
                         <div className="border-t border-neutral-200/80 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-700">
                           {plan.features.map((feat, idx) => (
                             <div key={idx} className="flex items-center gap-2">
-                              <FaCheck className="text-[#2563eb] text-[10px] flex-shrink-0" />
+                              <FaCheck className="text-[#00a6fb] text-[10px] flex-shrink-0" />
                               <span>{feat}</span>
                             </div>
                           ))}
@@ -370,7 +370,7 @@ export default function CarPayment({
                   <h3 className="text-xl font-bold text-neutral-900">Add-ons</h3>
                   <button
                     type="button"
-                    className="text-xs font-semibold text-[#2563eb] hover:underline"
+                    className="text-xs font-semibold text-[#00a6fb] hover:underline"
                   >
                     + Show more
                   </button>
@@ -417,7 +417,7 @@ export default function CarPayment({
                             <button
                               type="button"
                               onClick={() => handleAddonDelta(addon.id, 1)}
-                              className="text-[#2563eb] hover:text-[#1d4ed8] transition-colors p-1"
+                              className="text-[#00a6fb] hover:text-[#0090db] transition-colors p-1"
                             >
                               <FaPlus className="text-[10px]" />
                             </button>
@@ -432,7 +432,7 @@ export default function CarPayment({
               {/* Supplied by Section */}
               <div className="bg-[#F5F5F5] rounded-2xl border border-neutral-200 p-6 shadow-sm">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="px-3 py-1 bg-[#2563eb] text-white text-xs font-bold rounded">
+                  <span className="px-3 py-1 bg-[#00a6fb] text-white text-xs font-bold rounded">
                     {selectedCar.supplier}
                   </span>
                   <h4 className="text-base font-bold text-neutral-900">
@@ -451,7 +451,7 @@ export default function CarPayment({
 
                   <div className="flex-1 space-y-3 text-xs text-neutral-700">
                     <div className="flex items-start gap-2.5">
-                      <FaCheck className="text-[#2563eb] mt-0.5 flex-shrink-0" />
+                      <FaCheck className="text-[#00a6fb] mt-0.5 flex-shrink-0" />
                       <div>
                         <span className="font-bold text-neutral-900">$1,153.71 financial liability</span>
                         <p className="text-neutral-500 mt-0.5">Basic excess apply on damage</p>
@@ -459,7 +459,7 @@ export default function CarPayment({
                     </div>
 
                     <div className="flex items-start gap-2.5">
-                      <FaCheck className="text-[#2563eb] mt-0.5 flex-shrink-0" />
+                      <FaCheck className="text-[#00a6fb] mt-0.5 flex-shrink-0" />
                       <div>
                         <span className="font-bold text-neutral-900">Loss damage waiver</span>
                         <p className="text-neutral-500 mt-0.5">
@@ -469,7 +469,7 @@ export default function CarPayment({
                     </div>
 
                     <div className="flex items-start gap-2.5">
-                      <FaCheck className="text-[#2563eb] mt-0.5 flex-shrink-0" />
+                      <FaCheck className="text-[#00a6fb] mt-0.5 flex-shrink-0" />
                       <div>
                         <span className="font-bold text-neutral-900">Taxes and fees</span>
                         <p className="text-neutral-500 mt-0.5">No hidden charges at the desk</p>
@@ -481,7 +481,7 @@ export default function CarPayment({
                 <div className="mt-4 pt-4 border-t border-neutral-200 flex items-center justify-between">
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 text-xs text-[#2563eb] hover:underline font-semibold"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#00a6fb] hover:underline font-semibold"
                   >
                     <FaInfoCircle /> Important info
                   </button>
@@ -496,7 +496,7 @@ export default function CarPayment({
                   <h3 className="text-base font-bold text-neutral-900">Pick-up &amp; drop-off</h3>
                   <button
                     type="button"
-                    className="text-xs font-semibold text-[#2563eb] hover:underline"
+                    className="text-xs font-semibold text-[#00a6fb] hover:underline"
                   >
                     Map &rarr;
                   </button>
@@ -505,11 +505,11 @@ export default function CarPayment({
                 {/* Timeline pick-up & drop-off */}
                 <div className="relative py-4 space-y-6">
                   {/* Vertical line connecting the two dots */}
-                  <div className="absolute left-[7px] top-[26px] bottom-[26px] w-[2px] bg-[#2563eb]" />
+                  <div className="absolute left-[7px] top-[26px] bottom-[26px] w-[2px] bg-[#00a6fb]" />
 
                   {/* Pick up */}
                   <div className="flex items-start gap-3 relative z-10">
-                    <div className="w-4 h-4 rounded-full bg-white border-2 border-[#2563eb] flex-shrink-0 mt-0.5" />
+                    <div className="w-4 h-4 rounded-full bg-white border-2 border-[#00a6fb] flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="text-xs font-semibold text-neutral-900">
                         {formatTripDate(pDate, pickupTime)}
@@ -520,7 +520,7 @@ export default function CarPayment({
 
                   {/* Drop off */}
                   <div className="flex items-start gap-3 relative z-10">
-                    <div className="w-4 h-4 rounded-full bg-white border-2 border-[#2563eb] flex-shrink-0 mt-0.5" />
+                    <div className="w-4 h-4 rounded-full bg-white border-2 border-[#00a6fb] flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="text-xs font-semibold text-neutral-900">
                         {formatTripDate(dDate, dropoffTime)}
@@ -569,7 +569,7 @@ export default function CarPayment({
 
                   <button
                     type="button"
-                    className="text-xs text-[#2563eb] hover:underline font-semibold flex items-center gap-1"
+                    className="text-xs text-[#00a6fb] hover:underline font-semibold flex items-center gap-1"
                   >
                     <FaInfoCircle className="text-[10px]" /> View price details
                   </button>
@@ -585,7 +585,7 @@ export default function CarPayment({
 
                 {/* Pickup note */}
                 <div className="mt-4 bg-white border border-neutral-200 rounded-xl p-3 text-[11px] text-neutral-600 flex items-start gap-2">
-                  <FaInfoCircle className="text-[#2563eb] text-sm mt-0.5 flex-shrink-0" />
+                  <FaInfoCircle className="text-[#00a6fb] text-sm mt-0.5 flex-shrink-0" />
                   <span>
                     Please note the amount payable on pickup will be charged in EUR. (~€
                     {(grandTotal * 0.91).toFixed(2)})
@@ -595,7 +595,7 @@ export default function CarPayment({
                 {/* Continue to checkout button */}
                 <button
                   type="button"
-                  className="w-full mt-5 bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.98] text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-md shadow-blue-500/20"
+                  className="w-full mt-5 bg-[#00a6fb] hover:bg-[#0090db] active:scale-[0.98] text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-md shadow-blue-500/20"
                 >
                   Continue to checkout
                 </button>

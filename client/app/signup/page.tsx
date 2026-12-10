@@ -236,7 +236,7 @@ const SignUp = () => {
               <button
                 type="submit"
                 disabled={isRegLoading}
-                className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.99] text-white font-semibold text-sm py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/25 disabled:opacity-50 mt-2"
+                className="w-full bg-[#00a6fb] hover:bg-[#0090db] active:scale-[0.99] text-white font-semibold text-sm py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/25 disabled:opacity-50 mt-2"
               >
                 {isRegLoading ? "Creating Account..." : "Sign Up"}
               </button>
@@ -273,7 +273,7 @@ const SignUp = () => {
               {/* Footer link */}
               <p className="text-center text-xs text-slate-600 pt-3">
                 Already have an account?{" "}
-                <Link href="/signin" className="text-[#2563eb] font-semibold hover:underline">
+                <Link href="/signin" className="text-[#00a6fb] font-semibold hover:underline">
                   Sign In
                 </Link>
               </p>
@@ -282,7 +282,7 @@ const SignUp = () => {
         ) : (
           /* Activation Verification Step */
           <div className="text-center">
-            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-[#2563eb] flex items-center justify-center mx-auto mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-[#00a6fb] flex items-center justify-center mx-auto mb-4">
               <FaShieldAlt className="text-2xl" />
             </div>
             <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
@@ -313,7 +313,7 @@ const SignUp = () => {
               <button
                 type="submit"
                 disabled={isActLoading}
-                className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.99] text-white font-semibold text-sm py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/25 disabled:opacity-50"
+                className="w-full bg-[#00a6fb] hover:bg-[#0090db] active:scale-[0.99] text-white font-semibold text-sm py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/25 disabled:opacity-50"
               >
                 {isActLoading ? "Verifying..." : "Verify & Activate Account"}
               </button>

@@ -217,7 +217,7 @@ function SquareCardsGrid({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {visibleItems.map((item) => {
           const card = (
-            <div className="group relative aspect-square overflow-hidden rounded-2xl border border-neutral-200/80 shadow-sm hover:shadow-lg hover:border-[#2563eb]/40 transition-all">
+            <div className="group relative aspect-square overflow-hidden rounded-2xl border border-neutral-200/80 shadow-sm hover:shadow-lg hover:border-[#00a6fb]/40 transition-all">
               <img
                 src={item.image}
                 alt={item.title}
@@ -244,7 +244,7 @@ function SquareCardsGrid({
                   ) : (
                     <span />
                   )}
-                  <span className="shrink-0 rounded-full bg-white/95 group-hover:bg-white px-3 py-1.5 text-[10px] sm:text-xs font-bold text-[#2563eb] transition-colors">
+                  <span className="shrink-0 rounded-full bg-white/95 group-hover:bg-white px-3 py-1.5 text-[10px] sm:text-xs font-bold text-[#00a6fb] transition-colors">
                     View details
                   </span>
                 </div>
@@ -277,7 +277,7 @@ function SquareCardsGrid({
           <button
             type="button"
             onClick={() => setVisibleRows((rows) => rows + 2)}
-            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-semibold transition-all active:scale-95 shadow-md shadow-blue-500/20"
+            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#00a6fb] hover:bg-[#0090db] text-white text-sm font-semibold transition-all active:scale-95 shadow-md shadow-blue-500/20"
           >
             See more
           </button>
@@ -297,7 +297,7 @@ const SectionHeading = ({
   subtitle: string;
 }) => (
   <div className="max-w-3xl mx-auto text-center mb-8">
-    <span className="text-xs uppercase font-bold text-[#2563eb] tracking-wider block mb-1">
+    <span className="text-xs uppercase font-bold text-[#00a6fb] tracking-wider block mb-1">
       {eyebrow}
     </span>
     <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
@@ -359,7 +359,7 @@ export default function TravelGuide() {
             <div className="flex items-center gap-2 text-xs text-neutral-500 font-medium">
               <Link
                 href="/travel-guides/suggestions"
-                className="hover:text-[#2563eb] transition-colors"
+                className="hover:text-[#00a6fb] transition-colors"
               >
                 Travel Guides
               </Link>
@@ -375,7 +375,7 @@ export default function TravelGuide() {
               )}&country=${encodeURIComponent(countryParam)}`}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs sm:text-sm font-semibold transition-all active:scale-95"
             >
-              <FaArrowLeft size={11} className="text-[#2563eb]" />
+              <FaArrowLeft size={11} className="text-[#00a6fb]" />
               <span>Back to {cityParam}</span>
             </Link>
           </div>
@@ -448,7 +448,7 @@ export default function TravelGuide() {
                 onClick={() => scrollFoods("left")}
                 disabled={!canScrollLeft}
                 aria-label="Previous foods"
-                className="absolute left-0 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#2563eb] border border-neutral-200 shadow-md hover:bg-[#2563eb] hover:text-white transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#2563eb] disabled:active:scale-100"
+                className="absolute left-0 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#00a6fb] border border-neutral-200 shadow-md hover:bg-[#00a6fb] hover:text-white transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#00a6fb] disabled:active:scale-100"
               >
                 <FaChevronLeft size={14} />
               </button>
@@ -487,7 +487,7 @@ export default function TravelGuide() {
                     <div
                       key={food.title}
                       data-food-card
-                      className="group flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-lg hover:border-[#2563eb]/30 transition-all sm:w-[48%] lg:w-[38%] xl:w-[31%]"
+                      className="group flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-lg hover:border-[#00a6fb]/30 transition-all sm:w-[48%] lg:w-[38%] xl:w-[31%]"
                     >
                       {imageFirst ? (
                         <>
@@ -510,7 +510,7 @@ export default function TravelGuide() {
                 onClick={() => scrollFoods("right")}
                 disabled={!canScrollRight}
                 aria-label="Next foods"
-                className="absolute right-0 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#2563eb] border border-neutral-200 shadow-md hover:bg-[#2563eb] hover:text-white transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#2563eb] disabled:active:scale-100"
+                className="absolute right-0 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#00a6fb] border border-neutral-200 shadow-md hover:bg-[#00a6fb] hover:text-white transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#00a6fb] disabled:active:scale-100"
               >
                 <FaChevronRight size={14} />
               </button>

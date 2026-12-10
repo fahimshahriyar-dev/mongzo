@@ -37,8 +37,8 @@ export default function About() {
             <div className="lg:col-span-7 space-y-6">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
-                <span className="text-xs uppercase font-bold tracking-wider text-[#2563eb]">
+                <span className="w-2 h-2 rounded-full bg-[#00a6fb] animate-pulse" />
+                <span className="text-xs uppercase font-bold tracking-wider text-[#00a6fb]">
                   About Mongzo
                 </span>
               </div>
@@ -47,7 +47,7 @@ export default function About() {
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold text-neutral-900 tracking-tight leading-[1.12]">
                 Every trip you take, <br className="hidden sm:block" />
                 booked in{" "}
-                <span className="text-[#2563eb]">
+                <span className="text-[#00a6fb]">
                   one place.
                 </span>
               </h1>
@@ -63,7 +63,7 @@ export default function About() {
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link
                   href="/hotels"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/25"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/25"
                 >
                   <span>Find a stay</span>
                   <FaArrowRight size={13} />
@@ -79,15 +79,15 @@ export default function About() {
               {/* Quick Trust Badges */}
               <div className="pt-6 flex flex-wrap items-center gap-6 text-xs font-medium text-neutral-500 border-t border-neutral-200/70">
                 <div className="flex items-center gap-1.5">
-                  <FiCheckCircle className="text-[#2563eb] text-sm" />
+                  <FiCheckCircle className="text-[#00a6fb] text-sm" />
                   <span>Verified Hotels & Stays</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <FiCheckCircle className="text-[#2563eb] text-sm" />
+                  <FiCheckCircle className="text-[#00a6fb] text-sm" />
                   <span>Real-time Flight Tracking</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <FiCheckCircle className="text-[#2563eb] text-sm" />
+                  <FiCheckCircle className="text-[#00a6fb] text-sm" />
                   <span>Instant Local Confirmation</span>
                 </div>
               </div>
@@ -112,7 +112,7 @@ export default function About() {
                   {/* Floating Trust Pill */}
                   <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3 border border-neutral-100 shadow-md flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-blue-100 text-[#2563eb] flex items-center justify-center font-bold text-xs">
+                      <div className="w-8 h-8 rounded-full bg-blue-100 text-[#00a6fb] flex items-center justify-center font-bold text-xs">
                         M
                       </div>
                       <div>
@@ -120,7 +120,7 @@ export default function About() {
                         <p className="text-[11px] text-neutral-500 mt-0.5">Top-rated agency in BD</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 text-[#2563eb] font-bold text-xs">
+                    <div className="flex items-center gap-1 text-[#00a6fb] font-bold text-xs">
                       <FaStar className="text-amber-400" />
                       <span>4.9 / 5</span>
                     </div>
@@ -137,26 +137,26 @@ export default function About() {
         <section className="py-12 bg-white">
           <div className="container-page">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              <div className="bg-[#f5f5f5] rounded-2xl p-6 border border-neutral-200/60 shadow-sm text-center md:text-left transition-all hover:bg-white hover:border-[#2563eb]/40 hover:shadow-md">
-                <p className="text-3xl sm:text-4xl font-extrabold text-[#2563eb]">100K+</p>
+              <div className="bg-[#f5f5f5] rounded-2xl p-6 border border-neutral-200/60 shadow-sm text-center md:text-left transition-all hover:bg-white hover:border-[#00a6fb]/40 hover:shadow-md">
+                <p className="text-3xl sm:text-4xl font-extrabold text-[#00a6fb]">100K+</p>
                 <p className="text-xs sm:text-sm font-semibold text-neutral-800 mt-1">Travelers booked</p>
                 <p className="text-[11px] text-neutral-500 mt-0.5">Across domestic & global journeys</p>
               </div>
 
-              <div className="bg-[#f5f5f5] rounded-2xl p-6 border border-neutral-200/60 shadow-sm text-center md:text-left transition-all hover:bg-white hover:border-[#2563eb]/40 hover:shadow-md">
-                <p className="text-3xl sm:text-4xl font-extrabold text-[#2563eb]">500+</p>
+              <div className="bg-[#f5f5f5] rounded-2xl p-6 border border-neutral-200/60 shadow-sm text-center md:text-left transition-all hover:bg-white hover:border-[#00a6fb]/40 hover:shadow-md">
+                <p className="text-3xl sm:text-4xl font-extrabold text-[#00a6fb]">500+</p>
                 <p className="text-xs sm:text-sm font-semibold text-neutral-800 mt-1">Curated destinations</p>
                 <p className="text-[11px] text-neutral-500 mt-0.5">Handpicked hotels & verified stays</p>
               </div>
 
-              <div className="bg-[#f5f5f5] rounded-2xl p-6 border border-neutral-200/60 shadow-sm text-center md:text-left transition-all hover:bg-white hover:border-[#2563eb]/40 hover:shadow-md">
-                <p className="text-3xl sm:text-4xl font-extrabold text-[#2563eb]">24/7</p>
+              <div className="bg-[#f5f5f5] rounded-2xl p-6 border border-neutral-200/60 shadow-sm text-center md:text-left transition-all hover:bg-white hover:border-[#00a6fb]/40 hover:shadow-md">
+                <p className="text-3xl sm:text-4xl font-extrabold text-[#00a6fb]">24/7</p>
                 <p className="text-xs sm:text-sm font-semibold text-neutral-800 mt-1">Live customer support</p>
                 <p className="text-[11px] text-neutral-500 mt-0.5">Assistance in Bangla & English</p>
               </div>
 
-              <div className="bg-[#f5f5f5] rounded-2xl p-6 border border-neutral-200/60 shadow-sm text-center md:text-left transition-all hover:bg-white hover:border-[#2563eb]/40 hover:shadow-md">
-                <p className="text-3xl sm:text-4xl font-extrabold text-[#2563eb]">4.9 / 5</p>
+              <div className="bg-[#f5f5f5] rounded-2xl p-6 border border-neutral-200/60 shadow-sm text-center md:text-left transition-all hover:bg-white hover:border-[#00a6fb]/40 hover:shadow-md">
+                <p className="text-3xl sm:text-4xl font-extrabold text-[#00a6fb]">4.9 / 5</p>
                 <p className="text-xs sm:text-sm font-semibold text-neutral-800 mt-1">Guest rating score</p>
                 <p className="text-[11px] text-neutral-500 mt-0.5">Based on 15,000+ guest reviews</p>
               </div>
@@ -171,15 +171,15 @@ export default function About() {
           <div className="container-page grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             {/* Left Title & Hook */}
             <div className="lg:col-span-5">
-              <span className="text-xs uppercase font-bold text-[#2563eb] tracking-wider block mb-2">
+              <span className="text-xs uppercase font-bold text-[#00a6fb] tracking-wider block mb-2">
                 Our Purpose
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight leading-tight">
                 Why we started Mongzo
               </h2>
 
-              <div className="mt-6 pl-5 border-l-4 border-[#2563eb] bg-[#eff6ff] py-4 pr-5 rounded-r-2xl">
-                <p className="text-base sm:text-lg font-semibold text-[#1d4ed8] leading-snug">
+              <div className="mt-6 pl-5 border-l-4 border-[#00a6fb] bg-[#e6f7ff] py-4 pr-5 rounded-r-2xl">
+                <p className="text-base sm:text-lg font-semibold text-[#0090db] leading-snug">
                   Planning a trip should not need ten open browser tabs and three phone calls.
                 </p>
               </div>
@@ -209,7 +209,7 @@ export default function About() {
         <section className="py-16 md:py-20 bg-[#f5f5f5] border-t border-b border-neutral-200/60">
           <div className="container-page">
             <div className="max-w-2xl mb-12">
-              <span className="text-xs uppercase font-bold text-[#2563eb] tracking-wider block mb-1">
+              <span className="text-xs uppercase font-bold text-[#00a6fb] tracking-wider block mb-1">
                 All-In-One Platform
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight">
@@ -225,7 +225,7 @@ export default function About() {
               {/* Hotels */}
               <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 group">
                 <div className="md:w-1/4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563eb] flex items-center justify-center transition-colors group-hover:bg-[#2563eb] group-hover:text-white">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#00a6fb] flex items-center justify-center transition-colors group-hover:bg-[#00a6fb] group-hover:text-white">
                     <FaHotel size={20} />
                   </div>
                   <div>
@@ -241,7 +241,7 @@ export default function About() {
                 <div className="md:w-1/4 md:text-right">
                   <Link
                     href="/hotels"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#2563eb] hover:text-[#1d4ed8] transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#00a6fb] hover:text-[#0090db] transition-colors"
                   >
                     <span>Browse hotels</span>
                     <FiArrowRight size={15} />
@@ -252,7 +252,7 @@ export default function About() {
               {/* Apartments */}
               <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 group">
                 <div className="md:w-1/4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563eb] flex items-center justify-center transition-colors group-hover:bg-[#2563eb] group-hover:text-white">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#00a6fb] flex items-center justify-center transition-colors group-hover:bg-[#00a6fb] group-hover:text-white">
                     <FaBuilding size={20} />
                   </div>
                   <div>
@@ -268,7 +268,7 @@ export default function About() {
                 <div className="md:w-1/4 md:text-right">
                   <Link
                     href="/hotels"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#2563eb] hover:text-[#1d4ed8] transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#00a6fb] hover:text-[#0090db] transition-colors"
                   >
                     <span>Browse apartments</span>
                     <FiArrowRight size={15} />
@@ -279,7 +279,7 @@ export default function About() {
               {/* Flights */}
               <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 group">
                 <div className="md:w-1/4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563eb] flex items-center justify-center transition-colors group-hover:bg-[#2563eb] group-hover:text-white">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#00a6fb] flex items-center justify-center transition-colors group-hover:bg-[#00a6fb] group-hover:text-white">
                     <FaPlane size={20} />
                   </div>
                   <div>
@@ -295,7 +295,7 @@ export default function About() {
                 <div className="md:w-1/4 md:text-right">
                   <Link
                     href="/flights"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#2563eb] hover:text-[#1d4ed8] transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#00a6fb] hover:text-[#0090db] transition-colors"
                   >
                     <span>Search flights</span>
                     <FiArrowRight size={15} />
@@ -306,7 +306,7 @@ export default function About() {
               {/* Cars */}
               <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 group">
                 <div className="md:w-1/4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563eb] flex items-center justify-center transition-colors group-hover:bg-[#2563eb] group-hover:text-white">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#00a6fb] flex items-center justify-center transition-colors group-hover:bg-[#00a6fb] group-hover:text-white">
                     <FaCar size={20} />
                   </div>
                   <div>
@@ -322,7 +322,7 @@ export default function About() {
                 <div className="md:w-1/4 md:text-right">
                   <Link
                     href="/cars"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#2563eb] hover:text-[#1d4ed8] transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#00a6fb] hover:text-[#0090db] transition-colors"
                   >
                     <span>Find a car</span>
                     <FiArrowRight size={15} />
@@ -339,7 +339,7 @@ export default function About() {
         <section className="py-16 md:py-24 bg-white">
           <div className="container-page">
             <div className="max-w-2xl mb-12">
-              <span className="text-xs uppercase font-bold text-[#2563eb] tracking-wider block mb-1">
+              <span className="text-xs uppercase font-bold text-[#00a6fb] tracking-wider block mb-1">
                 The Mongzo Promise
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight">
@@ -349,8 +349,8 @@ export default function About() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               {/* Feature 1 */}
-              <div className="p-7 rounded-2xl bg-[#f5f5f5] border border-neutral-200/70 hover:border-[#2563eb]/40 transition-colors">
-                <div className="w-11 h-11 rounded-xl bg-white text-[#2563eb] flex items-center justify-center shadow-sm mb-4">
+              <div className="p-7 rounded-2xl bg-[#f5f5f5] border border-neutral-200/70 hover:border-[#00a6fb]/40 transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-white text-[#00a6fb] flex items-center justify-center shadow-sm mb-4">
                   <FaTags size={18} />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-neutral-900">Clear prices upfront</h3>
@@ -360,8 +360,8 @@ export default function About() {
               </div>
 
               {/* Feature 2 */}
-              <div className="p-7 rounded-2xl bg-[#f5f5f5] border border-neutral-200/70 hover:border-[#2563eb]/40 transition-colors">
-                <div className="w-11 h-11 rounded-xl bg-white text-[#2563eb] flex items-center justify-center shadow-sm mb-4">
+              <div className="p-7 rounded-2xl bg-[#f5f5f5] border border-neutral-200/70 hover:border-[#00a6fb]/40 transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-white text-[#00a6fb] flex items-center justify-center shadow-sm mb-4">
                   <FiCheckCircle size={20} />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-neutral-900">Free cancellation on many stays</h3>
@@ -371,8 +371,8 @@ export default function About() {
               </div>
 
               {/* Feature 3 */}
-              <div className="p-7 rounded-2xl bg-[#f5f5f5] border border-neutral-200/70 hover:border-[#2563eb]/40 transition-colors">
-                <div className="w-11 h-11 rounded-xl bg-white text-[#2563eb] flex items-center justify-center shadow-sm mb-4">
+              <div className="p-7 rounded-2xl bg-[#f5f5f5] border border-neutral-200/70 hover:border-[#00a6fb]/40 transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-white text-[#00a6fb] flex items-center justify-center shadow-sm mb-4">
                   <FaHeadset size={18} />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-neutral-900">Support in your language</h3>
@@ -382,8 +382,8 @@ export default function About() {
               </div>
 
               {/* Feature 4 */}
-              <div className="p-7 rounded-2xl bg-[#f5f5f5] border border-neutral-200/70 hover:border-[#2563eb]/40 transition-colors">
-                <div className="w-11 h-11 rounded-xl bg-white text-[#2563eb] flex items-center justify-center shadow-sm mb-4">
+              <div className="p-7 rounded-2xl bg-[#f5f5f5] border border-neutral-200/70 hover:border-[#00a6fb]/40 transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-white text-[#00a6fb] flex items-center justify-center shadow-sm mb-4">
                   <FaShieldAlt size={18} />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-neutral-900">Secure & local payment</h3>
@@ -401,7 +401,7 @@ export default function About() {
         <section className="py-16 md:py-24 bg-[#f5f5f5] border-t border-neutral-200/70">
           <div className="container-page">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="text-xs uppercase font-bold text-[#2563eb] tracking-wider block mb-1">
+              <span className="text-xs uppercase font-bold text-[#00a6fb] tracking-wider block mb-1">
                 Our Team
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight">
@@ -418,31 +418,31 @@ export default function About() {
                 <div className="relative order-1 min-h-[320px] sm:min-h-[420px] lg:min-h-[480px]">
                   <Image
                     src="/assets/images/owner.jpeg"
-                    alt="Mohammad Hanif"
+                    alt="Muhammad Hanif"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-[#2563eb] shadow-sm">
+                  <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-[#00a6fb] shadow-sm">
                     Founder &amp; CEO
                   </span>
                 </div>
 
                 <div className="order-2 flex flex-col justify-center p-8 sm:p-10 lg:p-12">
-                  <span className="text-xs uppercase font-bold text-[#2563eb] tracking-wider">
+                  <span className="text-xs uppercase font-bold text-[#00a6fb] tracking-wider">
                     Leadership
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight mt-1">
-                    Mohammad Hanif
+                    Muhammad Hanif
                   </h3>
-                  <p className="text-sm sm:text-base text-[#2563eb] font-semibold mt-1">
-                    Founder &amp; Ceo of Mongzo
+                  <p className="text-sm sm:text-base text-[#00a6fb] font-semibold mt-1">
+                    Founder &amp; CEO of Mongzo
                   </p>
 
-                  <div className="mt-6 pl-5 border-l-2 border-[#2563eb]/30 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
+                  <div className="mt-6 pl-5 border-l-2 border-[#00a6fb]/30 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
                     <p>
-                      Mohammad Hanif is the Founder &amp; CEO of Mongzo.
+                      Muhammad Hanif is the Founder &amp; CEO of Mongzo.
                     </p>
                     <p>
                       With a clear vision and strong leadership, he built Mongzo
@@ -469,23 +469,23 @@ export default function About() {
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-[#2563eb] shadow-sm">
+                  <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-[#00a6fb] shadow-sm">
                     Head of Operation
                   </span>
                 </div>
 
                 <div className="order-2 lg:order-1 flex flex-col justify-center p-8 sm:p-10 lg:p-12">
-                  <span className="text-xs uppercase font-bold text-[#2563eb] tracking-wider">
+                  <span className="text-xs uppercase font-bold text-[#00a6fb] tracking-wider">
                     Operations
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight mt-1">
                     Kawsar Ahmed
                   </h3>
-                  <p className="text-sm sm:text-base text-[#2563eb] font-semibold mt-1">
+                  <p className="text-sm sm:text-base text-[#00a6fb] font-semibold mt-1">
                     Head of Operation
                   </p>
 
-                  <div className="mt-6 pl-5 border-l-2 border-[#2563eb]/30 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
+                  <div className="mt-6 pl-5 border-l-2 border-[#00a6fb]/30 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
                     <p>
                       Kawsar Ahmed is the Owner of Webgen IT and the person
                       behind the complete maintenance of Mongzo Website.
@@ -547,7 +547,7 @@ export default function About() {
           <div className="container-page">
             <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#f5f5f5] border border-neutral-200/80 p-8 sm:p-12 md:p-14 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-8 transition-all">
               <div className="max-w-xl">
-                <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200/60 text-xs font-bold uppercase tracking-wider mb-3">
+                <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-[#00a6fb] border border-blue-200/60 text-xs font-bold uppercase tracking-wider mb-3">
                   Start Exploring
                 </span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-neutral-900 tracking-tight leading-tight">
@@ -561,7 +561,7 @@ export default function About() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/hotels"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/20"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/20"
                 >
                   <span>Find a stay</span>
                   <FaArrowRight size={13} />

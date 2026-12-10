@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import React, { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -224,7 +224,7 @@ function TravelInsuranceContent() {
                   >
                     {/* Number only right beside the input field */}
                     <div className="w-8 shrink-0 flex items-center justify-center pt-1 sm:pt-0">
-                      <span className="text-sm font-bold text-[#2563eb]">
+                      <span className="text-sm font-bold text-[#00a6fb]">
                         {index + 1}
                       </span>
                     </div>
@@ -247,7 +247,7 @@ function TravelInsuranceContent() {
                             )
                           }
                           placeholder="e.g. MUGDHO"
-                          className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium uppercase border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all bg-white"
+                          className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium uppercase border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#00a6fb] focus:ring-1 focus:ring-[#00a6fb] transition-all bg-white"
                         />
                       </div>
 
@@ -267,7 +267,7 @@ function TravelInsuranceContent() {
                             )
                           }
                           placeholder="e.g. FAHIM"
-                          className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium uppercase border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all bg-white"
+                          className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium uppercase border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#00a6fb] focus:ring-1 focus:ring-[#00a6fb] transition-all bg-white"
                         />
                       </div>
 
@@ -283,7 +283,7 @@ function TravelInsuranceContent() {
                             updateTraveler(traveler.id, "dob", e.target.value)
                           }
                           placeholder="12.12.2006"
-                          className="w-full px-2.5 py-2.5 text-xs sm:text-sm font-medium border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all bg-white text-center"
+                          className="w-full px-2.5 py-2.5 text-xs sm:text-sm font-medium border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#00a6fb] focus:ring-1 focus:ring-[#00a6fb] transition-all bg-white text-center"
                         />
                       </div>
 
@@ -294,13 +294,13 @@ function TravelInsuranceContent() {
                           onClick={() => handleTogglePurchaser(traveler.id)}
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all bg-white shrink-0 ${
                             traveler.isPurchaser
-                              ? "border-[#2563eb]"
+                              ? "border-[#00a6fb]"
                               : "border-neutral-300 hover:border-neutral-400"
                           }`}
                           title="Mark as purchaser"
                         >
                           {traveler.isPurchaser && (
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#2563eb]" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#00a6fb]" />
                           )}
                         </button>
 
@@ -328,7 +328,7 @@ function TravelInsuranceContent() {
                 <button
                   type="button"
                   onClick={addTraveler}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#eff6ff] hover:bg-[#dbeafe] text-[#2563eb] text-xs font-semibold tracking-wide transition-all self-start whitespace-nowrap active:scale-95"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#e6f7ff] hover:bg-[#cdf0ff] text-[#00a6fb] text-xs font-semibold tracking-wide transition-all self-start whitespace-nowrap active:scale-95"
                 >
                   <FaPlus className="text-[10px]" />
                   <span>Add a traveler</span>
@@ -369,7 +369,7 @@ function TravelInsuranceContent() {
                       }))
                     }
                     placeholder="e.g. MUGDHO"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium uppercase border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all bg-white"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium uppercase border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#00a6fb] focus:ring-1 focus:ring-[#00a6fb] transition-all bg-white"
                   />
                 </div>
 
@@ -387,7 +387,7 @@ function TravelInsuranceContent() {
                       }))
                     }
                     placeholder="e.g. FAHIM"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium uppercase border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all bg-white"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium uppercase border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#00a6fb] focus:ring-1 focus:ring-[#00a6fb] transition-all bg-white"
                   />
                 </div>
 
@@ -402,7 +402,7 @@ function TravelInsuranceContent() {
                       setPurchaser((p) => ({ ...p, dob: sanitizeDob(e.target.value) }))
                     }
                     placeholder="12.12.2006"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all bg-white"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#00a6fb] focus:ring-1 focus:ring-[#00a6fb] transition-all bg-white"
                   />
                 </div>
               </div>
@@ -437,7 +437,7 @@ function TravelInsuranceContent() {
                         setPurchaser((p) => ({ ...p, email: e.target.value }))
                       }
                       placeholder="e.g. fahim.mongzo@gmail.com"
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm font-medium border border-neutral-300 rounded-lg bg-neutral-50/50 focus:bg-white outline-none focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all"
+                      className="w-full px-3.5 py-2 text-xs sm:text-sm font-medium border border-neutral-300 rounded-lg bg-neutral-50/50 focus:bg-white outline-none focus:outline-none focus:border-[#00a6fb] focus:ring-1 focus:ring-[#00a6fb] transition-all"
                     />
                   </div>
                 </div>
@@ -462,11 +462,11 @@ function TravelInsuranceContent() {
                   onClick={() => toggleOption("skiing")}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3.5 ${
                     options.skiing
-                      ? "bg-[#eff6ff] border-[#93c5fd] shadow-sm ring-1 ring-[#93c5fd]"
+                      ? "bg-[#e6f7ff] border-[#66d2ff] shadow-sm ring-1 ring-[#66d2ff]"
                       : "bg-white hover:bg-neutral-50 border-neutral-200/70"
                   }`}
                 >
-                  <div className="text-2xl text-[#2563eb] shrink-0 mt-0.5">
+                  <div className="text-2xl text-[#00a6fb] shrink-0 mt-0.5">
                     <FaPersonSkiing />
                   </div>
                   <div className="flex-1">
@@ -476,7 +476,7 @@ function TravelInsuranceContent() {
                       </span>
                       <FaQuestionCircle className="text-[10px] text-neutral-300 shrink-0" />
                     </div>
-                    <span className="block mt-1.5 text-xs font-bold text-[#2563eb]">
+                    <span className="block mt-1.5 text-xs font-bold text-[#00a6fb]">
                       +$13
                     </span>
                   </div>
@@ -487,11 +487,11 @@ function TravelInsuranceContent() {
                   onClick={() => toggleOption("surfing")}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3.5 ${
                     options.surfing
-                      ? "bg-[#eff6ff] border-[#93c5fd] shadow-sm ring-1 ring-[#93c5fd]"
+                      ? "bg-[#e6f7ff] border-[#66d2ff] shadow-sm ring-1 ring-[#66d2ff]"
                       : "bg-white hover:bg-neutral-50 border-neutral-200/70"
                   }`}
                 >
-                  <div className="text-2xl text-[#2563eb] shrink-0 mt-0.5">
+                  <div className="text-2xl text-[#00a6fb] shrink-0 mt-0.5">
                     <TbSwimming />
                   </div>
                   <div className="flex-1">
@@ -500,7 +500,7 @@ function TravelInsuranceContent() {
                         Surfing and windsurfing
                       </span>
                     </div>
-                    <span className="block mt-1.5 text-xs font-bold text-[#2563eb]">
+                    <span className="block mt-1.5 text-xs font-bold text-[#00a6fb]">
                       +$13
                     </span>
                   </div>
@@ -511,11 +511,11 @@ function TravelInsuranceContent() {
                   onClick={() => toggleOption("diving")}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3.5 ${
                     options.diving
-                      ? "bg-[#eff6ff] border-[#93c5fd] shadow-sm ring-1 ring-[#93c5fd]"
+                      ? "bg-[#e6f7ff] border-[#66d2ff] shadow-sm ring-1 ring-[#66d2ff]"
                       : "bg-white hover:bg-neutral-50 border-neutral-200/70"
                   }`}
                 >
-                  <div className="text-2xl text-[#2563eb] shrink-0 mt-0.5">
+                  <div className="text-2xl text-[#00a6fb] shrink-0 mt-0.5">
                     <TbScubaMask />
                   </div>
                   <div className="flex-1">
@@ -525,7 +525,7 @@ function TravelInsuranceContent() {
                       </span>
                       <FaQuestionCircle className="text-[10px] text-neutral-300 shrink-0" />
                     </div>
-                    <span className="block mt-1.5 text-xs font-bold text-[#2563eb]">
+                    <span className="block mt-1.5 text-xs font-bold text-[#00a6fb]">
                       +$13
                     </span>
                   </div>
@@ -536,11 +536,11 @@ function TravelInsuranceContent() {
                   onClick={() => toggleOption("luggage")}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3.5 ${
                     options.luggage
-                      ? "bg-[#eff6ff] border-[#93c5fd] shadow-sm ring-1 ring-[#93c5fd]"
+                      ? "bg-[#e6f7ff] border-[#66d2ff] shadow-sm ring-1 ring-[#66d2ff]"
                       : "bg-white hover:bg-neutral-50 border-neutral-200/70"
                   }`}
                 >
-                  <div className="text-2xl text-[#2563eb] shrink-0 mt-0.5">
+                  <div className="text-2xl text-[#00a6fb] shrink-0 mt-0.5">
                     <FaSuitcase />
                   </div>
                   <div className="flex-1">
@@ -550,7 +550,7 @@ function TravelInsuranceContent() {
                       </span>
                       <FaQuestionCircle className="text-[10px] text-neutral-300 shrink-0" />
                     </div>
-                    <span className="block mt-1.5 text-xs font-bold text-[#2563eb]">
+                    <span className="block mt-1.5 text-xs font-bold text-[#00a6fb]">
                       +$4
                     </span>
                   </div>
@@ -561,11 +561,11 @@ function TravelInsuranceContent() {
                   onClick={() => toggleOption("liability")}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3.5 ${
                     options.liability
-                      ? "bg-[#eff6ff] border-[#93c5fd] shadow-sm ring-1 ring-[#93c5fd]"
+                      ? "bg-[#e6f7ff] border-[#66d2ff] shadow-sm ring-1 ring-[#66d2ff]"
                       : "bg-white hover:bg-neutral-50 border-neutral-200/70"
                   }`}
                 >
-                  <div className="text-2xl text-[#2563eb] shrink-0 mt-0.5">
+                  <div className="text-2xl text-[#00a6fb] shrink-0 mt-0.5">
                     <FaHome />
                   </div>
                   <div className="flex-1">
@@ -575,7 +575,7 @@ function TravelInsuranceContent() {
                       </span>
                       <FaQuestionCircle className="text-[10px] text-neutral-300 shrink-0" />
                     </div>
-                    <span className="block mt-1.5 text-xs font-bold text-[#2563eb]">
+                    <span className="block mt-1.5 text-xs font-bold text-[#00a6fb]">
                       +$6
                     </span>
                   </div>
@@ -588,14 +588,14 @@ function TravelInsuranceContent() {
               <button
                 type="button"
                 onClick={handleBack}
-                className="min-h-11 w-full sm:w-auto px-12 py-3.5 rounded-full bg-[#eff6ff] hover:bg-[#dbeafe] text-[#2563eb] font-semibold text-sm transition-all active:scale-95 shadow-sm border border-blue-200/60"
+                className="min-h-11 w-full sm:w-auto px-12 py-3.5 rounded-full bg-[#e6f7ff] hover:bg-[#cdf0ff] text-[#00a6fb] font-semibold text-sm transition-all active:scale-95 shadow-sm border border-blue-200/60"
               >
                 Back
               </button>
               <button
                 type="button"
                 onClick={handleNext}
-                className="min-h-11 w-full sm:w-auto px-16 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-sm tracking-wide transition-all active:scale-95 shadow-md shadow-blue-500/25"
+                className="min-h-11 w-full sm:w-auto px-16 py-3.5 rounded-full bg-[#00a6fb] hover:bg-[#0090db] text-white font-bold text-sm tracking-wide transition-all active:scale-95 shadow-md shadow-blue-500/25"
               >
                 Next
               </button>
@@ -612,14 +612,14 @@ function TravelInsuranceContent() {
                 className="lg:hidden w-full min-h-11 flex items-center justify-between font-semibold text-neutral-700"
               >
                 <span>Order summary</span>
-                <span className="text-lg font-extrabold text-[#2563eb]">${totalPrice}</span>
+                <span className="text-lg font-extrabold text-[#00a6fb]">${totalPrice}</span>
               </button>
               <div className={`${summaryOpen ? "block" : "hidden"} lg:block space-y-3 pt-1 lg:pt-0`}>
               {/* Tariff */}
               <div className="flex items-center justify-between">
                 <span className="text-neutral-400">Tariff</span>
                 <div className="flex items-center gap-1">
-                  <span className="font-semibold text-[#2563eb]">
+                  <span className="font-semibold text-[#00a6fb]">
                     {currentTariff.name} ({currentTariff.coverage})
                   </span>
                   <FaInfoCircle className="text-[10px] text-neutral-300" />
@@ -666,7 +666,7 @@ function TravelInsuranceContent() {
                   <FaInfoCircle className="text-[10px] text-neutral-300 shrink-0" />
                 </div>
                 <span
-                  className={`font-semibold ${options.skiing ? "text-[#2563eb]" : "text-neutral-400"}`}
+                  className={`font-semibold ${options.skiing ? "text-[#00a6fb]" : "text-neutral-400"}`}
                 >
                   {options.skiing ? "yes" : "no"}
                 </span>
@@ -678,7 +678,7 @@ function TravelInsuranceContent() {
                   Surfing and windsurfing
                 </span>
                 <span
-                  className={`font-semibold ${options.surfing ? "text-[#2563eb]" : "text-neutral-400"}`}
+                  className={`font-semibold ${options.surfing ? "text-[#00a6fb]" : "text-neutral-400"}`}
                 >
                   {options.surfing ? "yes" : "no"}
                 </span>
@@ -693,7 +693,7 @@ function TravelInsuranceContent() {
                   <FaInfoCircle className="text-[10px] text-neutral-300 shrink-0" />
                 </div>
                 <span
-                  className={`font-semibold ${options.diving ? "text-[#2563eb]" : "text-neutral-400"}`}
+                  className={`font-semibold ${options.diving ? "text-[#00a6fb]" : "text-neutral-400"}`}
                 >
                   {options.diving ? "yes" : "no"}
                 </span>
@@ -706,7 +706,7 @@ function TravelInsuranceContent() {
                   <FaInfoCircle className="text-[10px] text-neutral-300 shrink-0" />
                 </div>
                 <span
-                  className={`font-semibold ${options.luggage ? "text-[#2563eb]" : "text-neutral-400"}`}
+                  className={`font-semibold ${options.luggage ? "text-[#00a6fb]" : "text-neutral-400"}`}
                 >
                   {options.luggage ? "yes" : "no"}
                 </span>
@@ -719,7 +719,7 @@ function TravelInsuranceContent() {
                   <FaInfoCircle className="text-[10px] text-neutral-300 shrink-0" />
                 </div>
                 <span
-                  className={`font-semibold ${options.liability ? "text-[#2563eb]" : "text-neutral-400"}`}
+                  className={`font-semibold ${options.liability ? "text-[#00a6fb]" : "text-neutral-400"}`}
                 >
                   {options.liability ? "yes" : "no"}
                 </span>
@@ -740,10 +740,10 @@ function TravelInsuranceContent() {
               <div className="flex items-end justify-between pt-1">
                 <span className="text-neutral-500 font-medium pb-1">Total</span>
                 <div className="text-right">
-                  <div className="text-3xl font-extrabold text-[#2563eb] leading-none">
+                  <div className="text-3xl font-extrabold text-[#00a6fb] leading-none">
                     ${totalPrice}
                   </div>
-                  <span className="text-[11px] text-[#2563eb] border-b border-dotted border-[#2563eb] cursor-pointer">
+                  <span className="text-[11px] text-[#00a6fb] border-b border-dotted border-[#00a6fb] cursor-pointer">
                     Promo
                   </span>
                 </div>
@@ -756,12 +756,12 @@ function TravelInsuranceContent() {
                   value={promoCode}
                   onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                   placeholder="PROMO"
-                  className="flex-1 px-3 py-2 text-xs font-semibold border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#2563eb] uppercase bg-white"
+                  className="flex-1 px-3 py-2 text-xs font-semibold border border-neutral-300 rounded-lg outline-none focus:outline-none focus:border-[#00a6fb] uppercase bg-white"
                 />
                 <button
                   type="button"
                   onClick={() => setPromoApplied(true)}
-                  className="px-4 py-2 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-xs rounded-lg uppercase tracking-wider transition-all"
+                  className="px-4 py-2 bg-[#00a6fb] hover:bg-[#0090db] text-white font-bold text-xs rounded-lg uppercase tracking-wider transition-all"
                 >
                   OK
                 </button>
@@ -787,8 +787,8 @@ function TravelInsuranceContent() {
         }
         .phone-input-wrapper .PhoneInput:focus-within {
           background-color: #ffffff;
-          border-color: #2563eb;
-          box-shadow: 0 0 0 1px #2563eb;
+          border-color: #00a6fb;
+          box-shadow: 0 0 0 1px #00a6fb;
           outline: none;
         }
         .phone-input-wrapper .PhoneInputCountry {

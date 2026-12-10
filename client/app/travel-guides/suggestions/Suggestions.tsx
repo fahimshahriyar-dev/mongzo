@@ -81,7 +81,7 @@ export default function Suggestions() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search city or country..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-full border border-neutral-200 bg-[#f5f5f5] focus:bg-white text-xs sm:text-sm text-neutral-900 placeholder-neutral-400 outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 transition-all shadow-sm"
+                className="w-full pl-10 pr-9 py-2.5 rounded-full border border-neutral-200 bg-[#f5f5f5] focus:bg-white text-xs sm:text-sm text-neutral-900 placeholder-neutral-400 outline-none focus:border-[#00a6fb] focus:ring-2 focus:ring-[#00a6fb]/15 transition-all shadow-sm"
               />
               {searchQuery && (
                 <button
@@ -142,7 +142,7 @@ export default function Suggestions() {
                       href={targetHref}
                       className="group block"
                     >
-                      <p className="font-semibold text-neutral-900 group-hover:text-[#2563eb] transition-colors leading-tight">
+                      <p className="font-semibold text-neutral-900 group-hover:text-[#00a6fb] transition-colors leading-tight">
                         {item.city}
                       </p>
                       <p className="text-xs text-neutral-500 mt-1 leading-snug">

@@ -9,7 +9,7 @@ const SLIDE_DURATION = 1.8;
 const SLIDE_EASE = "power3.inOut";
 const NAVBAR_HEIGHT = 80;
 
-const Home = () => {
+const Home = ({ openOnMount = false }: { openOnMount?: boolean }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const isOpenRef = useRef(false);
   const isAnimatingRef = useRef(false);
@@ -19,18 +19,27 @@ const Home = () => {
     let touchStartY = 0;
     let touchStartPanelTop = 0;
 
-    // Restore the booking panel if the page was reloaded while it was open
+    // Start with the booking panel open (e.g. the /booking route) or restore
+    // it if the home page was reloaded while it was open.
+    let shouldStartOpen = openOnMount;
     try {
       if (sessionStorage.getItem("mongzo-booking-open") === "true") {
-        if (panelRef.current) gsap.set(panelRef.current, { y: "-100%" });
-        isOpenRef.current = true;
-        navCoveredRef.current = true;
-        document.body.style.overflow = "hidden";
-        window.dispatchEvent(
-          new CustomEvent("mongzo-booking-open", { detail: { open: true } }),
-        );
+        shouldStartOpen = true;
+      }
+      if (shouldStartOpen) {
+        sessionStorage.setItem("mongzo-booking-open", "true");
       }
     } catch {}
+
+    if (shouldStartOpen) {
+      if (panelRef.current) gsap.set(panelRef.current, { y: "-100%" });
+      isOpenRef.current = true;
+      navCoveredRef.current = true;
+      document.documentElement.style.overflow = "hidden";
+      window.dispatchEvent(
+        new CustomEvent("mongzo-booking-open", { detail: { open: true } }),
+      );
+    }
 
     // Hero is finished when the page can't scroll any further
     const isHeroAtEnd = () =>
@@ -90,9 +99,9 @@ const Home = () => {
           isAnimatingRef.current = false;
           isOpenRef.current = open;
           if (open) {
-            document.body.style.overflow = "hidden";
+            document.documentElement.style.overflow = "hidden";
           } else {
-            document.body.style.overflow = "";
+            document.documentElement.style.overflow = "";
           }
         },
       });
@@ -170,7 +179,7 @@ const Home = () => {
     window.addEventListener("touchend", handleTouchEnd, { passive: true });
 
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchmove", handleTouchMove);
@@ -178,7 +187,7 @@ const Home = () => {
       window.removeEventListener("mongzo-open-booking", handleOpenBooking);
       window.removeEventListener("mongzo-close-booking", handleCloseBooking);
     };
-  }, []);
+  }, [openOnMount]);
 
   return (
     <>
@@ -190,9 +199,13 @@ const Home = () => {
         ref={panelRef}
         id="booking-section"
         className="fixed top-full left-0 z-40 h-screen w-full overflow-y-auto overflow-x-hidden overscroll-y-none bg-white no-scrollbar"
-        style={{ transform: "translate3d(0px, 0px, 0px)" }}
+        style={{
+          transform: openOnMount
+            ? "translate3d(0px, -100%, 0px)"
+            : "translate3d(0px, 0px, 0px)",
+        }}
       >
-        <Booking />
+        <Booking embedded />
         <Footer />
       </div>
     </>

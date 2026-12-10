@@ -7,8 +7,17 @@ import { useSelector } from "react-redux";
 import {
   HiOutlineBars3BottomRight,
   HiOutlineChevronDown,
+  HiOutlineHeart,
+  HiOutlineBriefcase,
+  HiOutlineChatBubbleOvalLeftEllipsis,
+  HiOutlineUser,
+  HiOutlineBell,
+  HiOutlineCog6Tooth,
+  HiOutlineGlobeAlt,
+  HiOutlineQuestionMarkCircle,
+  HiOutlineInformationCircle,
+  HiOutlineMap,
 } from "react-icons/hi2";
-import { IoMdClose } from "react-icons/io";
 import CurrencyModal, { CurrencyItem } from "./CurrencyModal";
 import {
   BOOKING_SERVICE_TABS,
@@ -36,9 +45,295 @@ const navLinks = [
   { label: "Travel Guides", href: "/travel-guides" },
 ];
 
+function HostIllustration() {
+  return (
+    <svg
+      width="40"
+      height="48"
+      viewBox="0 0 40 48"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M14.4 20 8.6 12.4"
+        stroke="#E8B08C"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      <circle cx="7.2" cy="10.4" r="2.4" fill="#E8B08C" />
+      <circle cx="20" cy="11" r="5" fill="#E8B08C" />
+      <path
+        d="M14.8 10.8c0-3 2.3-5.3 5.2-5.3s5.2 2.1 5.2 5c-1.5-1-3.1-1.4-5.2-1.4-2.1 0-3.7.5-5.2 1.7Z"
+        fill="#2F2A26"
+      />
+      <path
+        d="M26.4 20.6 28.4 28.4"
+        stroke="#E8B08C"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 18.6c1.6-1.8 3.6-2.7 6-2.7s4.4.9 6 2.7c1.1 1.4 1.6 3.7 1.7 6.4H12.3c.1-2.7.6-5 1.7-6.4Z"
+        fill="#D9453D"
+      />
+      <path d="M15.3 25h3.7l-.5 15.5h-3.7L15.3 25Z" fill="#5B6472" />
+      <path d="M20.9 25h3.7l1.5 15.5h-3.7L20.9 25Z" fill="#5B6472" />
+      <rect x="14.2" y="40" width="4.7" height="2.8" rx="1.3" fill="#2B2B2B" />
+      <rect x="21.9" y="40" width="4.7" height="2.8" rx="1.3" fill="#2B2B2B" />
+    </svg>
+  );
+}
+
+const accountMenuItemClass =
+  "flex w-full items-center gap-4 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:bg-neutral-100";
+const accountMenuIconClass = "shrink-0 text-[19px] text-neutral-700";
+
+const mobileAccountNavLinks = [
+  { label: "About", href: "/about", icon: HiOutlineInformationCircle },
+  { label: "Travel Guides", href: "/travel-guides", icon: HiOutlineMap },
+];
+
+type AccountUser = string | { name?: string; email?: string } | null | undefined;
+
+function getUserInitial(user: AccountUser) {
+  if (typeof user === "string") {
+    return user.trim() ? user.trim()[0].toUpperCase() : "U";
+  }
+  const name = user?.name ?? user?.email;
+  return typeof name === "string" && name.trim()
+    ? name.trim()[0].toUpperCase()
+    : "U";
+}
+
+interface AccountMenuProps {
+  user: AccountUser;
+  onClose: () => void;
+  onOpenCurrency: () => void;
+  onSignOut: () => void;
+  mobile?: boolean;
+}
+
+function AccountMenu({
+  user,
+  onClose,
+  onOpenCurrency,
+  onSignOut,
+  mobile = false,
+}: AccountMenuProps) {
+  const router = useRouter();
+
+  return (
+    <div
+      className={`absolute right-0 top-full z-50 mt-3 w-[280px] rounded-2xl border border-neutral-200 bg-white p-2 shadow-[0_16px_48px_rgba(0,0,0,0.16)] ${
+        mobile
+          ? "max-h-[calc(100dvh-6rem)] overflow-y-auto"
+          : "overflow-hidden"
+      }`}
+    >
+      {mobile && (
+        <>
+          <div className="flex flex-col">
+            {mobileAccountNavLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onClose}
+                  className={accountMenuItemClass}
+                >
+                  <Icon className={accountMenuIconClass} />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="my-2 border-t border-neutral-200" />
+        </>
+      )}
+
+      {user && (
+        <>
+          <div className="flex flex-col">
+            <button
+              type="button"
+              onClick={onClose}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineHeart className={accountMenuIconClass} />
+              <span>Wishlists</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineBriefcase className={accountMenuIconClass} />
+              <span>Trips</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineChatBubbleOvalLeftEllipsis
+                className={accountMenuIconClass}
+              />
+              <span>Messages</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineUser className={accountMenuIconClass} />
+              <span>Profile</span>
+            </button>
+          </div>
+
+          <div className="my-2 border-t border-neutral-200" />
+
+          <div className="flex flex-col">
+            <button
+              type="button"
+              onClick={onClose}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineBell className={accountMenuIconClass} />
+              <span>Notifications</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineCog6Tooth className={accountMenuIconClass} />
+              <span>Account settings</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenCurrency}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineGlobeAlt className={accountMenuIconClass} />
+              <span>Languages &amp; currency</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineQuestionMarkCircle className={accountMenuIconClass} />
+              <span>Help Center</span>
+            </button>
+          </div>
+
+          <div className="my-2 border-t border-neutral-200" />
+        </>
+      )}
+
+      {!user && (
+        <>
+          <div className="flex flex-col">
+            <button
+              type="button"
+              onClick={onOpenCurrency}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineGlobeAlt className={accountMenuIconClass} />
+              <span>Languages &amp; currency</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className={accountMenuItemClass}
+            >
+              <HiOutlineQuestionMarkCircle className={accountMenuIconClass} />
+              <span>Help Center</span>
+            </button>
+          </div>
+
+          <div className="my-2 border-t border-neutral-200" />
+        </>
+      )}
+
+      <div className="flex flex-col">
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            if (user) {
+              router.replace("/hosting");
+            } else {
+              router.push("/signup");
+            }
+          }}
+          className="flex w-full items-start gap-4 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none"
+        >
+          <div className="flex-1">
+            <p className="text-[15px] font-semibold text-neutral-900">
+              Become a host
+            </p>
+            <p className="mt-0.5 text-xs leading-snug text-neutral-500">
+              It&apos;s easy to start hosting and earn extra income.
+            </p>
+          </div>
+          <HostIllustration />
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className={accountMenuItemClass}
+        >
+          <span>Refer a Host</span>
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className={accountMenuItemClass}
+        >
+          <span>Find a co-host</span>
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className={accountMenuItemClass}
+        >
+          <span>Gift cards</span>
+        </button>
+      </div>
+
+      <div className="my-2 border-t border-neutral-200" />
+
+      {user ? (
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onSignOut();
+          }}
+          className={accountMenuItemClass}
+        >
+          <span>Log out</span>
+        </button>
+      ) : (
+        <Link
+          href="/signin"
+          onClick={onClose}
+          className={accountMenuItemClass}
+        >
+          <span>Log in or sign up</span>
+        </Link>
+      )}
+    </div>
+  );
+}
+
 const Navbar = () => {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
+  const isBookingRoute = pathname === "/booking";
   const [bookingTab, setBookingTab] = useState<BookingServiceType | null>(null);
   const isRouteActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -64,9 +359,9 @@ const Navbar = () => {
     (service) => service.id === activeServiceId,
   );
   const { user } = useSelector((state: any) => state.auth);
-  const [openSidebar, setOpenSidebar] = useState(false);
-  const [openTransport, setOpenTransport] = useState(false);
-  const drawerRef = useRef<HTMLDivElement>(null);
+  const [openDesktopMenu, setOpenDesktopMenu] = useState(false);
+  const desktopMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const [signOut, { isSuccess }] = useSignOutMutation();
   const router = useRouter();
 
@@ -110,43 +405,34 @@ const Navbar = () => {
   }, []);
 
   // Tracks whether the home Booking panel is open so the brand can close it.
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const transparentNav = isHomePage && !bookingOpen;
+  const [bookingOpen, setBookingOpen] = useState(isBookingRoute);
+  const transparentNav = (isHomePage || isBookingRoute) && !bookingOpen;
 
   useEffect(() => {
-    if (!openSidebar) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    drawerRef.current?.querySelector<HTMLElement>("button, a")?.focus();
+    setOpenDesktopMenu(false);
+  }, [pathname]);
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenSidebar(false);
-      if (event.key !== "Tab" || !drawerRef.current) return;
-      const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+  useEffect(() => {
+    if (!openDesktopMenu) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (
+        !desktopMenuRef.current?.contains(target) &&
+        !mobileMenuRef.current?.contains(target)
+      ) {
+        setOpenDesktopMenu(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenDesktopMenu(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("mousedown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [openSidebar]);
-
-  useEffect(() => {
-    setOpenSidebar(false);
-    setOpenTransport(false);
-  }, [pathname]);
+  }, [openDesktopMenu]);
 
   useEffect(() => {
     const updateBookingTab = () => {
@@ -174,7 +460,7 @@ const Navbar = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (!isHomePage) return;
+    if (!isHomePage && !isBookingRoute) return;
     const handleBookingState = (e: any) => {
       const isOpen = Boolean(e.detail?.open);
       setBookingOpen(isOpen);
@@ -191,12 +477,11 @@ const Navbar = () => {
     return () => {
       window.removeEventListener("mongzo-booking-open", handleBookingState);
     };
-  }, [isHomePage]);
+  }, [isHomePage, isBookingRoute]);
 
   useEffect(() => {
     if (isSuccess) {
       toast.success("Logged out successfully!");
-      setOpenSidebar(false);
       router.push("/");
     }
   }, [isSuccess, router]);
@@ -223,14 +508,14 @@ const Navbar = () => {
           ? "text-white font-semibold underline decoration-2 underline-offset-8"
           : "text-white/90 hover:text-white"
         : active
-        ? "text-[#2563eb] font-semibold"
+        ? "text-[#00a6fb] font-semibold"
         : "text-neutral-700 hover:text-neutral-950"
     }`;
 
   const childLinkClass = (active: boolean) =>
     `px-3 py-2 rounded-lg text-sm lg:text-base transition-colors ${
       active
-        ? "text-[#2563eb] font-semibold bg-blue-50"
+        ? "text-[#00a6fb] font-semibold bg-blue-50"
         : "text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100"
     }`;
 
@@ -324,236 +609,121 @@ const Navbar = () => {
             </nav>
           </div>
 
-          {/* Right Locale & Auth Controls */}
+          {/* Right Auth & Account Menu (lg+) */}
           <div
-            className={`hidden lg:flex items-center gap-5 lg:gap-7 pt-2.5 text-sm lg:text-base tracking-wide ${
-              transparentNav ? "text-white/90" : "text-neutral-700"
-            }`}
+            ref={desktopMenuRef}
+            className="relative hidden lg:flex items-center gap-6 xl:gap-8"
           >
-            {/* Currency Button (Clicking opens Choose a Currency modal) */}
+            {user ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => router.replace("/hosting")}
+                  className={`text-sm font-semibold tracking-wide transition-colors ${
+                    transparentNav
+                      ? "text-white hover:text-white/80"
+                      : "text-neutral-800 hover:text-neutral-950"
+                  }`}
+                >
+                  Switch to hosting
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOpenDesktopMenu((prev) => !prev)}
+                  aria-label="Open profile menu"
+                  aria-expanded={openDesktopMenu}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-sm font-bold text-rose-700 ring-1 ring-black/5 transition-colors hover:bg-rose-200"
+                >
+                  {getUserInitial(user)}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/signin"
+                  className={`text-sm font-semibold tracking-wide transition-colors ${
+                    transparentNav
+                      ? "text-white/90 hover:text-white"
+                      : "text-neutral-700 hover:text-neutral-950"
+                  }`}
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/signup"
+                  className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/25 transition-colors hover:bg-blue-700"
+                >
+                  Sign up
+                </Link>
+              </>
+            )}
+
             <button
               type="button"
-              onClick={() => setOpenCurrencyModal(true)}
-              className={`flex items-center gap-1.5 font-medium ${
-                transparentNav ? "hover:text-white" : "hover:text-neutral-950"
+              onClick={() => setOpenDesktopMenu((prev) => !prev)}
+              aria-label="Toggle account menu"
+              aria-expanded={openDesktopMenu}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                transparentNav
+                  ? "bg-white/90 text-neutral-800 ring-1 ring-black/5 hover:bg-white"
+                  : "bg-neutral-100 text-neutral-700 ring-1 ring-black/5 hover:bg-neutral-200"
               }`}
             >
-              <span className="font-semibold">{selectedCurrency.code}</span>
-              <span className={transparentNav ? "text-white/40" : "text-neutral-300"}>•</span>
-              <span>{selectedCurrency.country}</span>
+              <HiOutlineBars3BottomRight size={22} />
             </button>
 
-            <div
-              className={`flex items-center gap-3 pl-5 border-l ${
-                transparentNav ? "border-white/20" : "border-neutral-200"
-              }`}
-            >
-              {user ? (
-                <>
-                  <span className={`font-medium ${transparentNav ? "text-white/80" : "text-neutral-800"}`}>
-                    Hi, {user.name}
-                  </span>
-                  <button
-                    onClick={handleSignOut}
-                    className={`px-3.5 py-1 rounded-full border text-sm ${
-                      transparentNav
-                        ? "border-white/30 text-white hover:bg-white hover:text-neutral-900"
-                        : "border-neutral-300 text-neutral-800 hover:bg-neutral-100"
-                    }`}
-                  >
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/signin"
-                    className={`${
-                      transparentNav
-                        ? "text-white/80 hover:text-white"
-                        : "text-neutral-700 hover:text-neutral-950"
-                    }`}
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="px-3.5 py-1 rounded-full font-medium text-sm bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/20"
-                  >
-                    Sign up
-                  </Link>
-                </>
-              )}
-            </div>
+            {openDesktopMenu && (
+              <AccountMenu
+                user={user}
+                onClose={() => setOpenDesktopMenu(false)}
+                onOpenCurrency={() => {
+                  setOpenDesktopMenu(false);
+                  setOpenCurrencyModal(true);
+                }}
+                onSignOut={handleSignOut}
+              />
+            )}
           </div>
 
-          <div className="lg:hidden flex items-center gap-1.5">
+          <div ref={mobileMenuRef} className="lg:hidden flex items-center gap-1.5">
             {activeService && (
               <MobileServiceDropdown
                 active={activeService.id}
                 onSelect={handleServiceSelect}
+                variant={transparentNav ? "dark" : "light"}
                 className="relative"
               />
             )}
 
             {/* Mobile Hamburger Button */}
             <button
-              className={`lg:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 transparentNav
-                  ? "text-white hover:text-white/80"
-                  : "text-neutral-800 hover:text-neutral-950"
+                  ? "bg-white/90 text-neutral-800 ring-1 ring-black/5 hover:bg-white"
+                  : "bg-neutral-100 text-neutral-700 ring-1 ring-black/5 hover:bg-neutral-200"
               }`}
-              onClick={() => setOpenSidebar(!openSidebar)}
-              aria-label="Toggle navigation menu"
-              aria-expanded={openSidebar}
-              aria-controls="mobile-navigation"
+              onClick={() => setOpenDesktopMenu((prev) => !prev)}
+              aria-label="Toggle account menu"
+              aria-expanded={openDesktopMenu}
             >
-              {openSidebar ? <IoMdClose size={26} /> : <HiOutlineBars3BottomRight size={26} />}
+              <HiOutlineBars3BottomRight size={22} />
             </button>
+
+            {openDesktopMenu && (
+              <AccountMenu
+                mobile
+                user={user}
+                onClose={() => setOpenDesktopMenu(false)}
+                onOpenCurrency={() => {
+                  setOpenDesktopMenu(false);
+                  setOpenCurrencyModal(true);
+                }}
+                onSignOut={handleSignOut}
+              />
+            )}
           </div>
         </div>
 
-        {/* Mobile Drawer Menu */}
-        {openSidebar && (
-          <div
-            className="fixed inset-0 z-[60] lg:hidden"
-            role="presentation"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setOpenSidebar(false);
-            }}
-          >
-            <div className="absolute inset-0 bg-neutral-950/30" />
-            <div
-              id="mobile-navigation"
-              ref={drawerRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation menu"
-              className="absolute right-0 top-0 h-[100dvh] w-[min(88vw,420px)] bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)] overflow-y-auto shadow-2xl"
-            >
-            <div className="h-16 md:h-[72px] flex items-center justify-between border-b border-neutral-200">
-              <Image src="/assets/images/mongzo_logo_black.png" alt="Mongzo" width={2172} height={724} className="h-8 w-auto" />
-              <button type="button" className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-full text-neutral-800" onClick={() => setOpenSidebar(false)} aria-label="Close navigation menu">
-                <IoMdClose size={26} />
-              </button>
-            </div>
-            <nav className="flex flex-col gap-1 py-4">
-              {navLinks.map((link) =>
-                link.children ? (
-                  <div key={link.label} className="flex flex-col">
-                    <button
-                      className={`flex min-h-11 items-center justify-between text-base font-medium transition-colors ${
-                        isTransportActive
-                          ? "text-[#2563eb]"
-                          : "text-neutral-800"
-                      }`}
-                      onClick={() => setOpenTransport(!openTransport)}
-                      aria-expanded={openTransport}
-                      aria-controls="transport-submenu"
-                    >
-                      {link.label}
-                      <HiOutlineChevronDown
-                        size={16}
-                        className={`transition-transform duration-200 ${
-                          openTransport ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    {openTransport && (
-                      <div id="transport-submenu" className="flex flex-col gap-1 pb-2 pl-4">
-                        {link.children.map((child: any) => (
-                          <Link
-                            key={child.label}
-                            href={child.href}
-                            className={`text-base transition-colors ${
-                              isRouteActive(child.href)
-                                ? "text-[#2563eb] font-semibold"
-                                : "text-neutral-600 hover:text-neutral-900"
-                            }`}
-                            onClick={(e) => {
-                              setOpenSidebar(false);
-                              if (child.tab && isHomePage) {
-                                e.preventDefault();
-                                window.dispatchEvent(
-                                  new CustomEvent("mongzo-open-booking", {
-                                    detail: { tab: child.tab },
-                                  })
-                                );
-                              }
-                            }}
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className={`text-base font-medium transition-colors ${
-                      isRouteActive(link.href)
-                        ? "text-[#2563eb]"
-                        : "text-neutral-800 hover:text-neutral-950"
-                    }`}
-                    onClick={() => setOpenSidebar(false)}
-                  >
-                    {link.label}
-                  </Link>
-                )
-              )}
-            </nav>
-
-            <button
-              type="button"
-              onClick={() => {
-                setOpenSidebar(false);
-                setOpenCurrencyModal(true);
-              }}
-              className="mt-2 min-h-11 border-t border-neutral-200 flex items-center justify-between text-base text-neutral-700 hover:text-neutral-950 text-left"
-            >
-              <div className="flex items-center gap-1.5">
-                <span className="font-semibold">{selectedCurrency.code}</span>
-                <span className="text-neutral-400">•</span>
-                <span>{selectedCurrency.country}</span>
-              </div>
-              <span className="text-sm text-blue-600 font-semibold">Change</span>
-            </button>
-
-            <div className="mt-2 pt-3 border-t border-neutral-200 flex flex-col sm:flex-row items-stretch gap-3">
-              {user ? (
-                <>
-                  <span className="text-sm text-neutral-800">Hi, {user.name}</span>
-                  <button
-                    onClick={handleSignOut}
-                    className="w-full py-1.5 rounded-full border border-neutral-300 text-center text-sm text-neutral-800 hover:bg-neutral-100"
-                  >
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/signin"
-                    className="min-h-11 sm:w-1/2 flex items-center justify-center rounded-full border border-neutral-300 text-center text-sm text-neutral-800 hover:bg-neutral-100"
-                    onClick={() => setOpenSidebar(false)}
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="min-h-11 sm:w-1/2 flex items-center justify-center rounded-full bg-blue-600 text-center text-sm font-semibold text-white hover:bg-blue-700 shadow-md shadow-blue-500/20"
-                    onClick={() => setOpenSidebar(false)}
-                  >
-                    Sign up
-                  </Link>
-                </>
-              )}
-            </div>
-            </div>
-          </div>
-        )}
       </header>
 
       <CurrencyModal

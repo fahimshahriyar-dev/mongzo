@@ -268,7 +268,7 @@ export default function CityGuide() {
           <div className="pt-6 pb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-neutral-100">
             <div>
               <div className="flex items-center gap-2 text-xs text-neutral-500 font-medium mb-1">
-                <Link href="/travel-guides/suggestions" className="hover:text-[#2563eb] transition-colors">
+                <Link href="/travel-guides/suggestions" className="hover:text-[#00a6fb] transition-colors">
                   Travel Guides
                 </Link>
                 <span>/</span>
@@ -286,7 +286,7 @@ export default function CityGuide() {
                 onClick={() => setIsLocationModalOpen(true)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow-sm"
               >
-                <FaExchangeAlt size={12} className="text-[#2563eb]" />
+                <FaExchangeAlt size={12} className="text-[#00a6fb]" />
                 <span>Change location</span>
               </button>
 
@@ -294,7 +294,7 @@ export default function CityGuide() {
                 href={`/travel-guides/city/travel-guide?destination=${encodeURIComponent(
                   cityParam
                 )}&country=${encodeURIComponent(countryParam)}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#00a6fb] hover:bg-[#0090db] text-white text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow-sm"
               >
                 <span>Travel guide</span>
               </Link>
@@ -318,8 +318,8 @@ export default function CityGuide() {
               <form onSubmit={handleSearchSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
                   {/* Preset Destination Input */}
-                  <div className="md:col-span-5 bg-white rounded-2xl border border-neutral-300 p-3 flex items-center gap-3 focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/20 transition-all">
-                    <FaMapMarkerAlt className="text-[#2563eb] text-lg shrink-0 ml-1" />
+                  <div className="md:col-span-5 bg-white rounded-2xl border border-neutral-300 p-3 flex items-center gap-3 focus-within:border-[#00a6fb] focus-within:ring-2 focus-within:ring-[#00a6fb]/20 transition-all">
+                    <FaMapMarkerAlt className="text-[#00a6fb] text-lg shrink-0 ml-1" />
                     <div className="flex-1 min-w-0">
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 leading-none mb-1">
                         Destination
@@ -335,7 +335,7 @@ export default function CityGuide() {
                   </div>
 
                   {/* Dates (Empty fillups) */}
-                  <div className="md:col-span-4 bg-white rounded-2xl border border-neutral-300 p-3 flex items-center gap-3 focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/20 transition-all">
+                  <div className="md:col-span-4 bg-white rounded-2xl border border-neutral-300 p-3 flex items-center gap-3 focus-within:border-[#00a6fb] focus-within:ring-2 focus-within:ring-[#00a6fb]/20 transition-all">
                     <FaCalendarAlt className="text-neutral-400 text-base shrink-0 ml-1" />
                     <div className="flex-1 min-w-0 grid grid-cols-2 gap-2">
                       <div>
@@ -364,7 +364,7 @@ export default function CityGuide() {
                   </div>
 
                   {/* Guests (Empty fillup) */}
-                  <div className="md:col-span-3 bg-white rounded-2xl border border-neutral-300 p-3 flex items-center gap-3 focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/20 transition-all">
+                  <div className="md:col-span-3 bg-white rounded-2xl border border-neutral-300 p-3 flex items-center gap-3 focus-within:border-[#00a6fb] focus-within:ring-2 focus-within:ring-[#00a6fb]/20 transition-all">
                     <FaUserFriends className="text-neutral-400 text-base shrink-0 ml-1" />
                     <div className="flex-1 min-w-0">
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 leading-none mb-1">
@@ -384,7 +384,7 @@ export default function CityGuide() {
                 <div className="flex justify-end pt-1">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/20"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-3 rounded-xl bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/20"
                   >
                     <FaSearch size={13} />
                     <span>Search Stays</span>
@@ -410,7 +410,7 @@ export default function CityGuide() {
 
               <Link
                 href={`/hotels?destination=${encodeURIComponent(cityParam)}`}
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2563eb] hover:underline"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#00a6fb] hover:underline"
               >
                 <span>View all stays</span>
                 <FaArrowRight size={11} />
@@ -423,7 +423,7 @@ export default function CityGuide() {
                 <Link
                   key={hotel.id}
                   href={`/hotels?destination=${encodeURIComponent(cityParam)}&hotel=${encodeURIComponent(hotel.name)}`}
-                  className="group bg-white rounded-3xl border border-neutral-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#2563eb]/40 transition-all flex flex-col"
+                  className="group bg-white rounded-3xl border border-neutral-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#00a6fb]/40 transition-all flex flex-col"
                 >
                   {/* Hotel Image with Badge */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
@@ -432,7 +432,7 @@ export default function CityGuide() {
                       alt={hotel.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3 bg-[#2563eb] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                    <div className="absolute top-3 left-3 bg-[#00a6fb] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
                       {hotel.tag}
                     </div>
                   </div>
@@ -451,13 +451,13 @@ export default function CityGuide() {
                           <span className="text-[11px] font-semibold text-neutral-500">
                             ({hotel.reviews})
                           </span>
-                          <span className="bg-blue-50 text-[#2563eb] font-bold text-xs px-2 py-0.5 rounded-lg border border-blue-200/60">
+                          <span className="bg-blue-50 text-[#00a6fb] font-bold text-xs px-2 py-0.5 rounded-lg border border-blue-200/60">
                             {hotel.rating}
                           </span>
                         </div>
                       </div>
 
-                      <h3 className="font-bold text-neutral-900 group-hover:text-[#2563eb] transition-colors leading-snug line-clamp-1">
+                      <h3 className="font-bold text-neutral-900 group-hover:text-[#00a6fb] transition-colors leading-snug line-clamp-1">
                         {hotel.name}
                       </h3>
                       <p className="text-xs text-neutral-500 mt-1 flex items-center gap-1">
@@ -492,7 +492,7 @@ export default function CityGuide() {
                         </div>
                       </div>
 
-                      <span className="px-3.5 py-1.5 rounded-xl bg-[#eff6ff] group-hover:bg-[#2563eb] text-[#2563eb] group-hover:text-white font-bold text-xs transition-colors shadow-sm">
+                      <span className="px-3.5 py-1.5 rounded-xl bg-[#e6f7ff] group-hover:bg-[#00a6fb] text-[#00a6fb] group-hover:text-white font-bold text-xs transition-colors shadow-sm">
                         Book Stay
                       </span>
                     </div>
@@ -521,7 +521,7 @@ export default function CityGuide() {
                 <Link
                   key={city.name}
                   href={`/travel-guides/city?destination=${encodeURIComponent(city.name)}&country=${encodeURIComponent(countryParam)}`}
-                  className="group block bg-[#f5f5f5] rounded-3xl overflow-hidden border border-neutral-200/80 hover:bg-white hover:border-[#2563eb]/40 hover:shadow-lg transition-all"
+                  className="group block bg-[#f5f5f5] rounded-3xl overflow-hidden border border-neutral-200/80 hover:bg-white hover:border-[#00a6fb]/40 hover:shadow-lg transition-all"
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden relative">
                     <img
@@ -541,7 +541,7 @@ export default function CityGuide() {
                     <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed">
                       {city.subtitle}
                     </p>
-                    <div className="mt-3 flex items-center justify-between text-xs font-bold text-[#2563eb]">
+                    <div className="mt-3 flex items-center justify-between text-xs font-bold text-[#00a6fb]">
                       <span>Explore city</span>
                       <FaChevronRight size={10} className="group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -586,12 +586,12 @@ export default function CityGuide() {
                     type="button"
                     onClick={() => setModalTab(cat)}
                     className={`whitespace-nowrap pb-2 text-xs sm:text-sm font-semibold transition-colors relative ${
-                      isActive ? "text-[#2563eb]" : "text-neutral-500 hover:text-neutral-800"
+                      isActive ? "text-[#00a6fb]" : "text-neutral-500 hover:text-neutral-800"
                     }`}
                   >
                     {cat}
                     {isActive && (
-                      <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#2563eb] rounded-full" />
+                      <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00a6fb] rounded-full" />
                     )}
                   </button>
                 );
@@ -611,13 +611,13 @@ export default function CityGuide() {
                     onClick={() => handleSelectNewCity(item.city, item.country)}
                     className={`text-left p-4 rounded-2xl border transition-all ${
                       isCurrent
-                        ? "bg-[#eff6ff] border-[#2563eb] ring-1 ring-[#2563eb]"
+                        ? "bg-[#e6f7ff] border-[#00a6fb] ring-1 ring-[#00a6fb]"
                         : "bg-neutral-50 hover:bg-white border-neutral-200 hover:border-neutral-300"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <p className="font-bold text-neutral-900">{item.city}</p>
-                      {isCurrent && <FaCheck size={12} className="text-[#2563eb]" />}
+                      {isCurrent && <FaCheck size={12} className="text-[#00a6fb]" />}
                     </div>
                     <p className="text-xs text-neutral-500 mt-1">{item.country}</p>
                   </button>

@@ -311,7 +311,7 @@ export default function ESim({ initialDestination = "Global" }: ESimProps) {
                 }}
                 className={`border rounded-xl px-4 py-2.5 cursor-pointer bg-white transition-all ${
                   isDestDropdownOpen
-                    ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                    ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                     : "border-neutral-200 hover:border-neutral-300"
                 }`}
               >
@@ -335,7 +335,7 @@ export default function ESim({ initialDestination = "Global" }: ESimProps) {
                 <div className="absolute top-full left-0 z-50 mt-2 w-[calc(100vw-4rem)] max-w-[480px] rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 sm:w-[480px]">
                   {/* Search Input inside popover */}
                   <div className="relative mb-4">
-                    <div className="border border-[#2563eb] rounded-xl px-3.5 py-2.5 flex items-center justify-between bg-white ring-1 ring-[#2563eb]">
+                    <div className="border border-[#00a6fb] rounded-xl px-3.5 py-2.5 flex items-center justify-between bg-white ring-1 ring-[#00a6fb]">
                       <div className="w-full">
                         <label className="block text-[11px] text-neutral-400 leading-none mb-1">
                           Search Destination or Region
@@ -381,7 +381,7 @@ export default function ESim({ initialDestination = "Global" }: ESimProps) {
                           }}
                           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-colors ${
                             isSelected
-                              ? "bg-[#eff6ff] text-[#2563eb] font-semibold"
+                              ? "bg-[#e6f7ff] text-[#00a6fb] font-semibold"
                               : "hover:bg-neutral-50 text-neutral-700"
                           }`}
                         >
@@ -537,7 +537,7 @@ export default function ESim({ initialDestination = "Global" }: ESimProps) {
 
                           {/* Recommend note */}
                           {card.recommendNote && (
-                            <p className="text-[11px] font-medium text-teal-600 mt-2">
+                            <p className="text-[11px] font-medium text-blue-600 mt-2">
                               {card.recommendNote}
                             </p>
                           )}

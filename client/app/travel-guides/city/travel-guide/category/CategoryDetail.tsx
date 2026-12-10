@@ -51,7 +51,7 @@ export default function CategoryDetail() {
           <div className="pt-6">
             <Link
               href={travelGuideHref}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-500 hover:text-[#2563eb] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-500 hover:text-[#00a6fb] transition-colors"
             >
               <FaArrowLeft size={11} />
               <span>Back to travel guide</span>
@@ -68,7 +68,7 @@ export default function CategoryDetail() {
               </p>
               <Link
                 href={travelGuideHref}
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] px-5 py-2.5 text-sm font-bold text-white transition-all active:scale-95"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#00a6fb] hover:bg-[#0090db] px-5 py-2.5 text-sm font-bold text-white transition-all active:scale-95"
               >
                 <FaArrowLeft size={11} />
                 <span>Back to travel guide</span>
@@ -96,7 +96,7 @@ export default function CategoryDetail() {
                       href={categoryHref(item.slug)}
                       className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all active:scale-95 ${
                         isActive
-                          ? "bg-[#2563eb] text-white shadow-md shadow-blue-500/20"
+                          ? "bg-[#00a6fb] text-white shadow-md shadow-blue-500/20"
                           : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900"
                       }`}
                     >

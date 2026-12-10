@@ -412,9 +412,9 @@ export default function Hotels({
           onClick={() => handleDateSelect(current)}
           className={`h-8 w-8 mx-auto text-xs font-semibold rounded-lg flex items-center justify-center transition-colors ${
             isCheckIn || isCheckOut
-              ? "bg-[#2563eb] text-white shadow-sm"
+              ? "bg-[#00a6fb] text-white shadow-sm"
               : isInRange
-                ? "bg-[#eff6ff] text-[#2563eb]"
+                ? "bg-[#e6f7ff] text-[#00a6fb]"
                 : "text-neutral-800 hover:bg-neutral-100"
           }`}
         >
@@ -585,7 +585,7 @@ export default function Hotels({
                     }}
                     className={`border rounded-lg px-3 py-1.5 cursor-pointer bg-white transition-all ${
                       isDestOpen
-                        ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                        ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                         : "border-neutral-200 hover:border-neutral-300"
                     }`}
                   >
@@ -601,7 +601,7 @@ export default function Hotels({
                   {isDestOpen && (
                     <div className="absolute top-full left-0 mt-2 w-full sm:w-[420px] z-[100] bg-white rounded-2xl shadow-2xl border border-neutral-200 p-4 animate-in fade-in zoom-in-95 duration-150">
                       <div className="relative mb-3">
-                        <div className="border border-[#2563eb] rounded-xl px-3 py-2 flex items-center justify-between bg-white ring-1 ring-[#2563eb]">
+                        <div className="border border-[#00a6fb] rounded-xl px-3 py-2 flex items-center justify-between bg-white ring-1 ring-[#00a6fb]">
                           <input
                             type="text"
                             value={destination}
@@ -634,7 +634,7 @@ export default function Hotels({
                               setDestination(dest);
                               setIsDestOpen(false);
                             }}
-                            className="w-full text-left px-3 py-2 text-xs font-semibold text-neutral-700 hover:bg-[#eff6ff] hover:text-[#2563eb] rounded-lg transition-colors flex items-center gap-2"
+                            className="w-full text-left px-3 py-2 text-xs font-semibold text-neutral-700 hover:bg-[#e6f7ff] hover:text-[#00a6fb] rounded-lg transition-colors flex items-center gap-2"
                           >
                             <FaMapMarkerAlt className="text-neutral-400 text-xs flex-shrink-0" />
                             <span>{dest}</span>
@@ -655,7 +655,7 @@ export default function Hotels({
                     }}
                     className={`grid grid-cols-2 border rounded-lg bg-white cursor-pointer transition-all overflow-hidden ${
                       isCalendarOpen
-                        ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                        ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                         : "border-neutral-200 hover:border-neutral-300"
                     }`}
                   >
@@ -737,7 +737,7 @@ export default function Hotels({
                     }}
                     className={`border rounded-lg px-3 py-1.5 cursor-pointer bg-white transition-all ${
                       isGuestsOpen
-                        ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                        ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                         : "border-neutral-200 hover:border-neutral-300"
                     }`}
                   >
@@ -784,7 +784,7 @@ export default function Hotels({
                                   );
                                   setRooms(copy);
                                 }}
-                                className="w-6 h-6 rounded bg-[#2563eb] text-white flex items-center justify-center disabled:opacity-40"
+                                className="w-6 h-6 rounded bg-[#00a6fb] text-white flex items-center justify-center disabled:opacity-40"
                               >
                                 <FaMinus className="text-[9px]" />
                               </button>
@@ -798,7 +798,7 @@ export default function Hotels({
                                   copy[roomIdx].adults += 1;
                                   setRooms(copy);
                                 }}
-                                className="w-6 h-6 rounded bg-[#2563eb] text-white flex items-center justify-center"
+                                className="w-6 h-6 rounded bg-[#00a6fb] text-white flex items-center justify-center"
                               >
                                 <FaPlus className="text-[9px]" />
                               </button>
@@ -822,7 +822,7 @@ export default function Hotels({
                                   );
                                   setRooms(copy);
                                 }}
-                                className="w-6 h-6 rounded bg-[#2563eb] text-white flex items-center justify-center disabled:opacity-40"
+                                className="w-6 h-6 rounded bg-[#00a6fb] text-white flex items-center justify-center disabled:opacity-40"
                               >
                                 <FaMinus className="text-[9px]" />
                               </button>
@@ -836,7 +836,7 @@ export default function Hotels({
                                   copy[roomIdx].children += 1;
                                   setRooms(copy);
                                 }}
-                                className="w-6 h-6 rounded bg-[#2563eb] text-white flex items-center justify-center"
+                                className="w-6 h-6 rounded bg-[#00a6fb] text-white flex items-center justify-center"
                               >
                                 <FaPlus className="text-[9px]" />
                               </button>
@@ -851,14 +851,14 @@ export default function Hotels({
                           onClick={() =>
                             setRooms([...rooms, { adults: 1, children: 0 }])
                           }
-                          className="text-xs font-bold text-[#2563eb] hover:underline"
+                          className="text-xs font-bold text-[#00a6fb] hover:underline"
                         >
                           + Add Room
                         </button>
                         <button
                           type="button"
                           onClick={() => setIsGuestsOpen(false)}
-                          className="bg-[#2563eb] text-white text-xs font-bold px-4 py-1.5 rounded-lg hover:bg-[#1d4ed8]"
+                          className="bg-[#00a6fb] text-white text-xs font-bold px-4 py-1.5 rounded-lg hover:bg-[#0090db]"
                         >
                           Apply
                         </button>
@@ -872,7 +872,7 @@ export default function Hotels({
                   <button
                     type="button"
                     onClick={handleSearch}
-                    className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white h-[40px] rounded-lg flex items-center justify-center transition-all shadow-md shadow-blue-500/20"
+                    className="w-full bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white h-[40px] rounded-lg flex items-center justify-center transition-all shadow-md shadow-blue-500/20"
                   >
                     <FaSearch className="text-sm" />
                   </button>
@@ -933,7 +933,7 @@ export default function Hotels({
                         }}
                         className={`w-full text-left px-3.5 py-2 text-xs transition-colors hover:bg-neutral-50 ${
                           sortBy === opt.id
-                            ? "text-[#2563eb] font-bold bg-[#eff6ff]"
+                            ? "text-[#00a6fb] font-bold bg-[#e6f7ff]"
                             : "text-neutral-700"
                         }`}
                       >
@@ -971,7 +971,7 @@ export default function Hotels({
                         }}
                         className={`w-full text-left px-3.5 py-2 text-xs hover:bg-neutral-50 ${
                           priceRangeFilter === p.id
-                            ? "text-[#2563eb] font-bold bg-[#eff6ff]"
+                            ? "text-[#00a6fb] font-bold bg-[#e6f7ff]"
                             : "text-neutral-700"
                         }`}
                       >
@@ -1009,7 +1009,7 @@ export default function Hotels({
                         }}
                         className={`w-full text-left px-3.5 py-2 text-xs hover:bg-neutral-50 ${
                           reviewScoreFilter === item.score
-                            ? "text-[#2563eb] font-bold bg-[#eff6ff]"
+                            ? "text-[#00a6fb] font-bold bg-[#e6f7ff]"
                             : "text-neutral-700"
                         }`}
                       >
@@ -1052,7 +1052,7 @@ export default function Hotels({
                         }}
                         className={`w-full text-left px-3.5 py-2 text-xs flex items-center gap-1 hover:bg-neutral-50 ${
                           starRatingFilter === stars
-                            ? "text-[#2563eb] font-bold bg-[#eff6ff]"
+                            ? "text-[#00a6fb] font-bold bg-[#e6f7ff]"
                             : "text-neutral-700"
                         }`}
                       >
@@ -1091,7 +1091,7 @@ export default function Hotels({
                         }}
                         className={`w-full text-left px-3.5 py-2 text-xs hover:bg-neutral-50 ${
                           districtFilter === d
-                            ? "text-[#2563eb] font-bold bg-[#eff6ff]"
+                            ? "text-[#00a6fb] font-bold bg-[#e6f7ff]"
                             : "text-neutral-700"
                         }`}
                       >
@@ -1136,7 +1136,7 @@ export default function Hotels({
                                   : [...prev, fac],
                               );
                             }}
-                            className="accent-[#2563eb]"
+                            className="accent-[#00a6fb]"
                           />
                           <span className="text-neutral-700">{fac}</span>
                         </label>
@@ -1208,7 +1208,7 @@ export default function Hotels({
                 <button
                   type="button"
                   onClick={() => router.push("/signin")}
-                  className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold px-5 py-2 rounded-xl transition-all shadow-sm flex-shrink-0"
+                  className="bg-[#00a6fb] hover:bg-[#0090db] text-white text-xs font-bold px-5 py-2 rounded-xl transition-all shadow-sm flex-shrink-0"
                 >
                   Login
                 </button>
@@ -1244,7 +1244,7 @@ export default function Hotels({
                         }}
                         className={`bg-[#F5F5F5] rounded-2xl border transition-all overflow-hidden cursor-pointer hover:shadow-lg ${
                           isSelectedOnMap
-                            ? "border-[#2563eb] ring-1 ring-[#2563eb]"
+                            ? "border-[#00a6fb] ring-1 ring-[#00a6fb]"
                             : "border-neutral-200 hover:border-neutral-300"
                         }`}
                       >
@@ -1329,7 +1329,7 @@ export default function Hotels({
                                       {hotel.reviewsCount} Reviews
                                     </div>
                                   </div>
-                                  <div className="bg-[#2563eb] text-white text-xs font-bold px-2 py-1 rounded-lg">
+                                  <div className="bg-[#00a6fb] text-white text-xs font-bold px-2 py-1 rounded-lg">
                                     {hotel.ratingScore.toFixed(1)}
                                   </div>
                                 </div>
@@ -1337,7 +1337,7 @@ export default function Hotels({
 
                               {/* Breakfast included tag */}
                               {hotel.breakfastIncluded && (
-                                <div className="text-xs font-semibold text-[#2563eb] mb-2">
+                                <div className="text-xs font-semibold text-[#00a6fb] mb-2">
                                   Breakfast Included
                                 </div>
                               )}
@@ -1349,7 +1349,7 @@ export default function Hotels({
                                     key={idx}
                                     className="flex items-center gap-1.5"
                                   >
-                                    <FaCheck className="text-[#2563eb] text-[10px] flex-shrink-0" />
+                                    <FaCheck className="text-[#00a6fb] text-[10px] flex-shrink-0" />
                                     <span>{feat}</span>
                                   </div>
                                 ))}
@@ -1374,7 +1374,7 @@ export default function Hotels({
                                   </span>
                                 )}
                                 {hotel.dealTag && (
-                                  <span className="inline-block bg-[#2563eb] text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                                  <span className="inline-block bg-[#00a6fb] text-white text-[10px] font-bold px-2 py-0.5 rounded">
                                     {hotel.dealTag}
                                   </span>
                                 )}
@@ -1415,7 +1415,7 @@ export default function Hotels({
                     type="button"
                     className="bg-white hover:bg-neutral-50 text-neutral-800 text-xs font-bold px-4 py-2 rounded-full shadow-md border border-neutral-200 flex items-center gap-1.5 transition-all"
                   >
-                    <FaSearch className="text-[#2563eb] text-xs" />
+                    <FaSearch className="text-[#00a6fb] text-xs" />
                     <span>Search on Map</span>
                   </button>
                 </div>
@@ -1442,7 +1442,7 @@ export default function Hotels({
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-extrabold text-[#2563eb]">
+                    <p className="text-sm font-extrabold text-[#00a6fb]">
                       US${activeHotelMap.pricePerNight}
                       <span className="text-[10px] text-neutral-400 font-normal">
                         {" "}

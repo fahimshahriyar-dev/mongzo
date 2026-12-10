@@ -161,7 +161,7 @@ const SignIn = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.99] text-white font-semibold text-sm py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/25 disabled:opacity-50 mt-2"
+            className="w-full bg-[#00a6fb] hover:bg-[#0090db] active:scale-[0.99] text-white font-semibold text-sm py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/25 disabled:opacity-50 mt-2"
           >
             {isLoading ? "Signing In..." : "Sign In"}
           </button>
@@ -198,7 +198,7 @@ const SignIn = () => {
           {/* Footer link */}
           <p className="text-center text-xs text-slate-600 pt-3">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-[#2563eb] font-semibold hover:underline">
+            <Link href="/signup" className="text-[#00a6fb] font-semibold hover:underline">
               Sign Up
             </Link>
           </p>

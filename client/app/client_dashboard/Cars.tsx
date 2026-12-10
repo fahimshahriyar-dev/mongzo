@@ -76,7 +76,7 @@ export const CAR_DATA: CarItem[] = [
     transmission: "Manual", fuel: "Gas",
     mileage: "2000 free kilometres", mileageExtra: "€0.40 per additional kilometre",
     mileageType: "2000km", pickupPolicy: "Pick up full, return full",
-    location: "Hamburg Main Station", supplier: "Europcar", supplierColor: "bg-[#2563eb]",
+    location: "Hamburg Main Station", supplier: "Europcar", supplierColor: "bg-[#00a6fb]",
     priceTotal: 293.46, priceDay: 58.69, originalPrice: 326.07, discount: 10,
     carType: "4-5 Door",
   },
@@ -87,7 +87,7 @@ export const CAR_DATA: CarItem[] = [
     transmission: "Manual", fuel: "Gas",
     mileage: "2000 free kilometres", mileageExtra: "€0.38 per additional kilometre",
     mileageType: "2000km", pickupPolicy: "Pick up full, return full",
-    location: "Hamburg Main Station", supplier: "Europcar", supplierColor: "bg-[#2563eb]",
+    location: "Hamburg Main Station", supplier: "Europcar", supplierColor: "bg-[#00a6fb]",
     priceTotal: 264.05, priceDay: 52.81, originalPrice: 293.39, discount: 10,
     carType: "4-5 Door",
   },
@@ -98,7 +98,7 @@ export const CAR_DATA: CarItem[] = [
     transmission: "Manual", fuel: "Gas",
     mileage: "2000 free kilometres", mileageExtra: "€0.38 per additional kilometre",
     mileageType: "2000km", pickupPolicy: "Pick up full, return full",
-    location: "Hamburg Main Station", supplier: "Europcar", supplierColor: "bg-[#2563eb]",
+    location: "Hamburg Main Station", supplier: "Europcar", supplierColor: "bg-[#00a6fb]",
     priceTotal: 264.05, priceDay: 52.81, originalPrice: 293.39, discount: 10,
     carType: "4-5 Door",
   },
@@ -109,7 +109,7 @@ export const CAR_DATA: CarItem[] = [
     transmission: "Manual", fuel: "Gas",
     mileage: "2000 free kilometres", mileageExtra: "€0.38 per additional kilometre",
     mileageType: "2000km", pickupPolicy: "Pick up full, return full • Railway Station",
-    location: "Hamburg Mainstation", supplier: "Europcar", supplierColor: "bg-[#2563eb]",
+    location: "Hamburg Mainstation", supplier: "Europcar", supplierColor: "bg-[#00a6fb]",
     priceTotal: 265.31, priceDay: 53.06, originalPrice: 294.79, discount: 10,
     carType: "4-5 Door",
   },
@@ -120,7 +120,7 @@ export const CAR_DATA: CarItem[] = [
     transmission: "Manual", fuel: "Gas",
     mileage: "2000 free kilometres", mileageExtra: "€0.38 per additional kilometre",
     mileageType: "2000km", pickupPolicy: "Pick up full, return full • Railway Station",
-    location: "Hamburg Mainstation", supplier: "Europcar", supplierColor: "bg-[#2563eb]",
+    location: "Hamburg Mainstation", supplier: "Europcar", supplierColor: "bg-[#00a6fb]",
     priceTotal: 265.31, priceDay: 53.06, originalPrice: 294.79, discount: 10,
     carType: "4-5 Door",
   },
@@ -131,7 +131,7 @@ export const CAR_DATA: CarItem[] = [
     transmission: "Manual", fuel: "Gas",
     mileage: "1500 km included", mileageExtra: "",
     mileageType: "1500km", pickupPolicy: "Pick up full, return full",
-    location: "Hamburg Amsinckstrasse", supplier: "Enterprise", supplierColor: "bg-[#1e40af]",
+    location: "Hamburg Amsinckstrasse", supplier: "Enterprise", supplierColor: "bg-[#0077b6]",
     priceTotal: 285.20, priceDay: 57.04, originalPrice: 316.89, discount: 10,
     carType: "4-5 Door",
   },
@@ -142,7 +142,7 @@ export const CAR_DATA: CarItem[] = [
     transmission: "Manual", fuel: "Gas",
     mileage: "1500 km included", mileageExtra: "",
     mileageType: "1500km", pickupPolicy: "Pick up full, return full",
-    location: "Hamburg Amsinckstrasse", supplier: "Enterprise", supplierColor: "bg-[#1e40af]",
+    location: "Hamburg Amsinckstrasse", supplier: "Enterprise", supplierColor: "bg-[#0077b6]",
     priceTotal: 291.02, priceDay: 58.20, originalPrice: 323.36, discount: 10,
     carType: "4-5 Door",
   },
@@ -153,7 +153,7 @@ export const CAR_DATA: CarItem[] = [
     transmission: "Manual", fuel: "Gas",
     mileage: "1500 km included", mileageExtra: "",
     mileageType: "1500km", pickupPolicy: "Pick up full, return full",
-    location: "Hamburg Amsinckstrasse", supplier: "Enterprise", supplierColor: "bg-[#1e40af]",
+    location: "Hamburg Amsinckstrasse", supplier: "Enterprise", supplierColor: "bg-[#0077b6]",
     priceTotal: 295.60, priceDay: 59.12, originalPrice: 328.44, discount: 10,
     carType: "4-5 Door",
   },
@@ -265,7 +265,7 @@ function CheckboxItem({ label, checked, onChange }: { label: string; checked: bo
       <div
         onClick={onChange}
         className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors flex-shrink-0 ${
-          checked ? "bg-[#2563eb] border-[#2563eb] text-white" : "border-neutral-400 bg-white group-hover:border-[#2563eb]"
+          checked ? "bg-[#00a6fb] border-[#00a6fb] text-white" : "border-neutral-400 bg-white group-hover:border-[#00a6fb]"
         }`}
       >
         {checked && <FiCheck className="text-[8px] stroke-[3]" />}
@@ -519,9 +519,9 @@ export default function Cars({
             if (!cell.isCurrentMonth) {
               bgClass = "text-neutral-300 pointer-events-none";
             } else if (isPickup) {
-              bgClass = "bg-[#2563eb] text-white font-bold rounded-l-md shadow-sm";
+              bgClass = "bg-[#00a6fb] text-white font-bold rounded-l-md shadow-sm";
             } else if (isDropoff) {
-              bgClass = "bg-[#2563eb] text-white font-bold rounded-r-md shadow-sm";
+              bgClass = "bg-[#00a6fb] text-white font-bold rounded-r-md shadow-sm";
             } else if (inRange) {
               bgClass = "bg-[#a3e892]/60 text-neutral-900";
             }
@@ -552,8 +552,8 @@ export default function Cars({
 
   const renderCarDatePopover = (activeField: "pickup" | "dropoff") => (
     <div onClick={(e) => e.stopPropagation()} className="absolute top-full right-0 mt-2 z-[100] bg-white rounded-2xl shadow-2xl border border-neutral-200/80 p-5 w-[95vw] max-w-[620px] animate-in fade-in zoom-in-95 duration-150">
-      <div className="grid grid-cols-2 border border-[#2563eb] rounded-xl overflow-hidden mb-4">
-        <div className="p-3 border-r border-[#2563eb]/30 bg-neutral-50/50">
+      <div className="grid grid-cols-2 border border-[#00a6fb] rounded-xl overflow-hidden mb-4">
+        <div className="p-3 border-r border-[#00a6fb]/30 bg-neutral-50/50">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-0.5">
             Pick-up
           </span>
@@ -642,7 +642,7 @@ export default function Cars({
           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(carLocation || "Hamburg, Germany")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute bottom-3 left-3 z-10 rounded-full bg-[#2563eb] px-3 py-1.5 text-xs font-bold text-white shadow transition-colors hover:bg-[#1d4ed8]"
+          className="absolute bottom-3 left-3 z-10 rounded-full bg-[#00a6fb] px-3 py-1.5 text-xs font-bold text-white shadow transition-colors hover:bg-[#0090db]"
         >
           Show on map
         </a>
@@ -682,7 +682,7 @@ export default function Cars({
         <input type="range" min={200} max={1500} step={10}
           value={priceMax}
           onChange={e => setPriceMax(Number(e.target.value))}
-          className="w-full accent-[#2563eb]"
+          className="w-full accent-[#00a6fb]"
         />
       </FilterSection>
 
@@ -693,8 +693,8 @@ export default function Cars({
               onClick={() => setSelSeats(toggleArr(selSeats, s))}
               className={`w-9 h-9 rounded-lg border text-sm font-bold transition-colors ${
                 selSeats.includes(s)
-                  ? "bg-[#2563eb] border-[#2563eb] text-white"
-                  : "border-neutral-200 text-neutral-700 hover:border-[#2563eb]"
+                  ? "bg-[#00a6fb] border-[#00a6fb] text-white"
+                  : "border-neutral-200 text-neutral-700 hover:border-[#00a6fb]"
               }`}
             >{s}</button>
           ))}
@@ -805,7 +805,7 @@ export default function Cars({
                     <span className="flex min-w-0 items-center gap-2">
                       <FaSort className="shrink-0 text-xs text-neutral-400" />
                       <span className="shrink-0">Sort by</span>
-                      <span className="truncate font-semibold text-[#2563eb]">{sortLabels[sortBy]}</span>
+                      <span className="truncate font-semibold text-[#00a6fb]">{sortLabels[sortBy]}</span>
                     </span>
                     <FaChevronDown
                       className={`shrink-0 text-[9px] text-neutral-400 transition-transform duration-200 ${isSortOpen ? "rotate-180" : ""}`}
@@ -821,7 +821,7 @@ export default function Cars({
                             setSortBy(opt);
                             setIsSortOpen(false);
                           }}
-                          className={`w-full px-4 py-3 text-left text-sm transition-colors hover:bg-neutral-100 ${sortBy === opt ? "bg-[#eff6ff] font-semibold text-[#2563eb]" : "text-neutral-700"}`}
+                          className={`w-full px-4 py-3 text-left text-sm transition-colors hover:bg-neutral-100 ${sortBy === opt ? "bg-[#e6f7ff] font-semibold text-[#00a6fb]" : "text-neutral-700"}`}
                         >
                           {sortLabels[opt]}
                         </button>
@@ -839,7 +839,7 @@ export default function Cars({
               {/* Pick up & Drop off locations (From/To style) */}
               <div className="flex-1 flex items-center relative border-b lg:border-b-0 lg:border-r border-neutral-200 bg-white rounded-t-xl lg:rounded-t-none lg:rounded-l-xl">
                 {/* Pick up */}
-                <div className="flex-1 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#2563eb] rounded-t-xl lg:rounded-t-none lg:rounded-l-xl">
+                <div className="flex-1 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#00a6fb] rounded-t-xl lg:rounded-t-none lg:rounded-l-xl">
                   <span className="block text-[11px] text-neutral-400 font-medium leading-tight mb-0.5">
                     Pick up
                   </span>
@@ -866,7 +866,7 @@ export default function Cars({
                 </button>
 
                 {/* Drop off */}
-                <div className="flex-1 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#2563eb]">
+                <div className="flex-1 px-4 py-2.5 focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#00a6fb]">
                   <span className="block text-[11px] text-neutral-400 font-medium leading-tight mb-0.5">
                     Drop off
                   </span>
@@ -890,7 +890,7 @@ export default function Cars({
                   setIsCarCountryOpen(false);
                 }}
                 className={`relative px-4 py-2.5 border-b lg:border-b-0 lg:border-r border-neutral-200 min-w-[130px] cursor-pointer bg-white transition-all ${
-                  isCarPickUpDateOpen ? "ring-2 ring-inset ring-[#2563eb]" : ""
+                  isCarPickUpDateOpen ? "ring-2 ring-inset ring-[#00a6fb]" : ""
                 }`}
               >
                 <span className="block text-[11px] text-neutral-400 font-medium leading-tight mb-0.5">Pick-up date</span>
@@ -915,7 +915,7 @@ export default function Cars({
                       {timeSlots.map(slot => (
                         <button key={slot} type="button"
                           onClick={() => { setCarPickUpTime(slot); setIsCarPickUpTimeOpen(false); }}
-                          className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-neutral-100 ${carPickUpTime === slot ? "text-[#2563eb] font-semibold bg-[#eff6ff]" : "text-neutral-700"}`}
+                          className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-neutral-100 ${carPickUpTime === slot ? "text-[#00a6fb] font-semibold bg-[#e6f7ff]" : "text-neutral-700"}`}
                         >{slot}</button>
                       ))}
                     </div>
@@ -933,7 +933,7 @@ export default function Cars({
                   setIsCarCountryOpen(false);
                 }}
                 className={`relative px-4 py-2.5 border-b lg:border-b-0 lg:border-r border-neutral-200 min-w-[130px] cursor-pointer bg-white transition-all ${
-                  isCarDropOffDateOpen ? "ring-2 ring-inset ring-[#2563eb]" : ""
+                  isCarDropOffDateOpen ? "ring-2 ring-inset ring-[#00a6fb]" : ""
                 }`}
               >
                 <span className="block text-[11px] text-neutral-400 font-medium leading-tight mb-0.5">Drop-off date</span>
@@ -958,7 +958,7 @@ export default function Cars({
                       {timeSlots.map(slot => (
                         <button key={slot} type="button"
                           onClick={() => { setCarDropOffTime(slot); setIsCarDropOffTimeOpen(false); }}
-                          className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-neutral-100 ${carDropOffTime === slot ? "text-[#2563eb] font-semibold bg-[#eff6ff]" : "text-neutral-700"}`}
+                          className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-neutral-100 ${carDropOffTime === slot ? "text-[#00a6fb] font-semibold bg-[#e6f7ff]" : "text-neutral-700"}`}
                         >{slot}</button>
                       ))}
                     </div>
@@ -973,7 +973,7 @@ export default function Cars({
                 <div
                   onClick={() => setCarDriverAgeChecked(!carDriverAgeChecked)}
                   className={`w-[18px] h-[18px] rounded border-2 flex items-center justify-center transition-colors flex-shrink-0 ${
-                    carDriverAgeChecked ? "bg-[#2563eb] border-[#2563eb] text-white" : "border-neutral-300 bg-white"
+                    carDriverAgeChecked ? "bg-[#00a6fb] border-[#00a6fb] text-white" : "border-neutral-300 bg-white"
                   }`}
                 >
                   {carDriverAgeChecked && <FiCheck className="text-[10px] stroke-[3]" />}
@@ -989,13 +989,13 @@ export default function Cars({
                     onClick={() => { setIsCarCountryOpen(!isCarCountryOpen); setIsCarPickUpTimeOpen(false); setIsCarDropOffTimeOpen(false); }}
                     className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-neutral-700 hover:text-neutral-900 transition-colors"
                   >
-                    <span>I live in <span className="text-[#2563eb] font-semibold">{carResidentCountry}</span></span>
+                    <span>I live in <span className="text-[#00a6fb] font-semibold">{carResidentCountry}</span></span>
                     <FaChevronDown className={`text-[10px] text-neutral-400 transition-transform duration-200 ${isCarCountryOpen ? "rotate-180" : ""}`} />
                   </button>
                   {isCarCountryOpen && (
                     <div className="absolute bottom-full right-0 mb-2 w-72 bg-white border border-neutral-200 rounded-xl shadow-xl z-[100] overflow-hidden">
                       <div className="p-3 border-b border-neutral-200">
-                        <div className="flex items-center border-2 border-[#2563eb] rounded-lg px-3 py-2 gap-2">
+                        <div className="flex items-center border-2 border-[#00a6fb] rounded-lg px-3 py-2 gap-2">
                           <input
                             type="text"
                             placeholder="Search for country"
@@ -1014,7 +1014,7 @@ export default function Cars({
                           <button
                             key={country} type="button"
                             onClick={() => { setCarResidentCountry(country); setIsCarCountryOpen(false); setCarCountrySearch(""); }}
-                            className={`w-full text-left px-4 py-2.5 text-sm transition-colors hover:bg-neutral-100 ${carResidentCountry === country ? "text-[#2563eb] font-semibold bg-[#eff6ff]" : "text-neutral-700"}`}
+                            className={`w-full text-left px-4 py-2.5 text-sm transition-colors hover:bg-neutral-100 ${carResidentCountry === country ? "text-[#00a6fb] font-semibold bg-[#e6f7ff]" : "text-neutral-700"}`}
                           >{country}</button>
                         ))}
                       </div>
@@ -1026,7 +1026,7 @@ export default function Cars({
                 <button
                   type="button"
                   onClick={handleSearch}
-                  className="bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-95 text-white font-bold text-sm px-8 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
+                  className="bg-[#00a6fb] hover:bg-[#0090db] active:scale-95 text-white font-bold text-sm px-8 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
                 >
                   Search
                 </button>
@@ -1062,7 +1062,7 @@ export default function Cars({
                   >
                     <FaSort className="text-neutral-400 text-xs" />
                     Sort by
-                    <span className="text-[#2563eb] font-semibold">{sortLabels[sortBy]}</span>
+                    <span className="text-[#00a6fb] font-semibold">{sortLabels[sortBy]}</span>
                     <FaChevronDown className={`text-[9px] text-neutral-400 transition-transform duration-200 ${isSortOpen ? "rotate-180" : ""}`} />
                   </button>
                   {isSortOpen && (
@@ -1070,7 +1070,7 @@ export default function Cars({
                       {(["recommended","price_low","price_high"] as const).map(opt => (
                         <button key={opt} type="button"
                           onClick={() => { setSortBy(opt); setIsSortOpen(false); }}
-                          className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-neutral-100 ${sortBy === opt ? "text-[#2563eb] font-semibold bg-[#eff6ff]" : "text-neutral-700"}`}
+                          className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-neutral-100 ${sortBy === opt ? "text-[#00a6fb] font-semibold bg-[#e6f7ff]" : "text-neutral-700"}`}
                         >{sortLabels[opt]}</button>
                       ))}
                     </div>
@@ -1121,27 +1121,27 @@ export default function Cars({
                           {/* Specs grid */}
                           <div className="grid grid-cols-2 gap-x-6 gap-y-1 mb-3">
                             <div className="flex items-center gap-2 text-xs text-neutral-700">
-                              <FaUser className="text-[#2563eb] flex-shrink-0" />
+                              <FaUser className="text-[#00a6fb] flex-shrink-0" />
                               <span>{car.seats} seats</span>
                             </div>
-                            <div className="flex items-center gap-2 text-xs text-[#2563eb]">
+                            <div className="flex items-center gap-2 text-xs text-[#00a6fb]">
                               <FaCheck className="flex-shrink-0" />
                               <span className="text-neutral-700">{car.mileage}{car.mileageExtra ? ` – ${car.mileageExtra}` : ""}</span>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-neutral-700">
-                              <FaDoorOpen className="text-[#2563eb] flex-shrink-0" />
+                              <FaDoorOpen className="text-[#00a6fb] flex-shrink-0" />
                               <span>{car.doors} doors</span>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-neutral-700">
-                              <FaSuitcase className="text-[#2563eb] flex-shrink-0" />
+                              <FaSuitcase className="text-[#00a6fb] flex-shrink-0" />
                               <span>{car.bags} {car.bags === 1 ? "bag" : "bags"}</span>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-neutral-700">
-                              <FaCog className="text-[#2563eb] flex-shrink-0" />
+                              <FaCog className="text-[#00a6fb] flex-shrink-0" />
                               <span>{car.transmission}</span>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-neutral-700">
-                              <FaGasPump className="text-[#2563eb] flex-shrink-0" />
+                              <FaGasPump className="text-[#00a6fb] flex-shrink-0" />
                               <span>{car.fuel}</span>
                             </div>
                           </div>
@@ -1154,7 +1154,7 @@ export default function Cars({
                           {/* Free cancellation + price */}
                           <div className="flex items-end justify-between mt-2">
                             <div>
-                              <p className="text-[#2563eb] text-xs font-semibold flex items-center gap-1 mb-1">
+                              <p className="text-[#00a6fb] text-xs font-semibold flex items-center gap-1 mb-1">
                                 <FaCheck /> Free cancellation
                               </p>
                               <div className="flex items-center gap-2 text-xs text-neutral-400">
@@ -1176,7 +1176,7 @@ export default function Cars({
                         <div className="flex flex-wrap items-center gap-3">
                           <SupplierBadge supplier={car.supplier} color={car.supplierColor} />
                           <span className="text-xs text-neutral-400">Supplied by {car.supplier}</span>
-                          <button className="flex items-center gap-1 text-xs text-[#2563eb] hover:text-[#1d4ed8] transition-colors">
+                          <button className="flex items-center gap-1 text-xs text-[#00a6fb] hover:text-[#0090db] transition-colors">
                             <FaInfoCircle className="text-[10px]" /> Important info
                           </button>
                         </div>
@@ -1192,7 +1192,7 @@ export default function Cars({
                             params.set("dropoffTime", carDropOffTime);
                             router.push(`/cars/payment?${params.toString()}`);
                           }}
-                          className="w-full whitespace-nowrap rounded-full bg-[#2563eb] px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#1d4ed8] active:scale-95 sm:w-auto sm:px-6"
+                          className="w-full whitespace-nowrap rounded-full bg-[#00a6fb] px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#0090db] active:scale-95 sm:w-auto sm:px-6"
                         >
                           View deal
                         </button>

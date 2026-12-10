@@ -2,8 +2,58 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FaPlane, FaHotel, FaCar, FaSimCard, FaShieldAlt } from "react-icons/fa";
 
 const FRAME_COUNT = 300;
+
+const HERO_TABS = [
+  { id: "hotels", label: "Hotels", icon: FaHotel },
+  { id: "flights", label: "Flights", icon: FaPlane },
+  { id: "cars", label: "Cars", icon: FaCar },
+  { id: "esim", label: "E-Sim", icon: FaSimCard },
+  { id: "insurance", label: "Travel Insurance", icon: FaShieldAlt },
+] as const;
+
+const GooglePlayIcon = ({ className = "" }: { className?: string }) => (
+  <svg viewBox="0 0 512 512" className={className} aria-hidden="true">
+    <path
+      fill="#00c3ff"
+      d="M99.6 25.8C92 33.8 88 46.5 88 63v386c0 16.5 4 29.2 11.6 37.2l.9.9 216.3-216.2v-30.4L100.5 24.9l-.9.9z"
+    />
+    <path
+      fill="#ffce00"
+      d="M388.4 363.5l-72.3-72.3v-30.4l72.3-72.2 1.6.9 85.6 48.6c24.4 13.9 24.4 36.5 0 50.4l-85.6 48.6-1.6.9z"
+    />
+    <path
+      fill="#ff3a44"
+      d="M390 362.6l-73.9-73.8L99.6 488.3c8 8.5 21.2 9.5 36.1 1l254.3-144.4z"
+    />
+    <path
+      fill="#00e676"
+      d="M390 149.4L135.7 5c-14.9-8.5-28.1-7.5-36.1 1l216.5 216.4 73.9-73.8z"
+    />
+  </svg>
+);
+
+const AppStoreIcon = ({ className = "" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="mongzo-appstore-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#1ac8ff" />
+        <stop offset="100%" stopColor="#0d7bff" />
+      </linearGradient>
+    </defs>
+    <rect width="24" height="24" rx="5.5" fill="url(#mongzo-appstore-grad)" />
+    <path
+      d="M12 5.6L16.8 18.4M12 5.6L7.2 18.4M8.7 14.4H15.3"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 const frameSrc = (index: number) =>
   `/assets/scroll_animation/ezgif-frame-${String(index + 1).padStart(3, "0")}.webp`;
@@ -27,6 +77,7 @@ const RevealLines = ({ lines }: { lines: string[] }) => (
 );
 
 const Hero = () => {
+  const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -34,6 +85,9 @@ const Hero = () => {
   const topRightRef = useRef<HTMLDivElement | null>(null);
   const bottomLeftRef = useRef<HTMLDivElement | null>(null);
   const bottomRightRef = useRef<HTMLDivElement | null>(null);
+  const serviceBarRef = useRef<HTMLDivElement | null>(null);
+  const kawsarRef = useRef<HTMLDivElement | null>(null);
+  const kawsarBubbleRef = useRef<HTMLDivElement | null>(null);
 
   // Stage 2 (Travel Agency Paragraph & Features)
   const stage2Ref = useRef<HTMLDivElement | null>(null);
@@ -353,6 +407,20 @@ const Hero = () => {
       );
     }
 
+    // Slide the service bar down and fade it out as the hero starts scrolling
+    if (serviceBarRef.current) {
+      masterTl.to(
+        serviceBarRef.current,
+        {
+          y: 120,
+          autoAlpha: 0,
+          ease: "power2.in",
+          duration: 0.32,
+        },
+        0
+      );
+    }
+
     // ==========================================
     // STAGE 2: Appears when cloud cavity & plane wing arrives (Image 2)
     // Word-by-word animated from bottom to top (staggered)
@@ -398,6 +466,51 @@ const Hero = () => {
       );
     }
 
+    // ==========================================
+    // STAGE 3 (0.81 -> 0.88): Burj Khalifa arrival - Kawsar peeks from behind tower
+    // ==========================================
+    if (kawsarRef.current) {
+      masterTl.fromTo(
+        kawsarRef.current,
+        {
+          xPercent: -84,
+          rotation: 4,
+          x: 32,
+          scale: 0.88,
+          opacity: 0,
+        },
+        {
+          xPercent: -84,
+          rotation: 4,
+          x: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.07,
+          ease: "power2.out",
+        },
+        0.81
+      );
+    }
+
+    if (kawsarBubbleRef.current) {
+      masterTl.fromTo(
+        kawsarBubbleRef.current,
+        {
+          y: 12,
+          scale: 0.72,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.06,
+          ease: "back.out(1.7)",
+        },
+        0.85
+      );
+    }
+
     return () => {
       introTl.kill();
       masterTl.scrollTrigger?.kill();
@@ -414,13 +527,13 @@ const Hero = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-[500vh] bg-[#050b12]">
+    <section ref={sectionRef} className="relative h-[500vh] bg-transparent">
       {/* Sticky container that stays in viewport while scrolling the 500vh track.
           After the last frame, Home.tsx slides the Booking panel up over it. */}
-      <div className="sticky top-0 z-0 h-dvh w-full overflow-hidden bg-[#050b12] select-none">
+      <div className="sticky top-0 z-0 h-dvh w-full overflow-hidden bg-transparent select-none">
         {/* Loader shown while first frame loads */}
         <div
-          className={`absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#050b12] transition-opacity duration-500 pointer-events-none ${
+          className={`absolute inset-0 z-30 flex flex-col items-center justify-center bg-transparent transition-opacity duration-500 pointer-events-none ${
             isLoading ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -440,12 +553,43 @@ const Hero = () => {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/30" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(20,15,12,0.45)_90%)]" />
 
+        {/* Kawsar peeking from behind Burj Khalifa when the tower arrives */}
+        <div
+          ref={kawsarRef}
+          className="pointer-events-none absolute left-1/2 top-[30%] ml-[80px] z-[15] opacity-0 select-none will-change-transform md:top-[27%] lg:top-[26%]"
+        >
+          {/* Message popup on top-left of Kawsar */}
+          <div
+            ref={kawsarBubbleRef}
+            className="absolute bottom-[96%] right-[58%] -rotate-[4deg] origin-bottom-right opacity-0 will-change-transform sm:right-[62%]"
+          >
+            <div className="relative rounded-2xl bg-white px-3.5 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.24)] ring-1 ring-black/5 sm:px-4 sm:py-2.5">
+              <p className="font-Poppins whitespace-nowrap text-xs font-bold tracking-tight text-neutral-900 sm:text-sm md:text-[15px]">
+                Paisa Kidhar Haii?!
+              </p>
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 right-4 h-3.5 w-3.5 rotate-45 rounded-[2px] bg-white shadow-[2px_2px_4px_rgba(0,0,0,0.06)]"
+              />
+            </div>
+          </div>
+
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/images/kawsar_khalifa.png"
+            alt="Kawsar peeking behind Burj Khalifa"
+            loading="eager"
+            decoding="async"
+            className="block h-[30dvh] w-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.28)] md:h-[42dvh] lg:h-[46dvh]"
+          />
+        </div>
+
         {/* ================= STAGE 1: INITIAL HERO OVERLAY ================= */}
-        <div className="container-page absolute inset-0 z-10 pointer-events-none">
+        <div className="container-page absolute inset-0 z-10 pointer-events-none flex flex-col pb-6 pt-[18vh] md:pb-8 lg:block lg:pb-0 lg:pt-0">
           {/* Top-Left Title: "book your dream flight" */}
           <div
             ref={topLeftRef}
-            className="absolute top-[18%] left-6 md:top-[19%] md:left-12 lg:left-16 xl:left-20 max-w-[calc(100vw-3rem)] md:max-w-lg lg:max-w-xl origin-top-left will-change-transform"
+            className="relative max-w-full origin-top-left will-change-transform md:max-w-lg lg:absolute lg:top-[19%] lg:left-16 xl:left-20 lg:max-w-xl"
           >
             <h1 className="font-Poppins text-[clamp(2.5rem,11vw,4rem)] md:text-[58px] lg:text-[70px] xl:text-[78px] font-bold text-white leading-[1.05] tracking-normal drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
               <RevealLines lines={["Book your", "dream flight"]} />
@@ -455,35 +599,73 @@ const Hero = () => {
           {/* Lower-Right Title: "All bookings, one place" */}
           <div
             ref={topRightRef}
-            className="absolute top-[51%] left-6 right-6 text-left max-w-none md:top-[58%] md:left-auto md:right-12 lg:right-16 xl:right-20 md:text-right md:max-w-lg lg:max-w-xl origin-bottom-right will-change-transform"
+            className="relative mt-4 max-w-none origin-bottom-right text-left will-change-transform md:mt-6 md:max-w-lg lg:absolute lg:mt-0 lg:top-[58%] lg:left-auto lg:right-16 lg:max-w-xl lg:text-right xl:right-20"
           >
             <h2 className="font-Poppins text-[clamp(2.5rem,11vw,4rem)] md:text-[58px] lg:text-[70px] xl:text-[78px] font-bold text-white leading-[1.05] tracking-normal drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
               <RevealLines lines={["All bookings,", "one place"]} />
             </h2>
           </div>
 
-          {/* Bottom-Left: "Your freedom to enjoy life" */}
+          {/* Bottom-Left: App download prompt */}
           <div
             ref={bottomLeftRef}
-            className="absolute bottom-24 left-6 right-6 max-w-none text-left origin-bottom-left will-change-transform md:bottom-12 md:left-12 md:right-auto lg:left-16 xl:left-20 md:max-w-[310px]"
+            className="relative mt-auto max-w-none origin-bottom-left pt-8 text-left will-change-transform md:max-w-[310px] lg:absolute lg:mt-0 lg:bottom-12 lg:left-16 lg:pt-0 xl:left-20"
           >
             <h3 className="font-Poppins text-sm md:text-[18px] lg:text-[20px] font-semibold text-white leading-[1.3] tracking-normal mb-2 md:mb-3">
-              <span className="md:block">Your</span>{" "}
-              <span className="md:block">freedom to</span>{" "}
-              <span className="md:block">enjoy life</span>
+              Get the Mongzo app
+              <span className="hidden md:block">for a better experience</span>
             </h3>
             <div className="w-6 md:w-8 h-[1px] bg-white/50 mb-2 md:mb-3" />
-            <p className="font-Poppins text-white/80 text-xs md:text-[13px] leading-[1.5] md:leading-[1.6] font-normal">
-              Every flight is designed around your comfort, time, and ambitions — so you can focus on what truly matters, while we take care of everything else.
+            <p className="font-Poppins text-white/80 text-xs md:text-[13px] leading-[1.5] md:leading-[1.6] font-normal mb-3 md:mb-4">
+              Book flights, hotels, cars and more — faster and easier, right from
+              your phone.
             </p>
+
+            <div className="pointer-events-auto flex flex-col gap-2">
+              <button
+                type="button"
+                aria-label="Get it on Google Play"
+                className="group flex w-full max-w-[240px] items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 backdrop-blur-md transition-colors hover:bg-white/15"
+              >
+                <GooglePlayIcon className="h-7 w-7 shrink-0" />
+                <span className="flex flex-col text-left leading-tight">
+                  <span className="text-[9px] uppercase tracking-wider text-white/60">
+                    Get it on
+                  </span>
+                  <span className="text-xs font-semibold text-white">
+                    Google Play
+                  </span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Download on the App Store"
+                className="group flex w-full max-w-[240px] items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 backdrop-blur-md transition-colors hover:bg-white/15"
+              >
+                <AppStoreIcon className="h-7 w-7 shrink-0" />
+                <span className="flex flex-col text-left leading-tight">
+                  <span className="text-[9px] uppercase tracking-wider text-white/60">
+                    Download on the
+                  </span>
+                  <span className="text-xs font-semibold text-white">
+                    App Store
+                  </span>
+                </span>
+              </button>
+            </div>
           </div>
 
-          {/* Bottom-Right: Scroll Down / To Start The Journey */}
+          {/* Bottom-Right: Scroll Down */}
           <div
             ref={bottomRightRef}
-            className="absolute bottom-5 right-6 flex flex-col items-end text-right origin-bottom-right will-change-transform md:bottom-12 md:right-12 lg:right-16 xl:right-20"
+            className="relative mt-6 flex flex-col items-end text-right origin-bottom-right will-change-transform lg:absolute lg:mt-0 lg:bottom-12 lg:right-16 xl:right-20"
           >
-            <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 md:gap-4 text-[9px] md:text-xs tracking-[0.08em] md:tracking-[0.15em] text-white/90 uppercase font-Poppins font-medium">
+            <div className="flex items-center gap-2 text-xs md:text-sm tracking-[0.12em] md:tracking-[0.16em] text-white/90 uppercase font-Poppins font-medium lg:hidden">
+              <span className="text-sm md:text-base animate-bounce">↓</span>
+              <span>Scroll Down</span>
+            </div>
+            <div className="hidden lg:flex flex-wrap items-center justify-end gap-x-2 gap-y-1 md:gap-4 text-[9px] md:text-xs tracking-[0.08em] md:tracking-[0.15em] text-white/90 uppercase font-Poppins font-medium">
               <div className="flex items-center gap-1.5 opacity-90">
                 <span className="text-[11px] animate-bounce">↓</span>
                 <span>Scroll Down</span>
@@ -491,7 +673,7 @@ const Hero = () => {
               <span className="opacity-30">|</span>
               <span className="text-white/70">To Start The Journey</span>
             </div>
-            <div className="w-56 sm:w-72 md:w-80 h-[1px] bg-white/25 mt-2.5" />
+            <div className="hidden lg:block w-56 sm:w-72 md:w-80 h-[1px] bg-white/25 mt-2.5" />
           </div>
         </div>
 
@@ -549,6 +731,46 @@ const Hero = () => {
                 Bespoke itineraries crafted around your passions and pace.
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* Service slider - bottom of hero, large screens only, nothing selected */}
+        <div
+          ref={serviceBarRef}
+          className="pointer-events-none absolute inset-x-0 bottom-12 z-30 hidden justify-center lg:flex"
+        >
+          <div className="pointer-events-auto inline-flex items-center shrink-0 bg-white/10 backdrop-blur-md p-1.5 rounded-full border border-white/25 shadow-inner">
+            {HERO_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isHovered = hoveredTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("mongzo-open-booking", {
+                        detail: { tab: tab.id },
+                      }),
+                    )
+                  }
+                  onMouseEnter={() => setHoveredTab(tab.id)}
+                  onMouseLeave={() => setHoveredTab(null)}
+                  className={`relative z-10 flex items-center gap-2 px-3.5 xl:px-6 py-2.5 rounded-full text-xs xl:text-sm font-semibold whitespace-nowrap transition-all duration-200 select-none ${
+                    isHovered
+                      ? "bg-[#00A6FB] text-white font-bold backdrop-blur-md ring-1 ring-white/40 shadow-lg shadow-black/10"
+                      : "text-white/90 hover:text-white"
+                  }`}
+                >
+                  <Icon
+                    className={`text-base xl:text-lg transition-transform duration-200 ${
+                      isHovered ? "scale-110 text-white" : "text-white/80"
+                    }`}
+                  />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 

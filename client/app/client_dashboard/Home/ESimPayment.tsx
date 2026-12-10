@@ -215,8 +215,8 @@ export default function ESimPayment({ productId }: ESimPaymentProps) {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-teal-600 font-medium">
-                    <span className="w-4 h-4 rounded-full bg-teal-50 flex items-center justify-center text-teal-600 text-[10px]">
+                  <div className="flex items-center gap-2 text-blue-600 font-medium">
+                    <span className="w-4 h-4 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 text-[10px]">
                       ✓
                     </span>
                     <span className="hover:underline cursor-pointer flex items-center gap-1">

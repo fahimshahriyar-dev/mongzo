@@ -225,9 +225,9 @@ const INSURANCE_PLANS = [
     oldPrice: "$62",
     price: "$60",
     description: "Minimum insurance complying with visa requirements",
-    cardClass: "bg-[#f0f9ff] border-[#bae6fd]",
-    textClass: "text-[#0284c7]",
-    buttonClass: "bg-[#0284c7] hover:bg-[#0369a1]",
+    cardClass: "bg-[#e6f7ff] border-[#cdf0ff]",
+    textClass: "text-[#00a6fb]",
+    buttonClass: "bg-[#00a6fb] hover:bg-[#0090db]",
   },
   {
     id: "standard" as const,
@@ -235,9 +235,9 @@ const INSURANCE_PLANS = [
     oldPrice: "$116",
     price: "$113",
     description: "+ extended limit • + advanced coverage",
-    cardClass: "bg-[#eff6ff] border-[#bfdbfe]",
-    textClass: "text-[#2563eb]",
-    buttonClass: "bg-[#2563eb] hover:bg-[#1d4ed8]",
+    cardClass: "bg-[#e6f7ff] border-[#99e1ff]",
+    textClass: "text-[#00a6fb]",
+    buttonClass: "bg-[#00a6fb] hover:bg-[#0090db]",
   },
   {
     id: "million" as const,
@@ -245,9 +245,9 @@ const INSURANCE_PLANS = [
     oldPrice: "$167",
     price: "$162",
     description: "+ maximum limit • + civil liability • + luggage",
-    cardClass: "bg-[#eef2ff] border-[#c7d2fe]",
-    textClass: "text-[#4338ca]",
-    buttonClass: "bg-[#4338ca] hover:bg-[#3730a3]",
+    cardClass: "bg-[#e6f7ff] border-[#99e1ff]",
+    textClass: "text-[#00a6fb]",
+    buttonClass: "bg-[#00a6fb] hover:bg-[#0090db]",
   },
 ];
 
@@ -387,7 +387,7 @@ export const TravelInsurance = () => {
                 type="button"
                 onClick={() => setReviewIndex(index)}
                 aria-label={`Show review ${index + 1}`}
-                className={`rounded-full transition-all duration-300 ${index === reviewIndex ? "h-1.5 w-4 bg-[#0284c7]" : "h-1.5 w-1.5 bg-neutral-300 hover:bg-neutral-400"}`}
+                className={`rounded-full transition-all duration-300 ${index === reviewIndex ? "h-1.5 w-4 bg-[#00a6fb]" : "h-1.5 w-1.5 bg-neutral-300 hover:bg-neutral-400"}`}
               />
             ))}
           </div>
@@ -492,7 +492,7 @@ export const TravelInsurance = () => {
                     {/* Header: Rating */}
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-xs font-bold text-neutral-800">Reviews</span>
-                      <button type="button" className="text-xs font-semibold text-[#0284c7] hover:underline">
+                      <button type="button" className="text-xs font-semibold text-[#00a6fb] hover:underline">
                         all &gt;
                       </button>
                     </div>
@@ -540,7 +540,7 @@ export const TravelInsurance = () => {
                           onClick={() => setReviewIndex(i)}
                           className={`rounded-full transition-all duration-300 ${
                             i === reviewIndex
-                              ? "w-4 h-1.5 bg-[#0284c7]"
+                              ? "w-4 h-1.5 bg-[#00a6fb]"
                               : "w-1.5 h-1.5 bg-neutral-300 hover:bg-neutral-400"
                           }`}
                         />
@@ -550,23 +550,23 @@ export const TravelInsurance = () => {
                 </th>
 
                 {/* Plan 1 Header: Econom (Sky Blue Shade) — border+bg on th itself, no inner div wrapper */}
-                <th className="pb-5 font-normal align-top rounded-t-2xl border border-b-0 bg-[#f0f9ff] border-[#bae6fd] px-5 pt-6 text-center">
+                <th className="pb-5 font-normal align-top rounded-t-2xl border border-b-0 bg-[#e6f7ff] border-[#cdf0ff] px-5 pt-6 text-center">
                   <h3 className="text-base sm:text-lg font-bold text-neutral-900 mb-1">
                     Econom
                   </h3>
                   {/* Price with discount: cutted price on top, discounted price below */}
                   <div className="flex flex-col items-center justify-center">
-                    <span className="text-xs text-[#7dd3fc] line-through font-semibold leading-tight">
+                    <span className="text-xs text-[#99e1ff] line-through font-semibold leading-tight">
                       $62
                     </span>
-                    <span className="text-2xl font-extrabold text-[#0284c7] leading-none mt-1">
+                    <span className="text-2xl font-extrabold text-[#00a6fb] leading-none mt-1">
                       $60
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSelectPlan("econom")}
-                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#0284c7] hover:bg-[#0369a1] text-white transition-all active:scale-95 shadow-md shadow-sky-500/20 my-4"
+                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#00a6fb] hover:bg-[#0090db] text-white transition-all active:scale-95 shadow-md shadow-sky-500/20 my-4"
                   >
                     SELECT
                   </button>
@@ -577,23 +577,23 @@ export const TravelInsurance = () => {
                 </th>
 
                 {/* Plan 2 Header: Standard (Royal Blue Shade) */}
-                <th className="pb-5 font-normal align-top rounded-t-2xl border border-b-0 bg-[#eff6ff] border-[#bfdbfe] px-5 pt-6 text-center">
+                <th className="pb-5 font-normal align-top rounded-t-2xl border border-b-0 bg-[#e6f7ff] border-[#99e1ff] px-5 pt-6 text-center">
                   <h3 className="text-base sm:text-lg font-bold text-neutral-900 mb-1">
                     Standard
                   </h3>
                   {/* Price with discount */}
                   <div className="flex flex-col items-center justify-center">
-                    <span className="text-xs text-[#93c5fd] line-through font-semibold leading-tight">
+                    <span className="text-xs text-[#66d2ff] line-through font-semibold leading-tight">
                       $116
                     </span>
-                    <span className="text-2xl font-extrabold text-[#2563eb] leading-none mt-1">
+                    <span className="text-2xl font-extrabold text-[#00a6fb] leading-none mt-1">
                       $113
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSelectPlan("standard")}
-                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#2563eb] hover:bg-[#1d4ed8] text-white transition-all active:scale-95 shadow-md shadow-blue-500/20 my-4"
+                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#00a6fb] hover:bg-[#0090db] text-white transition-all active:scale-95 shadow-md shadow-blue-500/20 my-4"
                   >
                     SELECT
                   </button>
@@ -605,23 +605,23 @@ export const TravelInsurance = () => {
                 </th>
 
                 {/* Plan 3 Header: Million (Indigo / Deep Blue Shade) */}
-                <th className="pb-5 font-normal align-top rounded-t-2xl border border-b-0 bg-[#eef2ff] border-[#c7d2fe] px-5 pt-6 text-center">
+                <th className="pb-5 font-normal align-top rounded-t-2xl border border-b-0 bg-[#e6f7ff] border-[#99e1ff] px-5 pt-6 text-center">
                   <h3 className="text-base sm:text-lg font-bold text-neutral-900 mb-1">
                     Million
                   </h3>
                   {/* Price with discount */}
                   <div className="flex flex-col items-center justify-center">
-                    <span className="text-xs text-[#a5b4fc] line-through font-semibold leading-tight">
+                    <span className="text-xs text-[#66d2ff] line-through font-semibold leading-tight">
                       $167
                     </span>
-                    <span className="text-2xl font-extrabold text-[#4338ca] leading-none mt-1">
+                    <span className="text-2xl font-extrabold text-[#00a6fb] leading-none mt-1">
                       $162
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSelectPlan("million")}
-                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#4338ca] hover:bg-[#3730a3] text-white transition-all active:scale-95 shadow-md shadow-indigo-500/20 my-4"
+                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#00a6fb] hover:bg-[#0090db] text-white transition-all active:scale-95 shadow-md shadow-blue-500/20 my-4"
                   >
                     SELECT
                   </button>
@@ -657,7 +657,7 @@ export const TravelInsurance = () => {
                               <FaChevronDown className="text-[11px] text-neutral-500 group-hover:text-neutral-900" />
                             )}
                           </span>
-                          <span className="text-[13px] sm:text-sm font-semibold text-neutral-900 group-hover:text-[#2563eb] transition-colors leading-tight">
+                          <span className="text-[13px] sm:text-sm font-semibold text-neutral-900 group-hover:text-[#00a6fb] transition-colors leading-tight">
                             {row.title}
                           </span>
                           {row.hasInfo && (
@@ -694,7 +694,7 @@ export const TravelInsurance = () => {
                     </td>
 
                     {/* Column 2: Econom Value */}
-                    <td className="relative px-5 py-5 border-l border-r border-[#bae6fd] text-center align-top bg-[#f0f9ff]">
+                    <td className="relative px-5 py-5 border-l border-r border-[#cdf0ff] text-center align-top bg-[#e6f7ff]">
                       <div className="flex items-center justify-center pt-0.5 min-h-[24px]">
                         {row.type === "deductible" ? (
                           <div className="relative">
@@ -713,7 +713,7 @@ export const TravelInsurance = () => {
                                     key={opt}
                                     type="button"
                                     onClick={() => { setDeductibleEconom(opt); setOpenDeductible(null); }}
-                                    className={`w-full px-4 py-2 text-xs font-semibold text-left hover:bg-neutral-50 transition-colors ${deductibleEconom === opt ? "text-[#0284c7]" : "text-neutral-700"}`}
+                                    className={`w-full px-4 py-2 text-xs font-semibold text-left hover:bg-neutral-50 transition-colors ${deductibleEconom === opt ? "text-[#00a6fb]" : "text-neutral-700"}`}
                                   >
                                     {opt}
                                   </button>
@@ -727,7 +727,7 @@ export const TravelInsurance = () => {
                               type="checkbox"
                               checked={!!addons[`econom_${row.id}`]}
                               onChange={() => toggleAddon(`econom_${row.id}`)}
-                              className="w-4 h-4 rounded border-neutral-300 text-[#0284c7] focus:ring-[#0284c7]"
+                              className="w-4 h-4 rounded border-neutral-300 text-[#00a6fb] focus:ring-[#00a6fb]"
                             />
                             <span>{row.econom}</span>
                           </label>
@@ -743,7 +743,7 @@ export const TravelInsurance = () => {
                     </td>
 
                     {/* Column 3: Standard Value */}
-                    <td className="relative px-5 py-5 border-l border-r border-[#bfdbfe] text-center align-top bg-[#eff6ff]">
+                    <td className="relative px-5 py-5 border-l border-r border-[#99e1ff] text-center align-top bg-[#e6f7ff]">
                       <div className="flex items-center justify-center pt-0.5 min-h-[24px]">
                         {row.type === "deductible" ? (
                           <div className="relative">
@@ -762,7 +762,7 @@ export const TravelInsurance = () => {
                                     key={opt}
                                     type="button"
                                     onClick={() => { setDeductibleStandard(opt); setOpenDeductible(null); }}
-                                    className={`w-full px-4 py-2 text-xs font-semibold text-left hover:bg-neutral-50 transition-colors ${deductibleStandard === opt ? "text-[#2563eb]" : "text-neutral-700"}`}
+                                    className={`w-full px-4 py-2 text-xs font-semibold text-left hover:bg-neutral-50 transition-colors ${deductibleStandard === opt ? "text-[#00a6fb]" : "text-neutral-700"}`}
                                   >
                                     {opt}
                                   </button>
@@ -776,7 +776,7 @@ export const TravelInsurance = () => {
                               type="checkbox"
                               checked={!!addons[`standard_${row.id}`]}
                               onChange={() => toggleAddon(`standard_${row.id}`)}
-                              className="w-4 h-4 rounded border-neutral-300 text-[#2563eb] focus:ring-[#2563eb]"
+                              className="w-4 h-4 rounded border-neutral-300 text-[#00a6fb] focus:ring-[#00a6fb]"
                             />
                             <span>{row.standard}</span>
                           </label>
@@ -792,7 +792,7 @@ export const TravelInsurance = () => {
                     </td>
 
                     {/* Column 4: Million Value */}
-                    <td className="relative px-5 py-5 border-l border-r border-[#c7d2fe] text-center align-top bg-[#eef2ff]">
+                    <td className="relative px-5 py-5 border-l border-r border-[#99e1ff] text-center align-top bg-[#e6f7ff]">
                       <div className="flex items-center justify-center pt-0.5 min-h-[24px]">
                         {row.type === "deductible" ? (
                           <div className="relative">
@@ -811,7 +811,7 @@ export const TravelInsurance = () => {
                                     key={opt}
                                     type="button"
                                     onClick={() => { setDeductibleMillion(opt); setOpenDeductible(null); }}
-                                    className={`w-full px-4 py-2 text-xs font-semibold text-left hover:bg-neutral-50 transition-colors ${deductibleMillion === opt ? "text-[#4338ca]" : "text-neutral-700"}`}
+                                    className={`w-full px-4 py-2 text-xs font-semibold text-left hover:bg-neutral-50 transition-colors ${deductibleMillion === opt ? "text-[#00a6fb]" : "text-neutral-700"}`}
                                   >
                                     {opt}
                                   </button>
@@ -825,7 +825,7 @@ export const TravelInsurance = () => {
                               type="checkbox"
                               checked={!!addons[`million_${row.id}`]}
                               onChange={() => toggleAddon(`million_${row.id}`)}
-                              className="w-4 h-4 rounded border-neutral-300 text-[#4338ca] focus:ring-[#4338ca]"
+                              className="w-4 h-4 rounded border-neutral-300 text-[#00a6fb] focus:ring-[#00a6fb]"
                             />
                             <span>{row.million}</span>
                           </label>
@@ -847,42 +847,42 @@ export const TravelInsurance = () => {
               <tr>
                 <td className="pt-6 pb-2" />
                 {/* Econom Footer */}
-                <td className="px-4 pt-6 pb-5 rounded-b-2xl text-center border border-t-0 bg-[#f0f9ff] border-[#bae6fd]">
-                  <div className="text-2xl font-extrabold text-[#0284c7] mb-3">
+                <td className="px-4 pt-6 pb-5 rounded-b-2xl text-center border border-t-0 bg-[#e6f7ff] border-[#cdf0ff]">
+                  <div className="text-2xl font-extrabold text-[#00a6fb] mb-3">
                     $60
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSelectPlan("econom")}
-                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#0284c7] hover:bg-[#0369a1] text-white transition-all active:scale-95 shadow-md shadow-sky-500/20"
+                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#00a6fb] hover:bg-[#0090db] text-white transition-all active:scale-95 shadow-md shadow-sky-500/20"
                   >
                     SELECT
                   </button>
                 </td>
 
                 {/* Standard Footer */}
-                <td className="px-4 pt-6 pb-5 rounded-b-2xl text-center border border-t-0 bg-[#eff6ff] border-[#bfdbfe]">
-                  <div className="text-2xl font-extrabold text-[#2563eb] mb-3">
+                <td className="px-4 pt-6 pb-5 rounded-b-2xl text-center border border-t-0 bg-[#e6f7ff] border-[#99e1ff]">
+                  <div className="text-2xl font-extrabold text-[#00a6fb] mb-3">
                     $113
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSelectPlan("standard")}
-                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#2563eb] hover:bg-[#1d4ed8] text-white transition-all active:scale-95 shadow-md shadow-blue-500/20"
+                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#00a6fb] hover:bg-[#0090db] text-white transition-all active:scale-95 shadow-md shadow-blue-500/20"
                   >
                     SELECT
                   </button>
                 </td>
 
                 {/* Million Footer */}
-                <td className="px-4 pt-6 pb-5 rounded-b-2xl text-center border border-t-0 bg-[#eef2ff] border-[#c7d2fe]">
-                  <div className="text-2xl font-extrabold text-[#4338ca] mb-3">
+                <td className="px-4 pt-6 pb-5 rounded-b-2xl text-center border border-t-0 bg-[#e6f7ff] border-[#99e1ff]">
+                  <div className="text-2xl font-extrabold text-[#00a6fb] mb-3">
                     $162
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSelectPlan("million")}
-                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#4338ca] hover:bg-[#3730a3] text-white transition-all active:scale-95 shadow-md shadow-indigo-500/20"
+                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#00a6fb] hover:bg-[#0090db] text-white transition-all active:scale-95 shadow-md shadow-blue-500/20"
                   >
                     SELECT
                   </button>

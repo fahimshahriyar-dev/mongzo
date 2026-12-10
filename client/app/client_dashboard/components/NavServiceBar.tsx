@@ -28,6 +28,7 @@ interface MobileServiceDropdownProps {
   active: BookingServiceType;
   onSelect: (serviceId: BookingServiceType) => void;
   align?: "left" | "right";
+  variant?: "solid" | "light" | "dark";
   className?: string;
 }
 
@@ -35,6 +36,7 @@ export function MobileServiceDropdown({
   active,
   onSelect,
   align = "right",
+  variant = "solid",
   className = "",
 }: MobileServiceDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -72,14 +74,20 @@ export function MobileServiceDropdown({
     <div ref={dropdownRef} className={`relative min-w-0 ${className}`}>
       <button
         type="button"
-        className="w-full min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border border-neutral-300 bg-white px-2.5 text-neutral-700 shadow-sm"
+        className={`w-full min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 transition-colors ${
+          variant === "dark"
+            ? "bg-transparent text-white hover:bg-white/10"
+            : variant === "light"
+              ? "bg-transparent text-neutral-800 hover:bg-neutral-100"
+              : "bg-white text-neutral-700 shadow-sm"
+        }`}
         onClick={() => setIsOpen((open) => !open)}
         aria-label={`Current service: ${currentService.label}`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls={menuId}
       >
-        <ActiveIcon className="shrink-0 text-sm text-[#2563eb]" />
+        <ActiveIcon className="shrink-0 text-sm text-[#00a6fb]" />
         <span className="max-w-[82px] truncate text-xs font-semibold">
           {currentService.label}
         </span>
@@ -112,7 +120,7 @@ export function MobileServiceDropdown({
                 }}
                 className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm ${
                   service.id === currentService.id
-                    ? "bg-blue-50 font-semibold text-[#2563eb]"
+                    ? "bg-blue-50 font-semibold text-[#00a6fb]"
                     : "text-neutral-700 hover:bg-neutral-50"
                 }`}
               >
@@ -203,13 +211,13 @@ export default function NavServiceBar({ active, className = "" }: NavServiceBarP
               onClick={() => handleSelectTab(tab.id)}
               className={`relative z-10 flex min-h-11 md:min-h-10 items-center gap-2 px-3 sm:px-4 md:px-5 lg:px-6 py-2 rounded-full text-[13px] md:text-sm font-semibold whitespace-nowrap transition-colors duration-200 select-none ${
                 isActive
-                  ? `text-[#2563eb] font-bold ${sliderReady ? "" : "bg-white shadow-md"}`
+                  ? `text-[#00a6fb] font-bold ${sliderReady ? "" : "bg-white shadow-md"}`
                   : "text-neutral-600 hover:text-neutral-900"
               }`}
             >
               <Icon
                 className={`text-sm sm:text-base transition-transform duration-200 ${
-                  isActive ? "scale-110 text-[#2563eb]" : "text-neutral-500"
+                  isActive ? "scale-110 text-[#00a6fb]" : "text-neutral-500"
                 }`}
               />
               <span>{tab.label}</span>
