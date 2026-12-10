@@ -86,8 +86,6 @@ const Hero = () => {
   const bottomLeftRef = useRef<HTMLDivElement | null>(null);
   const bottomRightRef = useRef<HTMLDivElement | null>(null);
   const serviceBarRef = useRef<HTMLDivElement | null>(null);
-  const kawsarRef = useRef<HTMLDivElement | null>(null);
-  const kawsarBubbleRef = useRef<HTMLDivElement | null>(null);
 
   // Stage 2 (Travel Agency Paragraph & Features)
   const stage2Ref = useRef<HTMLDivElement | null>(null);
@@ -466,51 +464,6 @@ const Hero = () => {
       );
     }
 
-    // ==========================================
-    // STAGE 3 (0.81 -> 0.88): Burj Khalifa arrival - Kawsar peeks from behind tower
-    // ==========================================
-    if (kawsarRef.current) {
-      masterTl.fromTo(
-        kawsarRef.current,
-        {
-          xPercent: -84,
-          rotation: 4,
-          x: 32,
-          scale: 0.88,
-          opacity: 0,
-        },
-        {
-          xPercent: -84,
-          rotation: 4,
-          x: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.07,
-          ease: "power2.out",
-        },
-        0.81
-      );
-    }
-
-    if (kawsarBubbleRef.current) {
-      masterTl.fromTo(
-        kawsarBubbleRef.current,
-        {
-          y: 12,
-          scale: 0.72,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.06,
-          ease: "back.out(1.7)",
-        },
-        0.85
-      );
-    }
-
     return () => {
       introTl.kill();
       masterTl.scrollTrigger?.kill();
@@ -552,37 +505,6 @@ const Hero = () => {
         {/* Ambient Vignette & Gradient Overlays */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/30" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(20,15,12,0.45)_90%)]" />
-
-        {/* Kawsar peeking from behind Burj Khalifa when the tower arrives */}
-        <div
-          ref={kawsarRef}
-          className="pointer-events-none absolute left-1/2 top-[30%] ml-[80px] z-[15] opacity-0 select-none will-change-transform md:top-[27%] lg:top-[26%]"
-        >
-          {/* Message popup on top-left of Kawsar */}
-          <div
-            ref={kawsarBubbleRef}
-            className="absolute bottom-[96%] right-[58%] -rotate-[4deg] origin-bottom-right opacity-0 will-change-transform sm:right-[62%]"
-          >
-            <div className="relative rounded-2xl bg-white px-3.5 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.24)] ring-1 ring-black/5 sm:px-4 sm:py-2.5">
-              <p className="font-Poppins whitespace-nowrap text-xs font-bold tracking-tight text-neutral-900 sm:text-sm md:text-[15px]">
-                Paisa Kidhar Haii?!
-              </p>
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-1.5 right-4 h-3.5 w-3.5 rotate-45 rounded-[2px] bg-white shadow-[2px_2px_4px_rgba(0,0,0,0.06)]"
-              />
-            </div>
-          </div>
-
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/images/kawsar_khalifa.png"
-            alt="Kawsar peeking behind Burj Khalifa"
-            loading="eager"
-            decoding="async"
-            className="block h-[30dvh] w-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.28)] md:h-[42dvh] lg:h-[46dvh]"
-          />
-        </div>
 
         {/* ================= STAGE 1: INITIAL HERO OVERLAY ================= */}
         <div className="container-page absolute inset-0 z-10 pointer-events-none flex flex-col pb-6 pt-[18vh] md:pb-8 lg:block lg:pb-0 lg:pt-0">
