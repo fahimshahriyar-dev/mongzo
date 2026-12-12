@@ -173,18 +173,11 @@ const Footer = () => {
             {/* Email */}
             <div className="space-y-1">
               <a
-                href="mailto:mongzoinfo@gmail.com"
+                href="mailto:info@mongzo.com"
                 className="flex items-center gap-2 text-xs sm:text-sm text-neutral-600 hover:text-blue-600 transition-colors"
               >
                 <FaEnvelope className="text-neutral-400 text-xs shrink-0" />
-                <span className="break-all [overflow-wrap:anywhere]">mongzoinfo@gmail.com</span>
-              </a>
-              <a
-                href="mailto:bayzidhossein831@gmail.com"
-                className="flex items-center gap-2 text-xs sm:text-sm text-neutral-600 hover:text-blue-600 transition-colors"
-              >
-                <FaEnvelope className="text-neutral-400 text-xs shrink-0 opacity-0" />
-                <span className="break-all [overflow-wrap:anywhere]">bayzidhossein831@gmail.com</span>
+                <span className="break-all [overflow-wrap:anywhere]">info@mongzo.com</span>
               </a>
             </div>
 

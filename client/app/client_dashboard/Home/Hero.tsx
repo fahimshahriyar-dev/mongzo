@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FaPlane, FaHotel, FaCar, FaSimCard, FaShieldAlt } from "react-icons/fa";
+import scrollAnimationLinks from "../../../public/assets/scroll_animation_links/links.json";
 
-const FRAME_COUNT = 300;
+const FRAME_COUNT = scrollAnimationLinks.length;
 
 const HERO_TABS = [
   { id: "hotels", label: "Hotels", icon: FaHotel },
@@ -55,8 +56,7 @@ const AppStoreIcon = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
-const frameSrc = (index: number) =>
-  `/assets/scroll_animation/ezgif-frame-${String(index + 1).padStart(3, "0")}.webp`;
+const frameSrc = (index: number) => scrollAnimationLinks[index];
 
 // Splits each line into words so GSAP can reveal them one by one
 const RevealLines = ({ lines }: { lines: string[] }) => (
@@ -78,7 +78,6 @@ const RevealLines = ({ lines }: { lines: string[] }) => (
 
 const Hero = () => {
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const topLeftRef = useRef<HTMLDivElement | null>(null);
@@ -275,17 +274,10 @@ const Hero = () => {
           ) {
             draw(currentFrame);
           }
-          if (index === 0) {
-            setIsLoading(false);
-          }
         },
         { once: true }
       );
     });
-
-    if (frames[0]?.complete && frames[0].naturalWidth > 0) {
-      setIsLoading(false);
-    }
 
     resize();
     window.addEventListener("resize", resize);
@@ -484,21 +476,6 @@ const Hero = () => {
       {/* Sticky container that stays in viewport while scrolling the 500vh track.
           After the last frame, Home.tsx slides the Booking panel up over it. */}
       <div className="sticky top-0 z-0 h-dvh w-full overflow-hidden bg-transparent select-none">
-        {/* Loader shown while first frame loads */}
-        <div
-          className={`absolute inset-0 z-30 flex flex-col items-center justify-center bg-transparent transition-opacity duration-500 pointer-events-none ${
-            isLoading ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <div className="relative flex items-center justify-center">
-            <div className="w-12 h-12 rounded-full border-2 border-blue-500/20 border-t-blue-500 animate-spin" />
-            <div className="absolute w-6 h-6 rounded-full border-2 border-sky-400/30 border-b-sky-400 animate-spin [animation-direction:reverse]" />
-          </div>
-          <span className="mt-4 text-xs font-medium tracking-widest uppercase text-white/50">
-            Loading
-          </span>
-        </div>
-
         {/* Background Canvas for Airplane Window Scroll Animation */}
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full object-cover" />
 
@@ -511,9 +488,9 @@ const Hero = () => {
           {/* Top-Left Title: "book your dream flight" */}
           <div
             ref={topLeftRef}
-            className="relative max-w-full origin-top-left will-change-transform md:max-w-lg lg:absolute lg:top-[19%] lg:left-16 xl:left-20 lg:max-w-xl"
+            className="relative max-w-full origin-top-left will-change-transform md:max-w-lg lg:absolute lg:top-[19%] lg:left-[clamp(1.75rem,3.5vw,5rem)] lg:max-w-xl"
           >
-            <h1 className="font-Poppins text-[clamp(2.5rem,11vw,4rem)] md:text-[58px] lg:text-[70px] xl:text-[78px] font-bold text-white leading-[1.05] tracking-normal drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+            <h1 className="font-Poppins text-[clamp(2.5rem,11vw,4rem)] md:text-[58px] lg:text-[clamp(2.75rem,4.4vw,4.875rem)] font-bold text-white leading-[1.05] tracking-normal drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
               <RevealLines lines={["Book your", "dream flight"]} />
             </h1>
           </div>
@@ -521,9 +498,9 @@ const Hero = () => {
           {/* Lower-Right Title: "All bookings, one place" */}
           <div
             ref={topRightRef}
-            className="relative mt-4 max-w-none origin-bottom-right text-left will-change-transform md:mt-6 md:max-w-lg lg:absolute lg:mt-0 lg:top-[58%] lg:left-auto lg:right-16 lg:max-w-xl lg:text-right xl:right-20"
+            className="relative mt-4 max-w-none origin-bottom-right text-left will-change-transform md:mt-6 md:max-w-lg lg:absolute lg:mt-0 lg:top-[58%] lg:left-auto lg:right-[clamp(1.75rem,3.5vw,5rem)] lg:max-w-xl lg:text-right"
           >
-            <h2 className="font-Poppins text-[clamp(2.5rem,11vw,4rem)] md:text-[58px] lg:text-[70px] xl:text-[78px] font-bold text-white leading-[1.05] tracking-normal drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+            <h2 className="font-Poppins text-[clamp(2.5rem,11vw,4rem)] md:text-[58px] lg:text-[clamp(2.75rem,4.4vw,4.875rem)] font-bold text-white leading-[1.05] tracking-normal drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
               <RevealLines lines={["All bookings,", "one place"]} />
             </h2>
           </div>
@@ -531,14 +508,14 @@ const Hero = () => {
           {/* Bottom-Left: App download prompt */}
           <div
             ref={bottomLeftRef}
-            className="relative mt-auto max-w-none origin-bottom-left pt-8 text-left will-change-transform md:max-w-[310px] lg:absolute lg:mt-0 lg:bottom-12 lg:left-16 lg:pt-0 xl:left-20"
+            className="relative mt-auto max-w-none origin-bottom-left pt-8 text-left will-change-transform md:max-w-[310px] lg:absolute lg:mt-0 lg:bottom-[clamp(1.75rem,3vw,3rem)] lg:left-[clamp(1.75rem,3.5vw,5rem)] lg:max-w-[clamp(210px,18vw,310px)] lg:pt-0"
           >
-            <h3 className="font-Poppins text-sm md:text-[18px] lg:text-[20px] font-semibold text-white leading-[1.3] tracking-normal mb-2 md:mb-3">
+            <h3 className="font-Poppins text-sm md:text-[18px] lg:text-[clamp(1rem,1.25vw,1.25rem)] font-semibold text-white leading-[1.3] tracking-normal mb-2 md:mb-3">
               Get the Mongzo app
               <span className="hidden md:block">for a better experience</span>
             </h3>
             <div className="w-6 md:w-8 h-[1px] bg-white/50 mb-2 md:mb-3" />
-            <p className="font-Poppins text-white/80 text-xs md:text-[13px] leading-[1.5] md:leading-[1.6] font-normal mb-3 md:mb-4">
+            <p className="font-Poppins text-white/80 text-xs md:text-[13px] lg:text-[clamp(0.72rem,0.85vw,0.8125rem)] leading-[1.5] md:leading-[1.6] font-normal mb-3 md:mb-4">
               Book flights, hotels, cars and more — faster and easier, right from
               your phone.
             </p>
@@ -547,14 +524,14 @@ const Hero = () => {
               <button
                 type="button"
                 aria-label="Get it on Google Play"
-                className="group flex w-full max-w-[240px] items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 backdrop-blur-md transition-colors hover:bg-white/15"
+                className="group flex w-full max-w-[240px] items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 backdrop-blur-md transition-colors hover:bg-white/15 lg:max-w-[clamp(165px,13.5vw,240px)] lg:gap-[clamp(0.5rem,0.7vw,0.75rem)] lg:px-[clamp(0.65rem,0.9vw,0.875rem)] lg:py-[clamp(0.35rem,0.5vw,0.5rem)]"
               >
-                <GooglePlayIcon className="h-7 w-7 shrink-0" />
+                <GooglePlayIcon className="h-7 w-7 shrink-0 lg:h-[clamp(1.25rem,1.6vw,1.75rem)] lg:w-[clamp(1.25rem,1.6vw,1.75rem)]" />
                 <span className="flex flex-col text-left leading-tight">
-                  <span className="text-[9px] uppercase tracking-wider text-white/60">
+                  <span className="text-[9px] uppercase tracking-wider text-white/60 lg:text-[clamp(0.45rem,0.5vw,0.5625rem)]">
                     Get it on
                   </span>
-                  <span className="text-xs font-semibold text-white">
+                  <span className="text-xs font-semibold text-white lg:text-[clamp(0.65rem,0.72vw,0.75rem)]">
                     Google Play
                   </span>
                 </span>
@@ -563,14 +540,14 @@ const Hero = () => {
               <button
                 type="button"
                 aria-label="Download on the App Store"
-                className="group flex w-full max-w-[240px] items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 backdrop-blur-md transition-colors hover:bg-white/15"
+                className="group flex w-full max-w-[240px] items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 backdrop-blur-md transition-colors hover:bg-white/15 lg:max-w-[clamp(165px,13.5vw,240px)] lg:gap-[clamp(0.5rem,0.7vw,0.75rem)] lg:px-[clamp(0.65rem,0.9vw,0.875rem)] lg:py-[clamp(0.35rem,0.5vw,0.5rem)]"
               >
-                <AppStoreIcon className="h-7 w-7 shrink-0" />
+                <AppStoreIcon className="h-7 w-7 shrink-0 lg:h-[clamp(1.25rem,1.6vw,1.75rem)] lg:w-[clamp(1.25rem,1.6vw,1.75rem)]" />
                 <span className="flex flex-col text-left leading-tight">
-                  <span className="text-[9px] uppercase tracking-wider text-white/60">
+                  <span className="text-[9px] uppercase tracking-wider text-white/60 lg:text-[clamp(0.45rem,0.5vw,0.5625rem)]">
                     Download on the
                   </span>
-                  <span className="text-xs font-semibold text-white">
+                  <span className="text-xs font-semibold text-white lg:text-[clamp(0.65rem,0.72vw,0.75rem)]">
                     App Store
                   </span>
                 </span>
@@ -581,13 +558,13 @@ const Hero = () => {
           {/* Bottom-Right: Scroll Down */}
           <div
             ref={bottomRightRef}
-            className="relative mt-6 flex flex-col items-end text-right origin-bottom-right will-change-transform lg:absolute lg:mt-0 lg:bottom-12 lg:right-16 xl:right-20"
+            className="relative mt-6 flex flex-col items-end text-right origin-bottom-right will-change-transform lg:absolute lg:mt-0 lg:bottom-[clamp(1.75rem,3vw,3rem)] lg:right-[clamp(1.75rem,3.5vw,5rem)]"
           >
             <div className="flex items-center gap-2 text-xs md:text-sm tracking-[0.12em] md:tracking-[0.16em] text-white/90 uppercase font-Poppins font-medium lg:hidden">
               <span className="text-sm md:text-base animate-bounce">↓</span>
               <span>Scroll Down</span>
             </div>
-            <div className="hidden lg:flex flex-wrap items-center justify-end gap-x-2 gap-y-1 md:gap-4 text-[9px] md:text-xs tracking-[0.08em] md:tracking-[0.15em] text-white/90 uppercase font-Poppins font-medium">
+            <div className="hidden lg:flex flex-wrap items-center justify-end gap-x-2 gap-y-1 lg:gap-[clamp(0.5rem,0.9vw,1rem)] text-[9px] lg:text-[clamp(0.55rem,0.68vw,0.75rem)] tracking-[0.08em] md:tracking-[0.15em] text-white/90 uppercase font-Poppins font-medium">
               <div className="flex items-center gap-1.5 opacity-90">
                 <span className="text-[11px] animate-bounce">↓</span>
                 <span>Scroll Down</span>
@@ -595,7 +572,7 @@ const Hero = () => {
               <span className="opacity-30">|</span>
               <span className="text-white/70">To Start The Journey</span>
             </div>
-            <div className="hidden lg:block w-56 sm:w-72 md:w-80 h-[1px] bg-white/25 mt-2.5" />
+            <div className="hidden lg:block w-56 lg:w-[clamp(11rem,17vw,20rem)] h-[1px] bg-white/25 mt-2.5" />
           </div>
         </div>
 
@@ -606,7 +583,7 @@ const Hero = () => {
         >
           {/* Main Large Statement */}
           <div className="max-w-[1100px] mt-[80px] md:mt-[100px]">
-            <h2 className="font-Poppins text-2xl sm:text-3xl md:text-[2.6rem] lg:text-[3.2rem] xl:text-[3.6rem] font-medium text-white leading-[1.3] md:leading-[1.35] tracking-normal drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
+            <h2 className="font-Poppins text-2xl sm:text-3xl md:text-[2.6rem] lg:text-[clamp(2rem,3.3vw,3.6rem)] font-medium text-white leading-[1.3] md:leading-[1.35] tracking-normal drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
               {"Mongzo is a bespoke luxury travel agency. From private escapes to seamless flights and hotels, we craft every journey with care, comfort and style."
                 .split(" ")
                 .map((w, wi) => (
@@ -659,7 +636,7 @@ const Hero = () => {
         {/* Service slider - bottom of hero, large screens only, nothing selected */}
         <div
           ref={serviceBarRef}
-          className="pointer-events-none absolute inset-x-0 bottom-12 z-30 hidden justify-center lg:flex"
+          className="pointer-events-none absolute inset-x-0 bottom-[clamp(1.75rem,3vw,3rem)] z-30 hidden justify-center lg:flex"
         >
           <div className="pointer-events-auto inline-flex items-center shrink-0 bg-white/10 backdrop-blur-md p-1.5 rounded-full border border-white/25 shadow-inner">
             {HERO_TABS.map((tab) => {
@@ -678,14 +655,14 @@ const Hero = () => {
                   }
                   onMouseEnter={() => setHoveredTab(tab.id)}
                   onMouseLeave={() => setHoveredTab(null)}
-                  className={`relative z-10 flex items-center gap-2 px-3.5 xl:px-6 py-2.5 rounded-full text-xs xl:text-sm font-semibold whitespace-nowrap transition-all duration-200 select-none ${
+                  className={`relative z-10 flex items-center lg:gap-[clamp(0.35rem,0.5vw,0.5rem)] lg:px-[clamp(0.75rem,1.25vw,1.5rem)] lg:py-[clamp(0.45rem,0.65vw,0.625rem)] rounded-full lg:text-[clamp(0.68rem,0.82vw,0.875rem)] font-semibold whitespace-nowrap transition-all duration-200 select-none ${
                     isHovered
                       ? "bg-[#00A6FB] text-white font-bold backdrop-blur-md ring-1 ring-white/40 shadow-lg shadow-black/10"
                       : "text-white/90 hover:text-white"
                   }`}
                 >
                   <Icon
-                    className={`text-base xl:text-lg transition-transform duration-200 ${
+                    className={`lg:text-[clamp(0.85rem,1vw,1.125rem)] transition-transform duration-200 ${
                       isHovered ? "scale-110 text-white" : "text-white/80"
                     }`}
                   />

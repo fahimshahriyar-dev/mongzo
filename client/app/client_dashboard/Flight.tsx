@@ -848,7 +848,7 @@ const FlightPageContent = () => {
         <NavServiceBar active="flights" />
 
         {/* Responsive filters + results grid */}
-        <div className="flex flex-col lg:grid lg:grid-cols-12 gap-4 lg:gap-6 items-stretch lg:items-start">
+        <div className="flex flex-col lg:grid lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] gap-4 lg:gap-6 items-stretch lg:items-start">
           {/* Mobile/tablet dropdowns (popups) + desktop inline panels */}
           <div className="sticky top-[var(--nav-h)] z-30 -mx-4 md:-mx-8 px-4 md:px-8 py-2 md:py-3 bg-white/95 backdrop-blur-md border-b border-neutral-200/80 shadow-sm lg:contents">
             {/* Dropdown toggle row */}

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import Script from "next/script";
 import { Poppins, Archivo_Black, Orbitron, MonteCarlo } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { Providers } from "./provider";
+import RouteLoader from "./client_dashboard/components/RouteLoader";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -30,10 +32,11 @@ const monteCarlo = MonteCarlo({
 });
 
 export const metadata: Metadata = {
-  title: "Mongzo - Modern Full-Stack Starter",
+  title: "Mongzo — Bespoke Luxury Travel, Flights & Stays",
   description:
-    "Mongzo is a modern full-stack project built with Next.js, Tailwind CSS, Node.js, MongoDB and Redis. Sign up to get started.",
-  keywords: "Mongzo, Next.js, Tailwind CSS, Node.js, MongoDB, Redis",
+    "Mongzo is a bespoke luxury travel agency. Book curated hotels, flights, car rentals, eSIMs, and travel insurance worldwide — all in one place.",
+  keywords:
+    "Mongzo, luxury travel agency, bespoke travel, hotels, flights, car rentals, eSIM, travel insurance",
   icons: {
     icon: "/assets/images/mongzo_logo.png",
     apple: "/assets/images/mongzo_logo.png",
@@ -70,6 +73,9 @@ export default function RootLayout({
         className={`${poppins.variable} ${archivoBlack.variable} ${orbitron.variable} ${monteCarlo.variable} font-Poppins antialiased`}
       >
         <Providers>
+          <Suspense fallback={null}>
+            <RouteLoader />
+          </Suspense>
           {children}
           <Toaster position="top-center" reverseOrder={false} />
         </Providers>

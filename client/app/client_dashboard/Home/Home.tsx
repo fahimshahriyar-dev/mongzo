@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import Hero from "./Hero";
+import IntroSplash from "./IntroSplash";
 import Booking from "./Booking";
 import Footer from "../components/Footer";
 
@@ -191,6 +192,7 @@ const Home = ({ openOnMount = false }: { openOnMount?: boolean }) => {
 
   return (
     <>
+      <IntroSplash />
       <Hero />
 
       {/* Booking + Footer slide-up panel.
