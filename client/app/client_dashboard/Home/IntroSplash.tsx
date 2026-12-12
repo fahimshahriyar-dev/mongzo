@@ -4,23 +4,90 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import scrollAnimationLinks from "../../../public/assets/scroll_animation_links/links.json";
 
-let hasPlayedIntro = false;
-
 const IntroSplash = () => {
-  const [done, setDone] = useState(() => hasPlayedIntro);
+  const [done, setDone] = useState(false);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const logoRef = useRef<HTMLImageElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const smoke1Ref = useRef<HTMLDivElement | null>(null);
   const smoke2Ref = useRef<HTMLDivElement | null>(null);
   const smoke3Ref = useRef<HTMLDivElement | null>(null);
   const smoke4Ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (hasPlayedIntro) return;
-    hasPlayedIntro = true;
-
     const overlay = overlayRef.current;
     if (!overlay) return;
+
+    // Lock page scrolling (both html and body) while the intro is on screen.
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
+    // Play the announcement sound together with the logo animation.
+    const audio = new Audio("/assets/sound/announcement.mp3");
+    audio.preload = "auto";
+    audio.volume = 0.7;
+    audioRef.current = audio;
+
+    let finished = false;
+    let safetyTimer = 0;
+
+    function removeInteractionFallback() {
+      window.removeEventListener("pointerdown", playOnInteraction);
+      window.removeEventListener("keydown", playOnInteraction);
+      window.removeEventListener("touchstart", playOnInteraction);
+    }
+    function playOnInteraction() {
+      removeInteractionFallback();
+      audio.play().catch(() => {});
+    }
+
+    // Keep the splash on screen until the announcement finishes, then fade out.
+    function fadeOut() {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(safetyTimer);
+      removeInteractionFallback();
+      audio.removeEventListener("ended", fadeOut);
+      audio.pause();
+      gsap.to(overlay, {
+        opacity: 0,
+        duration: 0.75,
+        ease: "power2.inOut",
+        onComplete: () => {
+          document.documentElement.style.overflow = previousHtmlOverflow;
+          document.body.style.overflow = previousBodyOverflow;
+          setDone(true);
+        },
+      });
+    }
+
+    audio.addEventListener("ended", fadeOut);
+    // Once the sound starts, guard against a missed "ended" event so the
+    // splash can never get stuck on screen.
+    audio.addEventListener(
+      "playing",
+      () => {
+        const seconds =
+          Number.isFinite(audio.duration) && audio.duration > 0
+            ? audio.duration
+            : 20;
+        window.clearTimeout(safetyTimer);
+        safetyTimer = window.setTimeout(fadeOut, seconds * 1000 + 800);
+      },
+      { once: true }
+    );
+
+    // Browsers may block autoplay until the visitor interacts, so fall back
+    // to playing on the first tap, click or key press. If they never interact,
+    // fade the splash after a short pause so the page is never stuck.
+    audio.play().catch(() => {
+      window.addEventListener("pointerdown", playOnInteraction, { once: true });
+      window.addEventListener("keydown", playOnInteraction, { once: true });
+      window.addEventListener("touchstart", playOnInteraction, { once: true });
+      safetyTimer = window.setTimeout(fadeOut, 4500);
+    });
 
     // Preload initial frames immediately and queue the rest gently so routing stays fast
     const preloadBatch = (start: number, count: number) => {
@@ -33,9 +100,7 @@ const IntroSplash = () => {
     preloadBatch(0, 30);
     const timer = window.setTimeout(() => preloadBatch(30, scrollAnimationLinks.length - 30), 400);
 
-    const tl = gsap.timeline({
-      onComplete: () => setDone(true),
-    });
+    const tl = gsap.timeline();
 
     const smokes = [
       { ref: smoke1Ref.current, fromX: -90, fromY: -50 },
@@ -73,32 +138,28 @@ const IntroSplash = () => {
     if (logoRef.current) {
       tl.fromTo(
         logoRef.current,
-        { opacity: 0, scale: 1.18, filter: "blur(26px)" },
+        { opacity: 0.5, scale: 1.08, filter: "blur(14px)" },
         {
           opacity: 1,
           scale: 1,
           filter: "blur(0px)",
-          duration: 0.9,
+          duration: 0.85,
           ease: "power3.out",
           clearProps: "filter",
         },
-        0.25
+        0
       );
     }
 
-    // Fade and vanish instead of sliding up
-    tl.to(
-      overlay,
-      {
-        opacity: 0,
-        duration: 0.75,
-        ease: "power2.inOut",
-      },
-      1.35
-    );
-
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(safetyTimer);
+      removeInteractionFallback();
+      audio.removeEventListener("ended", fadeOut);
+      audio.pause();
+      audioRef.current = null;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
       tl.kill();
     };
   }, []);
@@ -108,7 +169,7 @@ const IntroSplash = () => {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#ffffff_0%,#eaebec_28%,#b9babb_65%,#8d8f90_100%)] select-none"
+      className="fixed inset-0 z-[100] flex h-screen w-screen items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#ffffff_0%,#eaebec_28%,#b9babb_65%,#8d8f90_100%)] select-none"
       aria-hidden="true"
     >
       {/* Subtle horizontal light streak matching the studio backdrop */}
@@ -138,7 +199,8 @@ const IntroSplash = () => {
           ref={logoRef}
           src="/assets/images/mongzo_logo_black.png"
           alt="Mongzo"
-          className="relative z-10 h-16 w-auto opacity-0 sm:h-20 md:h-24 drop-shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
+          style={{ opacity: 0.5, filter: "blur(14px)", transform: "scale(1.08)" }}
+          className="relative z-10 h-16 w-auto sm:h-20 md:h-24 drop-shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
         />
       </div>
     </div>

@@ -5,6 +5,7 @@ import { Poppins, Archivo_Black, Orbitron, MonteCarlo } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { Providers } from "./provider";
 import RouteLoader from "./client_dashboard/components/RouteLoader";
+import IntroSplash from "./client_dashboard/Home/IntroSplash";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -56,6 +57,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/images/mongzo_logo_black.png"
+        />
+        <link
+          rel="preload"
+          as="audio"
+          href="/assets/sound/announcement.mp3"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function () {
@@ -73,6 +84,7 @@ export default function RootLayout({
         className={`${poppins.variable} ${archivoBlack.variable} ${orbitron.variable} ${monteCarlo.variable} font-Poppins antialiased`}
       >
         <Providers>
+          <IntroSplash />
           <Suspense fallback={null}>
             <RouteLoader />
           </Suspense>
